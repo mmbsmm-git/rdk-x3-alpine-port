@@ -192,20 +192,44 @@ if [ -f "$R/etc/ssh/sshd_config" ]; then
 fi
 
 echo "--- groups, default user, doas"
-GROUPS="audio gpio i2c video misc vps ipu jpu graphics weston-launch vpu kmem dialout disk render input wheel"
-GID=200
-for g in $GROUPS; do
-  grep -q "^$g:" "$R/etc/group" || echo "$g:x:$GID:" >> "$R/etc/group"
-  GID=$((GID+1))
-done
+# NOTE: never use the name GROUPS here: it is a read-only bash special array.
+HOBOT_GROUPS="audio gpio i2c video misc vps ipu jpu graphics weston-launch vpu kmem dialout disk render input wheel"
+python3 - "$R" "$HOBOT_GROUPS" <<'PY'
+import sys
+R, wanted = sys.argv[1], sys.argv[2].split()
+p = R + "/etc/group"
+lines = [l for l in open(p).read().splitlines() if l.strip()]
+by_name = {l.split(':')[0]: i for i, l in enumerate(lines)}
+used_gids = {l.split(':')[2] for l in lines}
+gid = 200
+for g in wanted:
+    if g not in by_name:
+        while str(gid) in used_gids: gid += 1
+        lines.append(f"{g}:x:{gid}:")
+        by_name[g] = len(lines) - 1
+        used_gids.add(str(gid)); gid += 1
+# Ensure the user's primary group exists too.
+if "sunrise" not in by_name:
+    lines.append("sunrise:x:1000:")
+    by_name["sunrise"] = len(lines) - 1
+for g in wanted:
+    i = by_name[g]
+    f = lines[i].split(':')
+    members = [m for m in f[3].split(',') if m] if len(f) > 3 else []
+    if "sunrise" not in members:
+        members.append("sunrise")
+    while len(f) < 4: f.append('')
+    f[3] = ','.join(members)
+    lines[i] = ':'.join(f)
+open(p, 'w').write('\n'.join(lines) + '\n')
+print("groups configured:", len(wanted), "user sunrise in",
+      sum(1 for g in wanted if "sunrise" in lines[by_name[g]].split(':')[3].split(',')))
+PY
 HASH=$(openssl passwd -6 sunrise)
 if ! grep -q '^sunrise:' "$R/etc/passwd"; then
   echo 'sunrise:x:1000:1000:RDK X3 user:/home/sunrise:/bin/sh' >> "$R/etc/passwd"
   printf 'sunrise:%s:1:0:99999:7:::\n' "$HASH" >> "$R/etc/shadow"
 fi
-for g in $GROUPS; do
-  sed -i "s/^$g:\(.*\):\([0-9]*\):$/$g:\1:\2:sunrise/" "$R/etc/group"
-done
 mkdir -p "$R/home/sunrise"; chown 1000:1000 "$R/home/sunrise" 2>/dev/null || true
 
 echo "--- enable real OpenRC services (only those the installed packages provide)"
