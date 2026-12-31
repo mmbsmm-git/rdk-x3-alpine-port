@@ -1,0 +1,3663 @@
+Package: hobot-audio-config
+Version: 2.0.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 115
+Depends: hobot-boot,hobot-dtb
+Filename: pool/main/jammy/rdk_linux/hobot-audio-config_2.0.0-20240809143947_arm64.deb
+Size: 11688
+MD5sum: 0d74ff86acb9fbeab42c34f6393b6adf
+SHA1: 72de5504761d44d8b39bc30f608f855d0ba3f4ef
+SHA256: 7deca44b1e7bb0d68542f5efd83b57f6aaed0b8b92f34f8597c71ea54244bbae
+Description: Configuration files and dtbo files of audio hat
+
+Package: hobot-audio-config
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 115
+Depends: hobot-boot,hobot-dtb
+Filename: pool/main/jammy/rdk_linux/hobot-audio-config_3.0.0-20250627165332_arm64.deb
+Size: 11634
+MD5sum: f5a4e2a5ed60c83cc2fe68a945059fa8
+SHA1: 5a7516ce7ed68931e663a2420894ea7a24cde2c9
+SHA256: ff1f1c1fbedafc42ca49fcce07065df01f65f12637c4e13ea286f133ff0b2209
+Description: Configuration files and dtbo files of audio hat
+
+Package: hobot-boot
+Version: 2.0.3-20250616160343
+Architecture: arm64
+Maintainer: technical_support@horizon.ai
+Installed-Size: 79209
+Depends: hobot-dtb
+Filename: pool/main/jammy/rdk_linux/hobot-boot_2.0.3-20250616160343_arm64.deb
+Size: 17189184
+MD5sum: 3ad26ba6779fa2f38391918854bb3d7b
+SHA1: bd7b05049a39032bc6319b8e26e1576d53fa11b6
+SHA256: 0e11f49127176175b1f7092abe329cad23c71cffa8438966864f8ede926b6b60
+Description: Kernel Package. Provides kernel image and drivers.
+
+Package: hobot-boot
+Version: 2.0.4-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 89344
+Depends: hobot-dtb
+Filename: pool/main/jammy/rdk_linux/hobot-boot_2.0.4-20240809143947_arm64.deb
+Size: 21254552
+MD5sum: 9a62242c0985b432c9fac117593c4887
+SHA1: c196b4b1a6c763caa5d25b4305323e6c9c27549f
+SHA256: fed8da3a6f8aa346022b780ac372e269c1e66fa131f32e74fb35983f1497bc41
+Description: Kernel Package. Provides kernel image and drivers.
+
+Package: hobot-boot
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 88586
+Depends: hobot-dtb
+Filename: pool/main/jammy/rdk_linux/hobot-boot_3.0.0-20250627165332_arm64.deb
+Size: 20693644
+MD5sum: 91aacd3044cf41095f79ac235c7eb444
+SHA1: 0b7981c31cc9d5f0fda51aecb7ba1ce16835f8b4
+SHA256: ad9281c91560a6f0ab297ed643f513fc5f7e29a81dc743ffadcd616483e903f7
+Description: Kernel Package. Provides kernel image and drivers.
+
+Package: hobot-boot
+Version: 3.0.0-20250702174242
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 88586
+Depends: hobot-dtb
+Filename: pool/main/jammy/rdk_linux/hobot-boot_3.0.0-20250702174242_arm64.deb
+Size: 20693706
+MD5sum: 9b8daafef8e9ac3f8e18fce17e9cca1d
+SHA1: 2a68dfed818d060793523b9c25c69a1e0d9551ba
+SHA256: 22def61f41613aab058f18f8b599b736bd9a82cde36933a5df5afb89e1925f0f
+Description: Kernel Package. Provides kernel image and drivers.
+
+Package: hobot-bpu-drivers
+Version: 2.0.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 790
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-bpu-drivers_2.0.0-20240809143947_arm64.deb
+Size: 192708
+MD5sum: 951f5efbcaa594d2bd1105f72955cbfa
+SHA1: a554976d85c30e337b7121f0502941444c041c5c
+SHA256: c9a7bda25c79a2e508b8cb8394f871982dcfcae229c14bae9573046e18fd5b91
+Description: Horizon BPU Drivers
+
+Package: hobot-bpu-drivers
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 789
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-bpu-drivers_3.0.0-20250627165332_arm64.deb
+Size: 191234
+MD5sum: a704ec4f1634d2c46842370fbd996738
+SHA1: 28a115fdf9d2ce67188de4adcdddf91951a6bc51
+SHA256: 156c90aff7e31b1f0cd2da395e721ef9dbf4324074fa11cdc8e925cc1e11eace
+Description: Horizon BPU Drivers
+
+Package: hobot-camera
+Version: 2.2.1-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 6359
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-camera_2.2.1-20240809143947_arm64.deb
+Size: 1073904
+MD5sum: e94c4d3a2b56fda8cbe69f48c09bd1e2
+SHA1: 409fc1e2febf1b25a3a41b54591a9ee8da70fe87
+SHA256: 9b6d6305ceab0ca414e005f660d9df1037d3d87b999602b3e446be4b216d4da5
+Description: Camera Sensor Support Package
+
+Package: hobot-camera
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 6841
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-camera_3.0.0-20250627165332_arm64.deb
+Size: 1126562
+MD5sum: 2566d491faef4651c530b248550a3d52
+SHA1: 5b05c5c1a6008ec552a5686daac1f73105e086f8
+SHA256: 916886142f5e254fb2d7239b96e684b7c5711fc1c203f588bd9ae705c9410c0e
+Description: Camera Sensor Support Package
+
+Package: hobot-configs
+Version: 2.2.2-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 991
+Depends: hobot-boot, udisks2, hobot-audio-config
+Filename: pool/main/jammy/rdk_linux/hobot-configs_2.2.2-20240809143947_arm64.deb
+Size: 898532
+MD5sum: 96ea8edeefeca66609c1ecbe81993804
+SHA1: 8531f961f0ce9ce1e059c1b137b85a95eb703648
+SHA256: 548d268f73cdfa9cbebaf4bc492a32dec9a7653a3ccf013186f9ffc8e32701e8
+Description: Horizon custom system configuration
+
+Package: hobot-configs
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 990
+Depends: hobot-boot, udisks2, hobot-audio-config
+Filename: pool/main/jammy/rdk_linux/hobot-configs_3.0.0-20250627165332_arm64.deb
+Size: 898434
+MD5sum: 16d22e182fb7c3832188a4180003b6b5
+SHA1: 5d5b9ea09a77dda94a7f4a7a7b36d83374737ef3
+SHA256: 9d3ff92c7d48af8687896a89811ec2c2eaab0a58bf053be729dd167f350fcd1d
+Description: Horizon custom system configuration
+
+Package: hobot-configs
+Version: 3.0.1-20250730184624
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 993
+Depends: hobot-boot, udisks2, hobot-audio-config
+Filename: pool/main/jammy/rdk_linux/hobot-configs_3.0.1-20250730184624_arm64.deb
+Size: 898942
+MD5sum: e5f20addd9f0020a35cf452a04a58bc0
+SHA1: f51e61ec1808ebf24866b795ec9baa9650f55d25
+SHA256: e68062e6b1f49ebd3ccbba7a37fd75e844777f13e140d0bcab370dd365b24393
+Description: Horizon custom system configuration
+
+Package: hobot-configs
+Version: 3.0.2-20250908143013
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 995
+Depends: hobot-boot, udisks2, hobot-audio-config
+Filename: pool/main/jammy/rdk_linux/hobot-configs_3.0.2-20250908143013_arm64.deb
+Size: 899152
+MD5sum: 6a69499100ba3e53958eeed62058882f
+SHA1: bd70700c9b332ae222f4efeee040425cf36f996f
+SHA256: 68dd27ce1fde8c095204d58d713c6809bdca5fc148381d236e27982cbf7ee12b
+Description: Horizon custom system configuration
+
+Package: hobot-display
+Version: 2.0.1-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 1423
+Filename: pool/main/jammy/rdk_linux/hobot-display_2.0.1-20240809143947_arm64.deb
+Size: 368312
+MD5sum: 79961c1e2f8ce98d50132dc625ad90fb
+SHA1: bccbb8b5d2248289fd91bc5385e765814ac19983
+SHA256: d8b7b1178373a5e2615a96d9961725d1246467f3b90a7eec9a25d67f18ff5d8e
+Description: Display Support Package
+
+Package: hobot-display
+Version: 2.0.1-20250616160343
+Architecture: arm64
+Maintainer: technical_support@horizon.ai
+Installed-Size: 1449
+Filename: pool/main/jammy/rdk_linux/hobot-display_2.0.1-20250616160343_arm64.deb
+Size: 324528
+MD5sum: 1b353b1b2e1dbb958f0c4e7c711b7f08
+SHA1: 4bbb597abbe29f02c6b6ccac729787ff428b685c
+SHA256: eceda73f598a5b518fa12c755d088bdc78ae4eea963601575f74bf4708067277
+Description: Display Support Package
+
+Package: hobot-display
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 1432
+Filename: pool/main/jammy/rdk_linux/hobot-display_3.0.0-20250627165332_arm64.deb
+Size: 371228
+MD5sum: 6e12f97199d3af4dfc1f00360ee6d652
+SHA1: 4b087544e56779b5695b5b892f94247407b1987e
+SHA256: 8238d36d7c9d51e5ac57131a7b4c43db54a1904d56f276fa50f0b416dd564d7b
+Description: Display Support Package
+
+Package: hobot-dnn
+Version: 2.1.1-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 41212
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20240809143947_arm64.deb
+Size: 10021420
+MD5sum: 24bb7b505f997a40534f72ba5ce45f6f
+SHA1: 318ebb4b0977ecb4357478ea7523cef09bdfe723
+SHA256: d191b330969026a028c3a3a2acb3dd48c20caa3e6ec280f771ad1c6214a2a84d
+Description: BPU Runtime Support Package
+
+Package: hobot-dnn
+Version: 2.1.1-20250628172957
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 41212
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb
+Size: 10021500
+MD5sum: db1c1727c7b72cc17b401c16002f288f
+SHA1: 26ace09500bb37b23fc4cf8639b41cb5cb939a4b
+SHA256: 5ae42bf87c90142507f045abeb384248c1e26d54bdbd408f8d102a7920dfe7bf
+Description: BPU Runtime Support Package
+
+Package: hobot-dtb
+Version: 2.0.2-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 2641
+Filename: pool/main/jammy/rdk_linux/hobot-dtb_2.0.2-20240809143947_arm64.deb
+Size: 217066
+MD5sum: 3331e454d9c7bde21907f2c406d1db51
+SHA1: b76037fcb2ce5365235d1bbd91f80fdd7cf23a0f
+SHA256: 34d20bcc24bc46778de8d031e30348a26f1262a22444e22e5ac634f6a32d13f9
+Description: Kernel DTB Package, This package provides kernel device tree.
+
+Package: hobot-dtb
+Version: 2.0.2-20250616160343
+Architecture: arm64
+Maintainer: technical_support@horizon.ai
+Installed-Size: 2641
+Filename: pool/main/jammy/rdk_linux/hobot-dtb_2.0.2-20250616160343_arm64.deb
+Size: 207016
+MD5sum: 7d95a23e6ee2f44e5caa45ec9d4457e1
+SHA1: 987cd6c7eb363392db1100dcf093f99b5b989580
+SHA256: 280484273af05ae16ea29ab95fec0ae2604487def00d835db64e1b3298de898e
+Description: Kernel DTB Package, This package provides kernel device tree.
+
+Package: hobot-dtb
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 2641
+Filename: pool/main/jammy/rdk_linux/hobot-dtb_3.0.0-20250627165332_arm64.deb
+Size: 217030
+MD5sum: 0c16d402382e27542d6861da18083f28
+SHA1: de3e72cea75917961be6b900cb3978b93ac6b419
+SHA256: 72ac2ab743e02810466f4328bd4f4d3029cb49ce03e7cc95a15d531b121bb344
+Description: Kernel DTB Package, This package provides kernel device tree.
+
+Package: hobot-io
+Version: 2.1.1-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 162
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-io_2.1.1-20240809143947_arm64.deb
+Size: 29688
+MD5sum: 98a24ebabacd1bf816914cd9365de1dd
+SHA1: cc4639a392e7f144a3778bb556f5da6dd889e55e
+SHA256: a276943fa635cfc7563179282895c7c1f89ff3d1a032e9e403a0e7d48af9b8a7
+Description: IO Support Package
+
+Package: hobot-io
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 162
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-io_3.0.0-20250627165332_arm64.deb
+Size: 29694
+MD5sum: 230c2e07056537006e51aff7badf4dd3
+SHA1: 84332e55d6078e89c158e274ac30cbfc13aa683a
+SHA256: 0ee1e7284096debe9410120ba7f228c29ba1ea27dfed15b7b734465cd04f4f72
+Description: IO Support Package
+
+Package: hobot-io
+Version: 3.0.1-20250825185246
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 162
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-io_3.0.1-20250825185246_arm64.deb
+Size: 29664
+MD5sum: 62ff4525158be6f24c443d5571e86692
+SHA1: a97ef0f88e1d07305c827c2d29c7bbcc8e3a21d3
+SHA256: 66d3c56c81421bf5311624bca21982e52292d5c02d319c2a7cac340433834be8
+Description: IO Support Package
+
+Package: hobot-io-samples
+Version: 2.0.1-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 31
+Depends: hobot-io
+Filename: pool/main/jammy/rdk_linux/hobot-io-samples_2.0.1-20240809143947_arm64.deb
+Size: 4916
+MD5sum: 99c4e801d3f82a06525137c3883123e5
+SHA1: 763b5e29914caffcd9098b5ea23b1119efee632d
+SHA256: 59916b31435d99f26860b163918c71e3a8c7fc1484390aea0bf49ce190fc1e82
+Description: Example of Peripheral Interface
+
+Package: hobot-io-samples
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 31
+Depends: hobot-io
+Filename: pool/main/jammy/rdk_linux/hobot-io-samples_3.0.0-20250627165332_arm64.deb
+Size: 4876
+MD5sum: 550bb7326c8396863418c109b51d9276
+SHA1: db14e5a74731ab25cd3515e6173533333206556a
+SHA256: 94f328d14eec5cbde268d7f7530b95a88e389d89d4c69efcbabb83f3ac6e7a0a
+Description: Example of Peripheral Interface
+
+Package: hobot-io-samples
+Version: 3.0.1-20250825185240
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 31
+Depends: hobot-io
+Filename: pool/main/jammy/rdk_linux/hobot-io-samples_3.0.1-20250825185240_arm64.deb
+Size: 4874
+MD5sum: 5d6803dc348b940bed93a032426263ce
+SHA1: 89c950a1e6e3867b8f970a00f2a70aab92ea395a
+SHA256: 82505aa6369b1a88d707ae73d1c1512b7555c278606c559a1a42becbf82fcdcc
+Description: Example of Peripheral Interface
+
+Package: hobot-kernel-headers
+Version: 2.0.0-20240809144435
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 629360
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-kernel-headers_2.0.0-20240809144435_arm64.deb
+Size: 93484570
+MD5sum: ecaedae7d0b503f1bd0bf74671c0dcd9
+SHA1: d4ea9c7a479ac005938111c73ad057924f3f2e4e
+SHA256: b4c6f9b3c16c88c628923247f5e95d6c7d5046708947f75233bc6cca0f609c45
+Description: Linux kernel headers for 4.14.87 on arm64
+ This package provides kernel header files for 4.14.87 on arm64.
+ This is useful for people who need to build external modules.
+ Generally used for building out-of-tree kernel modules.
+
+Package: hobot-kernel-headers
+Version: 2.0.0-20250616160343
+Architecture: arm64
+Maintainer: technical_support@horizon.ai
+Installed-Size: 61369
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-kernel-headers_2.0.0-20250616160343_arm64.deb
+Size: 9070060
+MD5sum: a1437e3b27ca56b2eadcd75f2c3d8dea
+SHA1: d8215a7ab11c2821fe817a1ed475fca80c08e6ed
+SHA256: c8f7864f5ef87641a90a454313cf0df7f9998fbcb354b8af6d92a30ac69b52f0
+Description: Linux kernel headers for 4.14.87 on arm64
+ This package provides kernel header files for 4.14.87 on arm64.
+ This is useful for people who need to build external modules.
+ Generally used for building out-of-tree kernel modules.
+
+Package: hobot-kernel-headers
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 629360
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-kernel-headers_3.0.0-20250627165332_arm64.deb
+Size: 93487024
+MD5sum: 46b9f225b5ced37d7658bcc5e271274c
+SHA1: e5ed091889a26c87446b8eea3e6a6ff6b731891b
+SHA256: 4cfbf3514892f829aa624637c27b1454ead159074266791c6607a918af5ff590
+Description: Linux kernel headers for 4.14.87 on arm64
+ This package provides kernel header files for 4.14.87 on arm64.
+ This is useful for people who need to build external modules.
+ Generally used for building out-of-tree kernel modules.
+
+Package: hobot-miniboot
+Version: 2.0.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 49181
+Filename: pool/main/jammy/rdk_linux/hobot-miniboot_2.0.0-20240809143947_arm64.deb
+Size: 2032442
+MD5sum: 1bb2c83a5c5d76bf053ba6a93c1effcc
+SHA1: f8fe91d5b37b88de3d100a5f451c4bc11c190bab
+SHA256: 7f2126541dd8e226f6cf83c8b95bfb4c70a8a3571d93f9be751f45c892f320f0
+Description: RDK Miniboot updater
+
+Package: hobot-miniboot
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 49181
+Filename: pool/main/jammy/rdk_linux/hobot-miniboot_3.0.0-20250627165332_arm64.deb
+Size: 2032378
+MD5sum: f03ea0ada32d992532266d3925e48b57
+SHA1: 6dbba2791f7c26770fd9e09cbb04221259fbf0b8
+SHA256: 4036eb358e75e86ee5044045eda85f5c2fb9a9d81d23c4ca0c4f12e94bab6c73
+Description: RDK Miniboot updater
+
+Package: hobot-models-basic
+Version: 1.0.2
+Architecture: arm64
+Maintainer: kairui.wang <kairui.wang@horizon.ai style="word-wrap: break-word;">
+Installed-Size: 472000
+Filename: pool/main/jammy/hobot-models-basic_1.0.2_arm64.deb
+Size: 503618652
+MD5sum: 5b99001069932cbf63c2fb2128f59322
+SHA1: 5757a0184dbb4b35c745ea940f19009988c1686e
+SHA256: 9e20f52b9837f5d3efdd46788af227570be3315825f17a3a75d2c7bba90f59dc
+Section: utils
+Description: Basic models
+
+Package: hobot-models-basic
+Version: 1.0.3
+Architecture: arm64
+Maintainer: kairui.wang <kairui.wang@d-robotics.cc style="word-wrap: break-word;">
+Installed-Size: 472000
+Filename: pool/main/jammy/hobot-models-basic_1.0.3_arm64.deb
+Size: 508293200
+MD5sum: 47c43c0f74fe8e9dc43d5b527e99dcb2
+SHA1: 66002c9301033474f12dde2e313ab611617d1a41
+SHA256: 0187371a6dc0cd4731f0d15d5ef5fde5d8b1e7c57f362f1440ed82d48bf2180f
+Section: utils
+Description: Basic models
+
+Package: hobot-multimedia
+Version: 2.0.2-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 32208
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia_2.0.2-20240809143947_arm64.deb
+Size: 5815864
+MD5sum: 71ef9b77e8115474df192761d6e56606
+SHA1: 7169df0de9ab6af9d0dbc9f03772b113b2dcd72f
+SHA256: 522be241ac337abb32d230f4d84f096ae2827f81891f83b33f9dc7f06f01f033
+Description: Multimedia Support Package
+
+Package: hobot-multimedia
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 32208
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia_3.0.0-20250627165332_arm64.deb
+Size: 5815908
+MD5sum: 5c27e9e85cbf5f0f68850a0a19ec3b41
+SHA1: 4a793199a4aa3648c9588b23dd2756d5bfbd75c3
+SHA256: 18d5c2c59a985f7a3565e5c529b31c0159bc167ac753269160358d8ea4fe9f7e
+Description: Multimedia Support Package
+
+Package: hobot-multimedia-dev
+Version: 2.0.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 811
+Depends: hobot-multimedia,hobot-camera
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia-dev_2.0.0-20240809143947_arm64.deb
+Size: 108956
+MD5sum: 554d23841e9f652c352770ae3e3e1c50
+SHA1: c962771c59708a635ad7da9ccfe03b7b54eb3218
+SHA256: 04f588d53205544181a2bbd17d9b5b99184d2206d3f42c6958bbf948932837e3
+Description: Multimedia Development Support Package
+
+Package: hobot-multimedia-dev
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 811
+Depends: hobot-multimedia,hobot-camera
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia-dev_3.0.0-20250627165332_arm64.deb
+Size: 108912
+MD5sum: 44107ee62e750b4101c7d0ede9b7cb18
+SHA1: 36a33e944b666ccbfdd6de67292dee4d3fb18a2e
+SHA256: b76f0460032a1d4d1240d7a2230011db6a70d58584be7602aca2f5f6cd9b514c
+Description: Multimedia Development Support Package
+
+Package: hobot-multimedia-samples
+Version: 2.0.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 16027
+Depends: hobot-multimedia-dev,hobot-multimedia
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia-samples_2.0.0-20240809143947_arm64.deb
+Size: 7297030
+MD5sum: cb2b91f633b5b6ae7f83d61ca1ef1522
+SHA1: 6ab847ab9b61d942386aa5f45d2d5063b27365e0
+SHA256: da84b7ceafe879056b8612ca43d298e79d63c6dcc518ae750a3f8b1c6737fa8d
+Description: Example of Multimedia (Hapi)
+
+Package: hobot-multimedia-samples
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 16045
+Depends: hobot-multimedia-dev,hobot-multimedia
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia-samples_3.0.0-20250627165332_arm64.deb
+Size: 7297090
+MD5sum: 387acffc906d8957955f449f93301c12
+SHA1: 17b6ec351022ddfea4465024025af68b3e35e805
+SHA256: 468ce36ec807d680f58b7e3e7ca07d305e904b7e2f4dcb7bc22f747190d487f4
+Description: Example of Multimedia (Hapi)
+
+Package: hobot-multimedia-samples
+Version: 3.0.0-20250702174338
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 16055
+Depends: hobot-multimedia-dev,hobot-multimedia
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia-samples_3.0.0-20250702174338_arm64.deb
+Size: 7296876
+MD5sum: 864014484126b7893a185ed2a1c5ca83
+SHA1: 0e21c4c873af037788124c354a6aaeb6d9e48fec
+SHA256: ad55f3c73a78e6891d151b35d9423fb553acd965c7f4305a536e1ba3f439bcbe
+Description: Example of Multimedia (Hapi)
+
+Package: hobot-multimedia-samples
+Version: 3.0.1-20250825185224
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 16227
+Depends: hobot-multimedia-dev,hobot-multimedia
+Filename: pool/main/jammy/rdk_linux/hobot-multimedia-samples_3.0.1-20250825185224_arm64.deb
+Size: 7314684
+MD5sum: d9967a9438768f85348838d69f23a103
+SHA1: 9dbc2d408770ff0b75de8a7ad8626de3df30e542
+SHA256: 063ccdd6c8486ad25b9f43638d181efc292e08625ccd04669a7b236d5b9c11f2
+Description: Example of Multimedia (Hapi)
+
+Package: hobot-sp-samples
+Version: 2.2.1-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 115144
+Depends: hobot-spdev,hobot-models-basic
+Filename: pool/main/jammy/rdk_linux/hobot-sp-samples_2.2.1-20240809143947_arm64.deb
+Size: 57500240
+MD5sum: b5377aa2ed9b5571d6517451f6ece57e
+SHA1: cad946c74054cf984d84f0fe5f107fbf204ade73
+SHA256: 8920a9e41115dae7bc1d93c9a12c0560e722e3ae10be3f5a2e4b103b894e19a4
+Description: Example of Python and C/C++ Development Interface
+
+Package: hobot-sp-samples
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 115144
+Depends: hobot-spdev,hobot-models-basic
+Filename: pool/main/jammy/rdk_linux/hobot-sp-samples_3.0.0-20250627165332_arm64.deb
+Size: 57500076
+MD5sum: 3ef9956baf1a80599c2f73d5359f60b5
+SHA1: 8ff07ea90cafae314479a1eb76a0a9567cf73fcc
+SHA256: 23651ba9e776374d87a3ba893175998bbfe14d91390d2bb81678ce2345e29cef
+Description: Example of Python and C/C++ Development Interface
+
+Package: hobot-sp-samples
+Version: 3.0.2-20250904111159
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 142458
+Depends: hobot-spdev,hobot-models-basic
+Filename: pool/main/jammy/rdk_linux/hobot-sp-samples_3.0.2-20250904111159_arm64.deb
+Size: 85470026
+MD5sum: 8bcb8df78a677bd889818261b9cc1671
+SHA1: 2d289efb657acf20ed6cef83feee48726c562339
+SHA256: 5d1a8a1f964b4fb0150d88df3002b632f8f8e548200734d69c781b04e5738538
+Description: Example of Python and C/C++ Development Interface
+
+Package: hobot-spdev
+Version: 2.3.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 950
+Depends: hobot-multimedia,hobot-camera,hobot-dnn
+Filename: pool/main/jammy/rdk_linux/hobot-spdev_2.3.0-20240809143947_arm64.deb
+Size: 451012
+MD5sum: acf5104a18881a5b6f6e6409bbf25a9e
+SHA1: 4042e6a942abf2a7d292dbad3d2a75bc320ac9f9
+SHA256: 97ad5f0dca7446f766b523f88f7999ea268b77eccf97a6d0e8a977679817cfff
+Description: Python and C/C++ Development Interface
+
+Package: hobot-spdev
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 950
+Depends: hobot-multimedia,hobot-camera,hobot-dnn
+Filename: pool/main/jammy/rdk_linux/hobot-spdev_3.0.0-20250627165332_arm64.deb
+Size: 450926
+MD5sum: 6071dfe777a41a6171ed40e6bf310f69
+SHA1: 31b3c227db6f8398492a8184d4af19b70d891250
+SHA256: e105edfa0fe84a42ba90e6800d2d78933f4863eb30f1f18cb14b8e14cdab872b
+Description: Python and C/C++ Development Interface
+
+Package: hobot-spdev
+Version: 3.0.1-20250826121104
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 950
+Depends: hobot-multimedia,hobot-camera,hobot-dnn
+Filename: pool/main/jammy/rdk_linux/hobot-spdev_3.0.1-20250826121104_arm64.deb
+Size: 450960
+MD5sum: 73064193b1ea91fac0c87135dd48104c
+SHA1: 34ea1445ca6230c8f467ae1d4914b62eb5dd28b4
+SHA256: ea176eacecf2b03aadb5fddcd09371ee4e74aba19f9ea2e186da8e9ab945d9ef
+Description: Python and C/C++ Development Interface
+
+Package: hobot-utils
+Version: 2.0.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 5937
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-utils_2.0.0-20240809143947_arm64.deb
+Size: 1909582
+MD5sum: 92ea4ec0cc774b09be6bccccba2c20f2
+SHA1: 6f72bcec76f29bbb87fd74aca6263aceaa155388
+SHA256: 416b2cc8c414cf4e2f791414004d1834f191cc9c2e3051d92e7db086b6f9b85e
+Description: Horizon Software Toolset
+
+Package: hobot-utils
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 5936
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-utils_3.0.0-20250627165332_arm64.deb
+Size: 1909458
+MD5sum: 3e3f9cb7e126a48a091885c4abe47b0c
+SHA1: 7521d7a15be07e8ff73b630fee89c41604d0d9d4
+SHA256: e6db2c78e5f702cedd06e9f94dd9d10a2a674cbec263c53f0e80c3b084eeb6f0
+Description: Horizon Software Toolset
+
+Package: hobot-utils
+Version: 3.0.1-20250825185128
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 5936
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-utils_3.0.1-20250825185128_arm64.deb
+Size: 1909482
+MD5sum: 141498d49c52ec5c8f460e69b6b5f7d8
+SHA1: 5f1b2915855e76fa213fe4d3c9a1b0d84fa768ff
+SHA256: 79dfbae1bcba42d87d19525f827313348ed20c2b28cf9062043bc78ad04d6192
+Description: Horizon Software Toolset
+
+Package: hobot-utils
+Version: 3.0.2-20250826145958
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 5936
+Depends: hobot-boot
+Filename: pool/main/jammy/rdk_linux/hobot-utils_3.0.2-20250826145958_arm64.deb
+Size: 1909470
+MD5sum: d0b72d3f3a753a1c96fb0046aad58749
+SHA1: 3e40588a3703890301afc7a2caac6d10204f9f50
+SHA256: 15daca19cca313f775c351d34413d8518788d4def4603a782628f7643a68bb56
+Description: Horizon Software Toolset
+
+Package: hobot-wifi
+Version: 2.1.0-20240809143947
+Architecture: arm64
+Maintainer: technical_support@horizon.cc
+Installed-Size: 2785
+Filename: pool/main/jammy/rdk_linux/hobot-wifi_2.1.0-20240809143947_arm64.deb
+Size: 1050898
+MD5sum: 08836acd0d4e38815ed51ca2c6b4e500
+SHA1: 24a40fb733e577b8a5b2f854677c4c676ff63f49
+SHA256: 16cb76ec045dc7bdff9b3289a7951c9f75b22d41c91e3fc47699e4906b851fcb
+Description: Wi-Fi Support Package
+
+Package: hobot-wifi
+Version: 3.0.0-20250627165332
+Architecture: arm64
+Maintainer: developer@d-robotics.cc
+Installed-Size: 2785
+Filename: pool/main/jammy/rdk_linux/hobot-wifi_3.0.0-20250627165332_arm64.deb
+Size: 1050916
+MD5sum: fcde2bc9ba2f5277f92c78351680c983
+SHA1: 6430fae08b6527e6618a3064e581a16b1afcadd5
+SHA256: d93b4673ee082f798714b76712fe25e5f42b09228a64900c7415841ea3af4ef4
+Description: Wi-Fi Support Package
+
+Package: tros-humble
+Version: 2.2.0-jammy.20240519.055339
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.cc>
+Installed-Size: 43
+Depends: hobot-models-basic, tros-humble-ai-msgs, tros-humble-audio-control, tros-humble-audio-msg, tros-humble-audio-tracking, tros-humble-base, tros-humble-body-tracking, tros-humble-dnn-benchmark-example, tros-humble-dnn-node, tros-humble-dnn-node-example, tros-humble-dnn-node-sample, tros-humble-elevation-net, tros-humble-gesture-control, tros-humble-hand-gesture-detection, tros-humble-hand-lmk-detection, tros-humble-hbm-img-msgs, tros-humble-hobot-chatbot, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-falldown-detection, tros-humble-hobot-hdmi, tros-humble-hobot-image-publisher, tros-humble-hobot-llm, tros-humble-hobot-mot, tros-humble-hobot-shm, tros-humble-hobot-tts, tros-humble-hobot-usb-cam, tros-humble-hobot-vio, tros-humble-hobot-visualization, tros-humble-img-msgs, tros-humble-imu-sensor, tros-humble-line-follower-model, tros-humble-line-follower-perception, tros-humble-mipi-cam, tros-humble-mono2d-body-detection, tros-humble-mono2d-trash-detection, tros-humble-mono3d-indoor-detection, tros-humble-parking-perception, tros-humble-parking-search, tros-humble-rgbd-sensor, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble_2.2.0-jammy.20240519.055339_arm64.deb
+Size: 5522
+MD5sum: 179f259a666c1e0d2ded0385f2a0d9ab
+SHA1: ded6183d2858c246924c451f7e86e97dcbe3164d
+SHA256: 09a290408914e119b40bf1682ed896c9fc6768e6620437371e53eaccce9c7a19
+Section: misc
+Priority: optional
+Description: TogetheROS Bot
+
+Package: tros-humble
+Version: 2.3.1-jammy.20250620.120329
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 47
+Depends: hobot-models-basic, tros-humble-ai-msgs, tros-humble-audio-control, tros-humble-audio-msg, tros-humble-audio-tracking, tros-humble-base, tros-humble-body-tracking, tros-humble-dnn-benchmark-example, tros-humble-dnn-node, tros-humble-dnn-node-example, tros-humble-dnn-node-sample, tros-humble-elevation-net, tros-humble-face-age-detection, tros-humble-face-landmarks-detection, tros-humble-gesture-control, tros-humble-hand-gesture-detection, tros-humble-hand-lmk-detection, tros-humble-hbm-img-msgs, tros-humble-hobot-audio, tros-humble-hobot-chatbot, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-falldown-detection, tros-humble-hobot-hdmi, tros-humble-hobot-image-publisher, tros-humble-hobot-llm, tros-humble-hobot-mot, tros-humble-hobot-rtsp-client, tros-humble-hobot-shm, tros-humble-hobot-tts, tros-humble-hobot-usb-cam, tros-humble-hobot-vio, tros-humble-hobot-visualization, tros-humble-img-msgs, tros-humble-imu-sensor, tros-humble-line-follower-model, tros-humble-line-follower-perception, tros-humble-mipi-cam, tros-humble-mono2d-body-detection, tros-humble-mono2d-trash-detection, tros-humble-mono3d-indoor-detection, tros-humble-parking-perception, tros-humble-parking-search, tros-humble-rgbd-sensor, tros-humble-tros-lowpass-filter, tros-humble-tros-perception-fusion, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble_2.3.1-jammy.20250620.120329_arm64.deb
+Size: 5990
+MD5sum: d34469cb83fd8b974fd60a465f699b68
+SHA1: 41b6732f141f187a44c4ea3cf0dbfabe5fb9b89e
+SHA256: 1d543256b08182031954d5893431845d9b4b65b2c66dbcd29cd2d7ee598cb386
+Section: misc
+Priority: optional
+Description: TogetheROS Bot
+
+Package: tros-humble
+Version: 2.3.1-jammy.20250702.125427
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 47
+Depends: hobot-models-basic, tros-humble-ai-msgs, tros-humble-audio-control, tros-humble-audio-msg, tros-humble-audio-tracking, tros-humble-base, tros-humble-body-tracking, tros-humble-dnn-benchmark-example, tros-humble-dnn-node, tros-humble-dnn-node-example, tros-humble-dnn-node-sample, tros-humble-elevation-net, tros-humble-face-age-detection, tros-humble-face-landmarks-detection, tros-humble-gesture-control, tros-humble-hand-gesture-detection, tros-humble-hand-lmk-detection, tros-humble-hbm-img-msgs, tros-humble-hobot-audio, tros-humble-hobot-chatbot, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-falldown-detection, tros-humble-hobot-hdmi, tros-humble-hobot-image-publisher, tros-humble-hobot-llm, tros-humble-hobot-mot, tros-humble-hobot-rtsp-client, tros-humble-hobot-shm, tros-humble-hobot-tts, tros-humble-hobot-usb-cam, tros-humble-hobot-vio, tros-humble-hobot-visualization, tros-humble-img-msgs, tros-humble-imu-sensor, tros-humble-line-follower-model, tros-humble-line-follower-perception, tros-humble-mipi-cam, tros-humble-mono2d-body-detection, tros-humble-mono2d-trash-detection, tros-humble-mono3d-indoor-detection, tros-humble-parking-perception, tros-humble-parking-search, tros-humble-rgbd-sensor, tros-humble-tros-lowpass-filter, tros-humble-tros-perception-fusion, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble_2.3.1-jammy.20250702.125427_arm64.deb
+Size: 5994
+MD5sum: 5b709035170b54e8c6abe9343571f1d5
+SHA1: b091045c604c0bf5aa37c3f08bd0fb8a1bb06b52
+SHA256: 3ac8f755e14064bb8eee2a0f2397219ba5402146b60cedd951fc56458b68dbd2
+Section: misc
+Priority: optional
+Description: TogetheROS Bot
+
+Package: tros-humble-RDKX3PerformanceNode
+Version: 0.0.0-20240524033157
+Architecture: arm64
+Maintainer: WuChao_JMUer <2672873269@qq.com>
+Installed-Size: 1240
+Filename: pool/main/jammy/nodehubs/tros-humble-rdkx3performancenode_0.0.0-20240524033157_arm64.deb
+Size: 301806
+MD5sum: c36dd2ad8348e24e98a84d401ce0fa6d
+SHA1: 29dfa6db467dfd23956f54baa628abd442e9c5a9
+SHA256: f2ba948a10f269ba20fe678ef61cc7e6d939b0a01b61964a1a054cf5c6a6bf42
+Description: Show RDK X3 and RDK X3 Module CPU, BPU, Memory and Disk info on Web.
+
+Package: tros-humble-ai-msgs
+Version: 2.0.0-jammy.20240518.234017
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@horizon.ai>
+Installed-Size: 1380
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 11), ros-humble-fastcdr, ros-humble-geometry-msgs, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-ai-msgs_2.0.0-jammy.20240518.234017_arm64.deb
+Size: 127596
+MD5sum: 5e838f03c72e8a8f1fc983d3a7cc7f2a
+SHA1: f78519a3748d4d7c894e36562c421a3f2b76d9dc
+SHA256: 698c7077924d4c338336e299758d86150c6a466e73158b99b9c5444dbc576c90
+Section: misc
+Priority: optional
+Description: TogetheROS ai messages
+
+Package: tros-humble-ai-msgs
+Version: 2.0.1-jammy.20250620.105800
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 1514
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 11), ros-humble-fastcdr, ros-humble-geometry-msgs, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-ai-msgs_2.0.1-jammy.20250620.105800_arm64.deb
+Size: 136970
+MD5sum: d77487b257d47b5415e2b452dd7ab2eb
+SHA1: ac9b8d8e79bb5b8ec3cc6712a979146fd9b372ec
+SHA256: fba8c74c4dde00eb9b1ccc28e548e416f5d8eb05d21df29f33281ae490e358cb
+Section: misc
+Priority: optional
+Description: TogetheROS ai messages
+
+Package: tros-humble-ai-msgs
+Version: 2.0.1-jammy.20250702.122335
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 1514
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 11), ros-humble-fastcdr, ros-humble-geometry-msgs, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-ai-msgs_2.0.1-jammy.20250702.122335_arm64.deb
+Size: 137000
+MD5sum: f28b422a454fd2750d670b278792d515
+SHA1: 83e69b6e9ee98e92139a66a2e5afc9bf06471294
+SHA256: 4b7e41c8cc1a91a4b18e6f4e48d6d3a339e4fb3574ed8a73ac3c93f1fd765710
+Section: misc
+Priority: optional
+Description: TogetheROS ai messages
+
+Package: tros-humble-astra-camera-msgs
+Version: 0.0.0-20240614064753
+Architecture: arm64
+Maintainer: Joe Dong <mocun@orbbec.com>
+Installed-Size: 2220
+Depends: ros-humble-rosidl-default-generators, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs
+Filename: pool/main/jammy/nodehubs/tros-humble-astra-camera-msgs_0.0.0-20240614064753_arm64.deb
+Size: 131554
+MD5sum: 6bee37db150c23f0d29f2fe7cdc41472
+SHA1: 5d01c67dc87dd4cce63fa4e4a74fa6336e0e2afe
+SHA256: f8d9a814911eebb831c7c6716c123c0d78d07ee02d4327127d3539675c846200
+Description: A package containing orbbec camera messages definitions.
+
+Package: tros-humble-audio-control
+Version: 2.0.1-jammy.20240519.000255
+Architecture: arm64
+Maintainer: liangxue <xue.liang@horizon.ai>
+Installed-Size: 392
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-audio-control_2.0.1-jammy.20240519.000255_arm64.deb
+Size: 107662
+MD5sum: ad58f7d7dad0bac8d2332208b61784a9
+SHA1: 52743d98fa457e1cd1ba72091ebb251a27a37caf
+SHA256: 6feda6bfb458a449bbaf74f07c116ddd473aa8224c3fb3e67a3ff05e86f3ec4d
+Section: misc
+Priority: optional
+Description: TogetheROS audio control
+
+Package: tros-humble-audio-control
+Version: 2.0.1-jammy.20250620.104557
+Architecture: arm64
+Maintainer: liangxue <xue.liang@horizon.ai>
+Installed-Size: 400
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-audio-control_2.0.1-jammy.20250620.104557_arm64.deb
+Size: 108042
+MD5sum: 20f9dedde9c3579d66ecaeb1a8b3f973
+SHA1: 932d0f89bada9a99b25bd8f703f94445df46d09a
+SHA256: cc99b25de66a9b7b221c9b17b0eaec50fbdab17e4c35285603f747b95fceeea2
+Section: misc
+Priority: optional
+Description: TogetheROS audio control
+
+Package: tros-humble-audio-control
+Version: 2.0.1-jammy.20250702.121110
+Architecture: arm64
+Maintainer: liangxue <xue.liang@horizon.ai>
+Installed-Size: 400
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-audio-control_2.0.1-jammy.20250702.121110_arm64.deb
+Size: 108040
+MD5sum: 53cc705385d1b0e2de71b2477a866b49
+SHA1: f05458576a7b6cc291a25bef5aac780523c2ba14
+SHA256: 325571052dc0c876e0f1e9dc16d619f232346e6e9df65836587e6ed9069cc1af
+Section: misc
+Priority: optional
+Description: TogetheROS audio control
+
+Package: tros-humble-audio-msg
+Version: 2.0.0-jammy.20240518.232911
+Architecture: arm64
+Maintainer: xue.liang <xue.liang@horizon.ai>
+Installed-Size: 803
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5.2), ros-humble-fastcdr, ros-humble-geometry-msgs, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-audio-msg_2.0.0-jammy.20240518.232911_arm64.deb
+Size: 69870
+MD5sum: e1714e87e1ba422dc674bb925cb231d0
+SHA1: 43f30dcc9a2e9725f2df3da6b1e2433f0571773e
+SHA256: fbd4abc26bd3d5f4914cd70f59b869e934f0e7a0d0c0320e0aaa51860241f6fd
+Section: misc
+Priority: optional
+Description: TogetheROS audio messages
+
+Package: tros-humble-audio-msg
+Version: 2.0.0-jammy.20250620.104121
+Architecture: arm64
+Maintainer: xue.liang <xue.liang@d-robotics.cc>
+Installed-Size: 810
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5.2), ros-humble-fastcdr, ros-humble-geometry-msgs, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-audio-msg_2.0.0-jammy.20250620.104121_arm64.deb
+Size: 70086
+MD5sum: 1924cf31aea77134338f384c2df4e5d6
+SHA1: 89335f044f8eebc6749886e22711a8f302ebc168
+SHA256: f468cc9d5b199cae9da19dafd50d52a3e6c5e8caef7733f38d5fa47ad78c02e5
+Section: misc
+Priority: optional
+Description: TogetheROS audio messages
+
+Package: tros-humble-audio-msg
+Version: 2.0.0-jammy.20250702.120630
+Architecture: arm64
+Maintainer: xue.liang <xue.liang@d-robotics.cc>
+Installed-Size: 810
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5.2), ros-humble-fastcdr, ros-humble-geometry-msgs, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-audio-msg_2.0.0-jammy.20250702.120630_arm64.deb
+Size: 70080
+MD5sum: 37d992dbf02c7501fcda846d51287166
+SHA1: 791604ff8a40d1a73c2196be3c91b021a5b7deee
+SHA256: 3123024be69e8b575d8b2d4e7a6e08928e2890d57755252a6025838460e712e5
+Section: misc
+Priority: optional
+Description: TogetheROS audio messages
+
+Package: tros-humble-audio-tracking
+Version: 2.1.0-jammy.20240519.000031
+Architecture: arm64
+Maintainer: liangxue <xue.liang@horizon.ai>
+Installed-Size: 496
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, ros-humble-std-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-ai-msgs, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-audio-tracking_2.1.0-jammy.20240519.000031_arm64.deb
+Size: 126324
+MD5sum: 8cd9890f91767fa4613d34b20e08db67
+SHA1: a54a177d6b46b9024189a8f98ce6bbdec66b5f29
+SHA256: d33e36132e8c330d342bf82eeb8252fa97c9a9fa1b7e299983edc99592ddc821
+Section: misc
+Priority: optional
+Description: TogetheROS audio tracking
+
+Package: tros-humble-audio-tracking
+Version: 2.1.0-jammy.20250620.110010
+Architecture: arm64
+Maintainer: liangxue <xue.liang@horizon.ai>
+Installed-Size: 508
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, ros-humble-std-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-ai-msgs, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-audio-tracking_2.1.0-jammy.20250620.110010_arm64.deb
+Size: 125456
+MD5sum: 0f0408cea628f38de6568fe8734002b1
+SHA1: d0d00949a3408bd513a82d9870c7b066f58408d8
+SHA256: 6f70892bdbef45149adcac218cf5dfe53784fafd565753d141d9a5ddccf1c11a
+Section: misc
+Priority: optional
+Description: TogetheROS audio tracking
+
+Package: tros-humble-audio-tracking
+Version: 2.1.0-jammy.20250702.122546
+Architecture: arm64
+Maintainer: liangxue <xue.liang@horizon.ai>
+Installed-Size: 508
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, ros-humble-std-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-ai-msgs, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-audio-tracking_2.1.0-jammy.20250702.122546_arm64.deb
+Size: 125462
+MD5sum: 839b4ef9090eff31129b5197b3a1ae1e
+SHA1: cdf325eaccee99e201a8a46ac4f53cf66c3f86a0
+SHA256: 4901b6f018a0f599346ca767f646e7794a83d43e04936427c569243e46d62d9d
+Section: misc
+Priority: optional
+Description: TogetheROS audio tracking
+
+Package: tros-humble-base
+Version: 2.2.0-jammy.20240518.154336
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.cc>
+Installed-Size: 41
+Depends: ros-humble-rcl, ros-humble-rcl-interfaces, ros-humble-rclcpp, ros-humble-ros-base, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-base_2.2.0-jammy.20240518.154336_arm64.deb
+Size: 4816
+MD5sum: ad5d99babed9c057c0a2cefdb7725832
+SHA1: 54b5621a168e9ae5738076a7c4275a5676393980
+SHA256: 931c4819ea1964d71be3bc6eb7111658bc58d914dc03abddf199ca1efed501c5
+Section: misc
+Priority: optional
+Description: TogetheROS ros base
+
+Package: tros-humble-base
+Version: 2.3.1-jammy.20250620.120303
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 41
+Depends: ros-humble-rcl, ros-humble-rcl-interfaces, ros-humble-rclcpp, ros-humble-ros-base, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-base_2.3.1-jammy.20250620.120303_arm64.deb
+Size: 4954
+MD5sum: 4c7c662839780faa3e1d44acccde9dbe
+SHA1: 719feb1de331ee42c691b9b06b1dfed9a1e6200f
+SHA256: e4fbb689babee6d707d4976871ced2a5d63110a927c089fe18215a2b49f1ea78
+Section: misc
+Priority: optional
+Description: TogetheROS ros base
+
+Package: tros-humble-base
+Version: 2.3.1-jammy.20250702.125414
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 41
+Depends: ros-humble-rcl, ros-humble-rcl-interfaces, ros-humble-rclcpp, ros-humble-ros-base, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-base_2.3.1-jammy.20250702.125414_arm64.deb
+Size: 4956
+MD5sum: cc32363868687e0f71005c11fae63048
+SHA1: 8bc96559b31b18f13e7280ab8d41099bb782ada5
+SHA256: 5b32737b1c529c1d406529cdc120fd28905429eba926330ea2690f8d82dbf0fe
+Section: misc
+Priority: optional
+Description: TogetheROS ros base
+
+Package: tros-humble-body-tracking
+Version: 2.0.2-jammy.20240519.030610
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@horizon.ai>
+Installed-Size: 16868
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, ros-humble-rosidl-default-runtime, tros-humble-ai-msgs, tros-humble-hand-gesture-detection, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-body-tracking_2.0.2-jammy.20240519.030610_arm64.deb
+Size: 16703648
+MD5sum: cd8c645e38e0689c6e95282bfe70a8e3
+SHA1: 5d19b1af549cea813037ebb4286dec907d328a13
+SHA256: 1baf1eda33b33700123eed3434c5175d4e6ab2f9b4ec7781fe5030112db26ca7
+Section: misc
+Priority: optional
+Description: TogetheROS body tracking
+
+Package: tros-humble-body-tracking
+Version: 2.1.1-jammy.20250620.113631
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 16864
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, ros-humble-rosidl-default-runtime, tros-humble-ai-msgs, tros-humble-hand-gesture-detection, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-body-tracking_2.1.1-jammy.20250620.113631_arm64.deb
+Size: 16703896
+MD5sum: 0d29f7bc295e2d08f37defce24bd51ea
+SHA1: 58dc9e06dc75d742c89dbf2af102b6ee6b5d8490
+SHA256: 7c1d50af5807618e5edcd5a3f867f8272fb80bda11ca73b6eaf5b83b9b7213ce
+Section: misc
+Priority: optional
+Description: TogetheROS body tracking
+
+Package: tros-humble-body-tracking
+Version: 2.1.1-jammy.20250703.025223
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 16864
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, ros-humble-rosidl-default-runtime, tros-humble-ai-msgs, tros-humble-hand-gesture-detection, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-body-tracking_2.1.1-jammy.20250703.025223_arm64.deb
+Size: 16703912
+MD5sum: bf4036c69aa6623dbf63b488e817cde8
+SHA1: f5b7ed10569a09401a22a75e26d99799cc1efd78
+SHA256: 0f0faa7ef9ae6ea5a777d6c06a1f8417562f844ca442379c2c54f9b7333f7ffa
+Section: misc
+Priority: optional
+Description: TogetheROS body tracking
+
+Package: tros-humble-chat-robot
+Version: 2.0.1-20240527070052
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 160
+Depends: tros-humble-hobot-audio (>= 2.3.0), tros-humble-hobot-audio (<< 3.0.0), hobot-gpt, tros-humble-hobot-tts (>= 2.0.5), tros-humble-hobot-tts (<< 3.0.0)
+Filename: pool/main/jammy/nodehubs/tros-humble-chat-robot_2.0.1-20240527070052_arm64.deb
+Size: 5974
+MD5sum: 1693cb329212976ff88d44c3aceed8ac
+SHA1: ead83278b480b647fa2ed2cd05b5534548c1ec1c
+SHA256: e08890496604ca809c10f4f5a847247682566aeecfefa53ab8c086b515088147
+Description: A Chat Robot
+
+Package: tros-humble-chatbot
+Version: 0.1.0-20240524061943
+Architecture: arm64
+Maintainer: Nawal <1906800690@qq.com>
+Installed-Size: 160
+Depends: tros-humble-gpt-node (>= 0.1.0), tros-humble-gpt-node (<< 1.0.0), tros-humble-hobot-audio (>= 2.3.0), tros-humble-hobot-audio (<< 3.0.0), tros-humble-hobot-tts (>= 2.0.5), tros-humble-hobot-tts (<< 3.0.0)
+Filename: pool/main/jammy/nodehubs/tros-humble-chatbot_0.1.0-20240524061943_arm64.deb
+Size: 5698
+MD5sum: f73bb672f5a25472089bbc02c0475fdc
+SHA1: b13d4adebc44564ff48fabe1242f31c50e90efb0
+SHA256: 243fea8c13dd693fbfcdd49b0990353ac39a86712268b28baf284ff329657038
+Description: A Chat Robot
+
+Package: tros-humble-dnn-benchmark-example
+Version: 2.3.0-jammy.20240519.024516
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@horizon.ai>
+Installed-Size: 16369
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-dnn-benchmark-example_2.3.0-jammy.20240519.024516_arm64.deb
+Size: 12178422
+MD5sum: 8becf0882dafd373881caae13a4ed28a
+SHA1: d8832f5656aac7fc3d7d88d9c8d00b0284bfa366
+SHA256: 8375812be6618cb6403f8f92395d0170f128a73fe196adf8edeccf65acbbb95d
+Section: misc
+Priority: optional
+Description: TogetheROS dnn benchmark example
+
+Package: tros-humble-dnn-benchmark-example
+Version: 2.4.0-jammy.20250620.084004
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@d-robotics.cc>
+Installed-Size: 20541
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-benchmark-example_2.4.0-jammy.20250620.084004_arm64.deb
+Size: 15998690
+MD5sum: ce57c7a23171e8e0f40ce1d23d5788c7
+SHA1: 0f35b1ff0c6559233b1ddb02c91df49c42c1903c
+SHA256: da1b1ccfb1a007cabd6dee97e5ab5a61b43fc4310caa8f01d6107376f1ac66e3
+Section: misc
+Priority: optional
+Description: TogetheROS dnn benchmark example
+
+Package: tros-humble-dnn-benchmark-example
+Version: 2.4.0-jammy.20250702.100905
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@d-robotics.cc>
+Installed-Size: 20541
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-benchmark-example_2.4.0-jammy.20250702.100905_arm64.deb
+Size: 15998674
+MD5sum: 142014894e760e503d2ba0e7a891b008
+SHA1: a3c841f6692ad0e08b2d19d6332d1ea03ec88f4d
+SHA256: d96727bfa536210c1e7be1b79e0d6633b0a23675ea22c55a23b2970ab2c49edf
+Section: misc
+Priority: optional
+Description: TogetheROS dnn benchmark example
+
+Package: tros-humble-dnn-node
+Version: 2.3.0-jammy.20240521.030431
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 544
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), hobot-dnn, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-dnn-node_2.3.0-jammy.20240521.030431_arm64.deb
+Size: 155762
+MD5sum: f168f80548394ce5b526ed77baa1e3ea
+SHA1: 36fefec670dc9a9f40622e44f53d81a9dc20ed5e
+SHA256: ec7b56f099db255e1d4daa3c43dfcbde1542ef5481eb6aa004939d2baa555c8f
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node
+
+Package: tros-humble-dnn-node
+Version: 2.4.1-jammy.20250620.083513
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 709
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), hobot-dnn, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node_2.4.1-jammy.20250620.083513_arm64.deb
+Size: 201264
+MD5sum: 80f70f3cc4b98cef0e099f222f85b8bf
+SHA1: b91a1a7d002fb0a817f86ab105e8fd3516f834d8
+SHA256: 28c8859b6405291e34cd572294c6fd59a5c4a31e2757db3745dab9890abf10eb
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node
+
+Package: tros-humble-dnn-node
+Version: 2.5.2-jammy.20250701.100039
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 681
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), hobot-dnn, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node_2.5.2-jammy.20250701.100039_arm64.deb
+Size: 198188
+MD5sum: 4b04d9c98e8d895b7266acb0b4776305
+SHA1: 972d7f2cc09f3b35c549d2c8cb1b902b4b756713
+SHA256: 3b0bb660a2cf69aa75215147e70bb6e0eb08c7acf695d2a7ea882b9588489c53
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node
+
+Package: tros-humble-dnn-node
+Version: 2.5.2-jammy.20250702.100423
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 681
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), hobot-dnn, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node_2.5.2-jammy.20250702.100423_arm64.deb
+Size: 198200
+MD5sum: dbb834670a3df34fc3f76954fcfa0402
+SHA1: d357f7813c240ec826799f9e7415d42f3c2f9ef8
+SHA256: 888872505c995675956a2aabb1c1eacc8b11ac75295d6267aa772f21dda4dc7a
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node
+
+Package: tros-humble-dnn-node
+Version: 2.5.3-jammy.20250714.130018
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 701
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), hobot-dnn, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node_2.5.3-jammy.20250714.130018_arm64.deb
+Size: 199662
+MD5sum: 6008a1bd069040255ef709911fb9e8ad
+SHA1: e119e96536bcda21420d874135b2d6e47f8e302e
+SHA256: 7edf34a49ebe0716a2c17982cc57612459ed26bade4891af8ab9e0d660475553
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node
+
+Package: tros-humble-dnn-node
+Version: 2.5.4-jammy.20250813.073408
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 677
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), hobot-dnn, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node_2.5.4-jammy.20250813.073408_arm64.deb
+Size: 197060
+MD5sum: 0f01e4c7ba8442f8e65b7fbb91d06830
+SHA1: 20e457bd377cc8762b8d5b9b000d99b8a9e9c7ba
+SHA256: d08e78b69175bfc248559f8ac146d6eda3fcf41d055a399959ba6f2c95a08deb
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node
+
+Package: tros-humble-dnn-node-example
+Version: 2.3.0-jammy.20240519.031847
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 4723
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-dnn-node-example_2.3.0-jammy.20240519.031847_arm64.deb
+Size: 4032388
+MD5sum: f1d51d5dc81960cbe8f035734d1c52a3
+SHA1: 7efcf2b2ab7d73a2f1abb13dfe69080d0909db79
+SHA256: 5400dd6170932c2d6ce972881b12efcb3b6908dc91693f170dca9e02a66dd949
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node example
+
+Package: tros-humble-dnn-node-example
+Version: 2.4.1-jammy.20250620.112418
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 5053
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node-example_2.4.1-jammy.20250620.112418_arm64.deb
+Size: 4062278
+MD5sum: 19b867759cfdbc309d1fd72296f926e7
+SHA1: 8a34842f194e8a4f8c3173ad1016c1c866fa5b30
+SHA256: fe23affedb65ee37190a23d693b1d1b8e907acddcbd6a99f068e39382d527357
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node example
+
+Package: tros-humble-dnn-node-example
+Version: 2.5.0-jammy.20250702.125102
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 5061
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node-example_2.5.0-jammy.20250702.125102_arm64.deb
+Size: 4063792
+MD5sum: cf2407780425b683aed9c6a8eca9d2f9
+SHA1: c4d8a1d8b862ca8fbf584f7da56ef3c8d626f45e
+SHA256: d2153ec64092c871d515a639383b9d131260a301a1f152f5bd8edb0fe7b306bc
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node example
+
+Package: tros-humble-dnn-node-example
+Version: 2.5.3-jammy.20250714.115550
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 5067
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node-example_2.5.3-jammy.20250714.115550_arm64.deb
+Size: 4064250
+MD5sum: 93007c2da5d5225d92c3c48937a2c457
+SHA1: 9a534a0619969755fa359f1fcf0f2465659a6b0b
+SHA256: 07429d48f66cd7283c576723af8787be406d40b00e8d7c2377c85bad6a387bc2
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node example
+
+Package: tros-humble-dnn-node-sample
+Version: 2.3.2-jammy.20240519.031644
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 11232
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-dnn-node-sample_2.3.2-jammy.20240519.031644_arm64.deb
+Size: 6627232
+MD5sum: fe993590ceed83f9ad5c45d1a762ce38
+SHA1: 6346d1529d600cc3d7563b3d821bf2a2b15b12c6
+SHA256: 490cfa378cdcf5e72bfe90bd599ba4e3a6c70de89dbdccc624a179c7329c5b3b
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node sample
+
+Package: tros-humble-dnn-node-sample
+Version: 2.3.2-jammy.20250620.112657
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 11236
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-flann4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node-sample_2.3.2-jammy.20250620.112657_arm64.deb
+Size: 6627182
+MD5sum: 3ebfcfcd135cb0ea496ba30f208707af
+SHA1: d64470b41d24443d323d72d8fd25ca093ef166d7
+SHA256: 20e180a254b66d3746d3c79d44532bcfd62505418e9f3bccc82aed49c1a21aea
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node sample
+
+Package: tros-humble-dnn-node-sample
+Version: 2.3.2-jammy.20250703.023646
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 11236
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-flann4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-cv, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-dnn-node-sample_2.3.2-jammy.20250703.023646_arm64.deb
+Size: 6627200
+MD5sum: 43ac2b41490c2d0c43e037234f56df2f
+SHA1: 2623fb09590f784dd7903d0f862857809b0e20cb
+SHA256: 7876ccc70a4a6d14f72a5e8a7a6a87cf1978284be9f2b1d9595798ca556fa332
+Section: misc
+Priority: optional
+Description: TogetheROS dnn node sample
+
+Package: tros-humble-elevation-net
+Version: 2.1.0-jammy.20240519.023912
+Architecture: arm64
+Maintainer: xue.liang <xue.liang@horizon.ai>
+Installed-Size: 5948
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-elevation-net_2.1.0-jammy.20240519.023912_arm64.deb
+Size: 3454726
+MD5sum: 61bdf42df20545177997bfafd09cdddc
+SHA1: 4e3a5438777e02d1e4d4952792040307fa646ddc
+SHA256: f539566bd206b962920307333191018a6c700d6b05870e044c84168015b16b42
+Section: misc
+Priority: optional
+Description: TogetheROS elevation net
+
+Package: tros-humble-elevation-net
+Version: 2.2.1-jammy.20250620.111108
+Architecture: arm64
+Maintainer: xue.liang <xue.liang@d-robotics.cc>
+Installed-Size: 5932
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-flann4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-elevation-net_2.2.1-jammy.20250620.111108_arm64.deb
+Size: 3446668
+MD5sum: 23c98751dab26ccceeea787542cb4037
+SHA1: 279877c1fc283386e610ab2548d0d7ca3baa532c
+SHA256: 67423cb3a468d26cacb1bc02150348abb0306f31b8113d4be606a154b620c31f
+Section: misc
+Priority: optional
+Description: TogetheROS elevation net
+
+Package: tros-humble-elevation-net
+Version: 2.2.1-jammy.20250702.123728
+Architecture: arm64
+Maintainer: xue.liang <xue.liang@d-robotics.cc>
+Installed-Size: 5932
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-flann4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-elevation-net_2.2.1-jammy.20250702.123728_arm64.deb
+Size: 3446846
+MD5sum: 5f513c9d3ce178ac404228fdcde932f5
+SHA1: 4a8cf07dccce10fde66b2c8723138794ebfb821a
+SHA256: 4dd8b0d41bb57455f2cc53bce093623b701c35f96696402b4563d5aeb2ddb785
+Section: misc
+Priority: optional
+Description: TogetheROS elevation net
+
+Package: tros-humble-end
+Version: 0.0.0-20240509024433
+Architecture: arm64
+Maintainer: xgs <xgs11@qq.com>
+Installed-Size: 1016
+Filename: pool/main/jammy/nodehubs/tros-humble-end_0.0.0-20240509024433_arm64.deb
+Size: 132398
+MD5sum: 12480751cb352b7998efa8a2c56abcc1
+SHA1: 695e734d24be6470e44405ec11ab3fd7b663dbd0
+SHA256: 1cab61cfc12c0928a3856487f0cb66c414dce6161aa08a3c84eb795001fbd2ff
+Description: TODO: Package description
+
+Package: tros-humble-face-age-detection
+Version: 2.3.1-jammy.20250620.110312
+Architecture: arm64
+Maintainer: zhikang.zeng <zhikang.zeng@d-robotics.cc>
+Installed-Size: 2645
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-face-age-detection_2.3.1-jammy.20250620.110312_arm64.deb
+Size: 1771952
+MD5sum: 02e107cc22f31329765ef72c003f4a7d
+SHA1: c268e249f68a41d5d32a138e21ed7d7d8ada2ea8
+SHA256: e07146a6f12980dc8e8bc016f1d6c9a85f05d3df2ae6203e658d5ee22f96ddda
+Section: misc
+Priority: optional
+Description: TogetheROS face age detection
+
+Package: tros-humble-face-age-detection
+Version: 2.3.1-jammy.20250702.122849
+Architecture: arm64
+Maintainer: zhikang.zeng <zhikang.zeng@d-robotics.cc>
+Installed-Size: 2645
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-face-age-detection_2.3.1-jammy.20250702.122849_arm64.deb
+Size: 1772030
+MD5sum: af0a8b73b58b917f9ec8b083046e1a4e
+SHA1: 974e629e7aa4d08fb750311ab91a26c42a3c4dc5
+SHA256: 07c68e4c382c875b70fad409ab3ffa57700085e72ff0d0552680bb77f6bac23c
+Section: misc
+Priority: optional
+Description: TogetheROS face age detection
+
+Package: tros-humble-face-landmarks-detection
+Version: 2.3.1-jammy.20250620.110534
+Architecture: arm64
+Maintainer: zhikang.zeng <zhikang.zeng@d-robotics.cc>
+Installed-Size: 4058
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-face-landmarks-detection_2.3.1-jammy.20250620.110534_arm64.deb
+Size: 2897622
+MD5sum: 2cb7a0f0230fb548ecfff9723e23bc24
+SHA1: a28b54997e6028a75afec091ba3f4d44601cef85
+SHA256: 02257712ba3fbe8085bdac8ddff1aa0a688a18495d98ba159b6010df52a05899
+Section: misc
+Priority: optional
+Description: TogetheROS face landmarks detection
+
+Package: tros-humble-face-landmarks-detection
+Version: 2.3.1-jammy.20250702.123110
+Architecture: arm64
+Maintainer: zhikang.zeng <zhikang.zeng@d-robotics.cc>
+Installed-Size: 4058
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-face-landmarks-detection_2.3.1-jammy.20250702.123110_arm64.deb
+Size: 2897554
+MD5sum: 0626e7152ac833ed01a850f126303add
+SHA1: b700e92696eb9b3b2cfc4d0331c954f531a98c0b
+SHA256: d96abbb36cd3ccd28d886d17bd28cf71af42cd49a765ed799508a000ead82a5c
+Section: misc
+Priority: optional
+Description: TogetheROS face landmarks detection
+
+Package: tros-humble-first-node
+Version: 0.0.0-20240607074910
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 168
+Depends: ros-humble-geometry-msgs, ros-humble-turtlesim
+Filename: pool/main/jammy/nodehubs/tros-humble-first-node_0.0.0-20240607074910_arm64.deb
+Size: 6360
+MD5sum: b3fb1c00c02a1224dbe960b1791280d6
+SHA1: ffc370005550649610a64cc470f59ddadfa2b8eb
+SHA256: 433e9e08afe81bc48c743a1f7907bd2b5189f84086c5010259899cb0150e0c84
+Description: TODO: Package description
+
+Package: tros-humble-first-node
+Version: 0.0.0-20240821033656
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 168
+Depends: ros-humble-geometry-msgs, ros-humble-turtlesim
+Filename: pool/main/jammy/nodehubs/tros-humble-first-node_0.0.0-20240821033656_arm64.deb
+Size: 6358
+MD5sum: 5e49a6267bac976ce5fc628667ee732c
+SHA1: 34768074b5866d55da2e230e08db1d5fbf5d4820
+SHA256: 8d833b1a0b6f87fcb59fcd7fd7d25b53ce484168f9b3bc59b7c5bb9ab58559b2
+Description: TODO: Package description
+
+Package: tros-humble-first-node
+Version: 0.0.0-20240821035648
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 168
+Depends: ros-humble-geometry-msgs, ros-humble-turtlesim
+Filename: pool/main/jammy/nodehubs/tros-humble-first-node_0.0.0-20240821035648_arm64.deb
+Size: 6348
+MD5sum: f3ac5f0e20605c4868c139e2009e4ed6
+SHA1: a967f69a69b5e78dc1b493068336e107cb3e402e
+SHA256: 3f18fc808b4e82d035a8a577d5018ac1cf2cbdf35e57fa1c15624665c737c561
+Description: TODO: Package description
+
+Package: tros-humble-gesture-control
+Version: 2.1.0-jammy.20240519.030403
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 8913
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-ai-msgs, tros-humble-hand-gesture-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-gesture-control_2.1.0-jammy.20240519.030403_arm64.deb
+Size: 8721012
+MD5sum: 06315e54994b3bb85f30d61fad592418
+SHA1: e4d108cc43ab4e0c94c2b526d9b16786207b5631
+SHA256: 6ab4348f59e0fdb2cf68d25dafc8d81e8c6b760a6279fce603d42e034826788e
+Section: misc
+Priority: optional
+Description: TogetheROS gesture control
+
+Package: tros-humble-gesture-control
+Version: 2.1.0-jammy.20250620.113840
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 8909
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-ai-msgs, tros-humble-hand-gesture-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-gesture-control_2.1.0-jammy.20250620.113840_arm64.deb
+Size: 8722060
+MD5sum: 39ea52c74b7be1b14c7947f947909919
+SHA1: 04ecb1a093e97ba6538ecc27e58bab14e38697d7
+SHA256: d3dda9c6b94c5f7c7cb3a843f2e1493733a30cd23f14bb537a9e3f364d9c7588
+Section: misc
+Priority: optional
+Description: TogetheROS gesture control
+
+Package: tros-humble-gesture-control
+Version: 2.1.0-jammy.20250703.025433
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 8909
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-ai-msgs, tros-humble-hand-gesture-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-gesture-control_2.1.0-jammy.20250703.025433_arm64.deb
+Size: 8722068
+MD5sum: b02418c3d4d0d28aa9b3ba81066da7ce
+SHA1: a2d705d065e4c911928a8a159892aed0050d41ef
+SHA256: 56bbe78cc79d953cd696817c23fc5f18b7e2eaac42ae1e895a03b2a17f9b4a37
+Section: misc
+Priority: optional
+Description: TogetheROS gesture control
+
+Package: tros-humble-gpt-node
+Version: 0.1.0-20240520051158
+Architecture: arm64
+Maintainer: Nawal <1906800690@qq.com>
+Installed-Size: 4052
+Depends: ros-humble-rclcpp, ros-humble-std-msgs
+Filename: pool/main/jammy/nodehubs/tros-humble-gpt-node_0.1.0-20240520051158_arm64.deb
+Size: 434282
+MD5sum: 973f1a678bb13299970c7f0c47f5d2a9
+SHA1: 8f2bc58df9238618c83e53659f80f2324d0b8a6f
+SHA256: d3c86c4da081e10527596aff3a5db748dcf4294ee24bacfdb0a274150262c780
+Description: ROS2 Node for ChatGPT integration
+
+Package: tros-humble-hand-gesture-detection
+Version: 2.3.0-jammy.20240519.030111
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 5873
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hand-lmk-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hand-gesture-detection_2.3.0-jammy.20240519.030111_arm64.deb
+Size: 3982658
+MD5sum: 16d6a7145b27f1cf41cf9d83b190cb97
+SHA1: cf54b1bd3dfdd4dc892836a41696b9173e06bcc1
+SHA256: e61a439156e79131d7643214fea1b76beb9e99b32eed427a87da4e68631e78aa
+Section: misc
+Priority: optional
+Description: TogetheROS hand gesture detection
+
+Package: tros-humble-hand-gesture-detection
+Version: 2.4.1-jammy.20250620.113411
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 5877
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hand-lmk-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hand-gesture-detection_2.4.1-jammy.20250620.113411_arm64.deb
+Size: 4167264
+MD5sum: f240d7d21913be7234ce0da8b0c3345d
+SHA1: 19ad2f40a20bfb92cbaff96ce1afc9787298f83f
+SHA256: e3acefb8c282c57cee0ac3e31166562791eea17ab27481f08fd2e9d17c6af328
+Section: misc
+Priority: optional
+Description: TogetheROS hand gesture detection
+
+Package: tros-humble-hand-gesture-detection
+Version: 2.4.1-jammy.20250703.025001
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 5877
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hand-lmk-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hand-gesture-detection_2.4.1-jammy.20250703.025001_arm64.deb
+Size: 4166776
+MD5sum: 4b1b7a41c20bfa180368198668118d87
+SHA1: 1a68736abb78ce2161ebc5f88f98f3d70c4ffe28
+SHA256: 01ce9143aa10bdd570ff933dc9f03b6f118e993df4008ef6909f42668d3b40ca
+Section: misc
+Priority: optional
+Description: TogetheROS hand gesture detection
+
+Package: tros-humble-hand-lmk-detection
+Version: 2.3.0-jammy.20240519.025759
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 7951
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hand-lmk-detection_2.3.0-jammy.20240519.025759_arm64.deb
+Size: 4781608
+MD5sum: c69a8010305d3f89f4d2d9ae14fae19c
+SHA1: 96ef4417af6ff8eea3df8ce8b627040f6282ee53
+SHA256: a542264e25a6ad0b31cb3e2bcc932caf2d53d4e0533c85a4c7944808a816a0e7
+Section: misc
+Priority: optional
+Description: TogetheROS hand landmark detection
+
+Package: tros-humble-hand-lmk-detection
+Version: 2.4.1-jammy.20250620.113148
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 4690
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hand-lmk-detection_2.4.1-jammy.20250620.113148_arm64.deb
+Size: 3145314
+MD5sum: a76f7f9a31b229a18894b76f1afacdfe
+SHA1: 534bd2d39e275367ec08096cee8ae89460eb1c18
+SHA256: be90f1a8589cf96042586bb0da58ece38a0dd9b612bc65376ff4581a6ef5fa69
+Section: misc
+Priority: optional
+Description: TogetheROS hand landmark detection
+
+Package: tros-humble-hand-lmk-detection
+Version: 2.4.1-jammy.20250703.024732
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 4690
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hand-lmk-detection_2.4.1-jammy.20250703.024732_arm64.deb
+Size: 3145296
+MD5sum: a49ca326962fc558f3653f79bfe4c5ba
+SHA1: e0afd1f30261b57c701b3d5be8af14e6e279793a
+SHA256: 894feb6102cb6857dc72678cc4bc481a1761fa92b3bcfbd25ef8cb7942bb3d57
+Section: misc
+Priority: optional
+Description: TogetheROS hand landmark detection
+
+Package: tros-humble-hbm-img-msgs
+Version: 2.0.0-jammy.20240518.232604
+Architecture: arm64
+Maintainer: wenli <wenli.wu@horizon.ai>
+Installed-Size: 827
+Depends: libc6 (>= 2.17), libpython3.10 (>= 3.10.0), libstdc++6 (>= 4.1.1), ros-humble-fastcdr, ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hbm-img-msgs_2.0.0-jammy.20240518.232604_arm64.deb
+Size: 62986
+MD5sum: 9e3ab553aec77486ce6337ca0ed6ec52
+SHA1: c0e12592a5d9a17d1b5b44fa15069a5236f6ec9d
+SHA256: b86ae56b2b71a522bc7a5fdbc06394e79a0128aad5ee72e4cec5f3ea8afe178f
+Section: misc
+Priority: optional
+Description: TogetheROS hbmem image messages
+
+Package: tros-humble-hbm-img-msgs
+Version: 2.0.0-jammy.20250620.104811
+Architecture: arm64
+Maintainer: wenli <wenli.wu@d-robotics.cc>
+Installed-Size: 833
+Depends: libc6 (>= 2.17), libpython3.10 (>= 3.10.0), libstdc++6 (>= 4.1.1), ros-humble-fastcdr, ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hbm-img-msgs_2.0.0-jammy.20250620.104811_arm64.deb
+Size: 63572
+MD5sum: 59b69028d623cc3d71e97cce717813af
+SHA1: 8baa56e475bba62e0d4d9f7c67a297ff8ebe6eec
+SHA256: ff83da20f2a55473a642fc3cb90484371126d1892bd992161b48cbaa32088d96
+Section: misc
+Priority: optional
+Description: TogetheROS hbmem image messages
+
+Package: tros-humble-hbm-img-msgs
+Version: 2.0.0-jammy.20250702.121325
+Architecture: arm64
+Maintainer: wenli <wenli.wu@d-robotics.cc>
+Installed-Size: 833
+Depends: libc6 (>= 2.17), libpython3.10 (>= 3.10.0), libstdc++6 (>= 4.1.1), ros-humble-fastcdr, ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hbm-img-msgs_2.0.0-jammy.20250702.121325_arm64.deb
+Size: 63510
+MD5sum: 706116537c3cc36de89b9c9c1086f67e
+SHA1: 6975fe7b9872f52cb587f3fb458b0876b4199131
+SHA256: 16bba4fb74127ef9ebbff0b789f8ea51686cda58bb956253519236023f9ef007
+Section: misc
+Priority: optional
+Description: TogetheROS hbmem image messages
+
+Package: tros-humble-hello-word
+Version: 0.0.0-20240723083846
+Architecture: arm64
+Maintainer: xgs <xgs11@qq.com>
+Installed-Size: 1020
+Filename: pool/main/jammy/nodehubs/tros-humble-hello-word_0.0.0-20240723083846_arm64.deb
+Size: 132602
+MD5sum: 70ccbfe2d108d11800ad3430172093cb
+SHA1: 941781568bb8ffcfc6b3640548e797c5e879743f
+SHA256: 7dbfa1c7819f7928882fd8ebdd8c3f0fa070aece214dfccc5cbc95091f131b53
+Description: TODO: Package description
+
+Package: tros-humble-hobot-arm
+Version: 2.0.0-20240520083025
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 3384
+Depends: tros-humble-ai-msgs (>= 2.0.0), tros-humble-ai-msgs (<< 3.0.0), ros-humble-rclcpp
+Filename: pool/main/jammy/nodehubs/tros-humble-hobot-arm_2.0.0-20240520083025_arm64.deb
+Size: 347400
+MD5sum: 6682beab38f3d67e0d0f7465101cf3e7
+SHA1: c6e27ab42470434399e85f4d80fbaf47f659fc52
+SHA256: 65dea095964294d6f20c79a20e5ed2d2eb057651ca49396000574756c248e1bb
+Description: horizonRDK Robotic arm device
+
+Package: tros-humble-hobot-audio
+Version: 2.3.1-jammy.20240520.072910
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 151198
+Depends: libasound2 (>= 1.0.16), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 11), hobot-multimedia-dev, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-audio_2.3.1-jammy.20240520.072910_arm64.deb
+Size: 71139850
+MD5sum: 2f5562d46fc889c62401b513de79a393
+SHA1: 65a915ceaf6a22fc1823208df6784de1649c8067
+SHA256: f84a89709ae12a20a83fad235d96bb9f717b8482e381cd9ffb7ed87ecda89fe2
+Section: misc
+Priority: optional
+Description: TogetheROS hobot audio
+
+Package: tros-humble-hobot-audio
+Version: 2.3.1-jammy.20250620.104236
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 151198
+Depends: libasound2 (>= 1.0.16), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 11), hobot-multimedia-dev, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-audio_2.3.1-jammy.20250620.104236_arm64.deb
+Size: 71140660
+MD5sum: d5c5c4a82bd806f1c96ebe07d33114a0
+SHA1: ae50df1ad5a5db779504ef5185369a7f0daff77c
+SHA256: fa3803e4a404cea159785312a0549149a855df58df0e4b89dad37e0bc169c69f
+Section: misc
+Priority: optional
+Description: TogetheROS hobot audio
+
+Package: tros-humble-hobot-audio
+Version: 2.3.1-jammy.20250702.120746
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 151198
+Depends: libasound2 (>= 1.0.16), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 11), hobot-multimedia-dev, ros-humble-ament-cmake-gtest, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-audio-msg, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-audio_2.3.1-jammy.20250702.120746_arm64.deb
+Size: 71140674
+MD5sum: 90efcb2340093822f053904d9bc96d21
+SHA1: 7628153c8bb53c2055e78c65126e2c5aad28298c
+SHA256: 13cb3549ee2ffccec6ff4215e70f99b89c73a82dcfb8d20af3ed78b2a894b6b3
+Section: misc
+Priority: optional
+Description: TogetheROS hobot audio
+
+Package: tros-humble-hobot-cartographer
+Version: 0.0.1-20240520084344
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 196
+Depends: libgraphicsmagick++-q16-12, ros-foxy-cartographer-ros
+Filename: pool/main/jammy/nodehubs/tros-humble-hobot-cartographer_0.0.1-20240520084344_arm64.deb
+Size: 12232
+MD5sum: defef60dde28d2ba166b7b562ba24e7a
+SHA1: 24dbec1a21bfc014aa969ceacbdc601304ed08fb
+SHA256: b56eb8bb2c546da8f0f45a671d3a844251c271f5702d7fd2403872371d6c7ee7
+Description: TODO: Package description
+
+Package: tros-humble-hobot-chatbot
+Version: 2.0.1-jammy.20240519.040215
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 44
+Depends: tros-humble-hobot-audio, tros-humble-hobot-llm, tros-humble-hobot-tts, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-chatbot_2.0.1-jammy.20240519.040215_arm64.deb
+Size: 5296
+MD5sum: 9986702910cf7a25bd5fcda2e4565ff6
+SHA1: 100e1c6de70009ec9f11c97ba4532ff6a42a64e8
+SHA256: 34d5fd92419f55480f8eb0823a1491eaaecc183838b58b3ff852990edbad36ed
+Section: misc
+Priority: optional
+Description: A Edge Side Chat Robot
+
+Package: tros-humble-hobot-chatbot
+Version: 2.0.1-jammy.20250620.112135
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 44
+Depends: tros-humble-hobot-audio, tros-humble-hobot-llm, tros-humble-hobot-tts, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-chatbot_2.0.1-jammy.20250620.112135_arm64.deb
+Size: 5268
+MD5sum: dd2129761c1b61b10c9523fa88f13d14
+SHA1: 99a4b65fcd372abe549b27244b155a61782b07b4
+SHA256: 8442c3c9cc537f2a4b870fc3b66dc6c4a9d26cc41b47be31d74e3cd37ba590d1
+Section: misc
+Priority: optional
+Description: A Edge Side Chat Robot
+
+Package: tros-humble-hobot-chatbot
+Version: 2.0.1-jammy.20250702.124804
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 44
+Depends: tros-humble-hobot-audio, tros-humble-hobot-llm, tros-humble-hobot-tts, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-chatbot_2.0.1-jammy.20250702.124804_arm64.deb
+Size: 5300
+MD5sum: 70431b532923ad344fb29368b1b196f9
+SHA1: 112ada0d655136568d2ecb63466dd6ad8ee18bdd
+SHA256: 46740b6e0b9afd89e8669155971d76caca5dd2bc1585f1f6a38ba6092e5e1b64
+Section: misc
+Priority: optional
+Description: A Edge Side Chat Robot
+
+Package: tros-humble-hobot-codec
+Version: 2.2.0-jammy.20240518.234534
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@horizon.ai>
+Installed-Size: 13282
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-codec_2.2.0-jammy.20240518.234534_arm64.deb
+Size: 10340072
+MD5sum: 6e0286bbf4e82c98a1b832c782c3e4d5
+SHA1: 4408e93ecc52a085aa9fdc0976783d9b44dc0d88
+SHA256: c7bb94bc89a4e07d50f142b2c486addb23bb560afdea37fc64a2236990c4467e
+Section: misc
+Priority: optional
+Description: TogetheROS hobot codec
+
+Package: tros-humble-hobot-codec
+Version: 2.3.1-jammy.20250620.111811
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@d-robotics.cc>
+Installed-Size: 13995
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-codec_2.3.1-jammy.20250620.111811_arm64.deb
+Size: 10386362
+MD5sum: eae15290dc2fef4c4572ecedf423810c
+SHA1: 2728390c4fef8b2700a44cf10c18a0605ba9faa5
+SHA256: 7e0ebdf8906a87ed02fd35c78edade16274deec073dd0ae5ed7cfcd0ec07dbfa
+Section: misc
+Priority: optional
+Description: TogetheROS hobot codec
+
+Package: tros-humble-hobot-codec
+Version: 2.3.1-jammy.20250702.124437
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@d-robotics.cc>
+Installed-Size: 13995
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-codec_2.3.1-jammy.20250702.124437_arm64.deb
+Size: 10386200
+MD5sum: e00be9e0b032ffc24846217bbc406bc5
+SHA1: b170f0cd193faf5630693118196f5fa424502612
+SHA256: 601b1eb10461f16c3049bfcac4f698f5f668ecfd13177b66d232251dcd6334bb
+Section: misc
+Priority: optional
+Description: TogetheROS hobot codec
+
+Package: tros-humble-hobot-cv
+Version: 2.1.3-jammy.20240519.024740
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@horizon.ai>
+Installed-Size: 1961
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 9), hobot-multimedia-dev, ros-humble-rclcpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-cv_2.1.3-jammy.20240519.024740_arm64.deb
+Size: 894626
+MD5sum: 495506980c7641d0d399a5687f8a4e4c
+SHA1: 06f50c4942ef60103da0c7505cd873e6bd7ad3f1
+SHA256: 72bd6fc1e426e3a1fb2e76d19aa2a84b8ed9d010181443b914a8b2aa0b7be34a
+Section: misc
+Priority: optional
+Description: TogetheROS hobot cv
+
+Package: tros-humble-hobot-cv
+Version: 2.3.0-jammy.20250620.085257
+Architecture: arm64
+Maintainer: liuzw <guangyuan.ning@d-robotics.cc>
+Installed-Size: 1863
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 9), hobot-multimedia-dev, ros-humble-rclcpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-cv_2.3.0-jammy.20250620.085257_arm64.deb
+Size: 877710
+MD5sum: b80c8e96296b2e7a494d501e12d6ed55
+SHA1: b2472b51f74623842235bbbae1994fe10043401b
+SHA256: 232afdb495c2ca4fb4aa46f4edae03043e2f5dbe467650fcdfecfa529fd0937c
+Section: misc
+Priority: optional
+Description: TogetheROS hobot cv
+
+Package: tros-humble-hobot-cv
+Version: 2.3.0-jammy.20250702.102006
+Architecture: arm64
+Maintainer: liuzw <guangyuan.ning@d-robotics.cc>
+Installed-Size: 1863
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 9), hobot-multimedia-dev, ros-humble-rclcpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-cv_2.3.0-jammy.20250702.102006_arm64.deb
+Size: 877762
+MD5sum: b6eeb0baf692b4a1d8c34c588383c1e4
+SHA1: ce5a390e584c796fe5bf73b3e68c6cddfebe5b9e
+SHA256: cf7a185a8dba27aa24ebf2367ada821f453426de34a4d8ea11c5202cbf6725c0
+Section: misc
+Priority: optional
+Description: TogetheROS hobot cv
+
+Package: tros-humble-hobot-falldown-detection
+Version: 2.0.0-jammy.20240519.025619
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@horizon.ai>
+Installed-Size: 373
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-falldown-detection_2.0.0-jammy.20240519.025619_arm64.deb
+Size: 103120
+MD5sum: f4ce3e2f80e2e3b51f4e8a9b465d99ee
+SHA1: e2237652ac6609f38c5a11d8d6b9ba2563d59a0a
+SHA256: a4c88c3e3f488b5e69d55e738035d1d3756ab9e794a76c3f45845608e38c0104
+Section: misc
+Priority: optional
+Description: TogetheROS hobot falldown detection
+
+Package: tros-humble-hobot-falldown-detection
+Version: 2.0.0-jammy.20250620.113035
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@horizon.ai>
+Installed-Size: 373
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-falldown-detection_2.0.0-jammy.20250620.113035_arm64.deb
+Size: 102734
+MD5sum: 3e9a57ab36f23b6b37f7b830220901ea
+SHA1: 5bfa173a5d16f72eb48d97b507f17173daaf5fdb
+SHA256: bc6ac024008571adf94889ceea3b0a526aaf9a19739d3e61434308ed1e651000
+Section: misc
+Priority: optional
+Description: TogetheROS hobot falldown detection
+
+Package: tros-humble-hobot-falldown-detection
+Version: 2.0.0-jammy.20250703.024027
+Architecture: arm64
+Maintainer: liuzw <zhenwei.liu@horizon.ai>
+Installed-Size: 373
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-mono2d-body-detection, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-falldown-detection_2.0.0-jammy.20250703.024027_arm64.deb
+Size: 102302
+MD5sum: e43ffed4317738f991eca0b0d4cfcd76
+SHA1: f70696532e7c0c9365b00744b56e8cc49806d6e1
+SHA256: e88373a4069da6d5d1a0d79ad4507542f92c1486031da9565afbe313fab49ab5
+Section: misc
+Priority: optional
+Description: TogetheROS hobot falldown detection
+
+Package: tros-humble-hobot-hdmi
+Version: 2.1.0-jammy.20240518.232723
+Architecture: arm64
+Maintainer: wuwenli <wenli.wu@horizon.ai>
+Installed-Size: 437
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-hdmi_2.1.0-jammy.20240518.232723_arm64.deb
+Size: 107352
+MD5sum: 114f45b421d345394a92b06b1c5c8dcc
+SHA1: 996a485fb5083a68ca0ee5c4df84f5eab2c526ff
+SHA256: efa786a7ae216b11ea2f6650173c55da127a850d6b1b9ffac6ec7ce76372a512
+Section: misc
+Priority: optional
+Description: TogetheROS image display through hdmi
+
+Package: tros-humble-hobot-hdmi
+Version: 2.4.2-jammy.20250620.111645
+Architecture: arm64
+Maintainer: wuwenli <wenli.wu@horizon.ai>
+Installed-Size: 3491
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), hobot-multimedia-dev, ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-hbm-img-msgs, tros-humble-hobot-cv, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-hdmi_2.4.2-jammy.20250620.111645_arm64.deb
+Size: 2064978
+MD5sum: fe99865c50d683f475a5045ee10e47cb
+SHA1: 9ac7e629ff5614977255ddf6aa19dff0be3965a2
+SHA256: 8b6f7bd50c7948e437390e73c35cba56f7f72a540d8a9785fdaea8b62a800e33
+Section: misc
+Priority: optional
+Description: TogetheROS image display through hdmi
+
+Package: tros-humble-hobot-hdmi
+Version: 2.4.2-jammy.20250702.124311
+Architecture: arm64
+Maintainer: wuwenli <wenli.wu@horizon.ai>
+Installed-Size: 3491
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), hobot-multimedia-dev, ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-hbm-img-msgs, tros-humble-hobot-cv, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-hdmi_2.4.2-jammy.20250702.124311_arm64.deb
+Size: 2065006
+MD5sum: d9cd05f2f5c02d302511c27d65cef740
+SHA1: fa89ecade3a9be0ebb0fa224289827706d440714
+SHA256: 73788bc7434b68f4aac5b47a03ed8f8b2723cd236e5f338d5df36f944b351630
+Section: misc
+Priority: optional
+Description: TogetheROS image display through hdmi
+
+Package: tros-humble-hobot-image-publisher
+Version: 2.1.0-jammy.20240519.025212
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 22264
+Depends: libavcodec58 (>= 7:4.4), libavformat58 (>= 7:4.4), libavutil56 (>= 7:4.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-image-publisher_2.1.0-jammy.20240519.025212_arm64.deb
+Size: 15083530
+MD5sum: 1cfecd6b28fccee386d43da3774779ed
+SHA1: 96293af18b087ccfbc3b6857124c7f7c2b5358bf
+SHA256: 0c58cba6be631e9e0a18afb22cc8ac9cee46d3a203709947d775957c73326108
+Section: misc
+Priority: optional
+Description: TogetheROS hobot image publisher
+
+Package: tros-humble-hobot-image-publisher
+Version: 2.2.1-jammy.20250620.112300
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 22264
+Depends: libavcodec58 (>= 7:4.4), libavformat58 (>= 7:4.4), libavutil56 (>= 7:4.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-image-publisher_2.2.1-jammy.20250620.112300_arm64.deb
+Size: 15082316
+MD5sum: efbaa55eeb7d0696c81466406e306545
+SHA1: 5b8153f4cda0a6d6160d2822f0cd24ed05673be7
+SHA256: 64428da8457e6bd1c8e4c8952353cd1a179e467b95b0e06dfbe93dc1561efd92
+Section: misc
+Priority: optional
+Description: TogetheROS hobot image publisher
+
+Package: tros-humble-hobot-image-publisher
+Version: 2.2.1-jammy.20250702.124941
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 22264
+Depends: libavcodec58 (>= 7:4.4), libavformat58 (>= 7:4.4), libavutil56 (>= 7:4.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-hbm-img-msgs, tros-humble-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-image-publisher_2.2.1-jammy.20250702.124941_arm64.deb
+Size: 15082306
+MD5sum: be45629ae962247b0a118a293b71f157
+SHA1: 0a4d077450c01eb2d9de7d37e3e7531ff1a72b94
+SHA256: e9e636023e86289157ab06a2511796cecbd18e83e34446e1ebd3efd99e634013
+Section: misc
+Priority: optional
+Description: TogetheROS hobot image publisher
+
+Package: tros-humble-hobot-llm
+Version: 2.1.0-jammy.20240519.024249
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.cc>
+Installed-Size: 3043
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-llm_2.1.0-jammy.20240519.024249_arm64.deb
+Size: 631574
+MD5sum: 0601dd91a12ede9c338f4a54fc5af993
+SHA1: 861d01f065cd463eb8a9e7a60fe23865063d4783
+SHA256: 6e83aa67219391e16780ce77295fb9ab04043a49f17d2f5bf093f4d1dce561c6
+Section: misc
+Priority: optional
+Description: A package for running Large Language Model(LLM)
+
+Package: tros-humble-hobot-llm
+Version: 2.2.0-jammy.20250620.084207
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 3047
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-llm_2.2.0-jammy.20250620.084207_arm64.deb
+Size: 633732
+MD5sum: c643ee0df36f5ced6412ed1cabe96ddb
+SHA1: 2feb7285d6c731c7549f2e2750cc95c480ab3c6e
+SHA256: fcfafaa19ba39d5d40b7a9c00963218140c2a173e879d069683e20ea5895359f
+Section: misc
+Priority: optional
+Description: A package for running Large Language Model(LLM)
+
+Package: tros-humble-hobot-llm
+Version: 2.2.0-jammy.20250702.101059
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 3047
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-llm_2.2.0-jammy.20250702.101059_arm64.deb
+Size: 633758
+MD5sum: 5392f68990f111532b4dea1ad061257d
+SHA1: 44a4fda0f1b2555e9f43661e9bfaecb5d16831a5
+SHA256: 4735889074c63f3b7e2d9bdf68496a9619ffe28395a0a4c6a6d82b13c2ca8b39
+Section: misc
+Priority: optional
+Description: A package for running Large Language Model(LLM)
+
+Package: tros-humble-hobot-mot
+Version: 2.0.2-jammy.20240518.232317
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 461
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-mot_2.0.2-jammy.20240518.232317_arm64.deb
+Size: 154624
+MD5sum: 305d74bd513aa6a270019f9a43709455
+SHA1: 175dc0458192413509b613b0bc8a5b2b1f22858b
+SHA256: 284c7ab9858cb4e87795b1e6caa06085149475c783cc6c8f452d9ad953ad3ed5
+Section: misc
+Priority: optional
+Description: TogetheROS hobot multiple object tracking
+
+Package: tros-humble-hobot-mot
+Version: 2.0.2-jammy.20250620.085117
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 461
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-mot_2.0.2-jammy.20250620.085117_arm64.deb
+Size: 154592
+MD5sum: 78ab6dce340e9b414391ac1d945c7091
+SHA1: 8b4fe19e3f8178d4080da2edf935e0f58aa118c1
+SHA256: 23ac90c1093b890606f73fded478ceba78bc2afacf095bf111bb3c5029dd744b
+Section: misc
+Priority: optional
+Description: TogetheROS hobot multiple object tracking
+
+Package: tros-humble-hobot-mot
+Version: 2.0.2-jammy.20250702.101848
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 461
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-mot_2.0.2-jammy.20250702.101848_arm64.deb
+Size: 154600
+MD5sum: 8845cc5f233075c7231dd105c5ef0c5e
+SHA1: c8538dd80b0f8c89e5729fbf8c9c05c75e38e327
+SHA256: 08993c001f982371d463c1bacc34543f656838108aff83089abe30278f02e897
+Section: misc
+Priority: optional
+Description: TogetheROS hobot multiple object tracking
+
+Package: tros-humble-hobot-rtsp-client
+Version: 1.0.0-jammy.20250620.104920
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 1658
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libgomp1 (>= 4.2.1), libstdc++6 (>= 11), ffmpeg, libavcodec-dev, libavformat-dev, libavutil-dev, libswscale-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-img-msgs, v4l-utils, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-rtsp-client_1.0.0-jammy.20250620.104920_arm64.deb
+Size: 473582
+MD5sum: 4ecc2bfc858942c20c469fef2b7c6b07
+SHA1: bd86379a23ffebbe2ae9807ad9c7f0cf35f1b9ce
+SHA256: 27554d73a24e7060b0afeedf3c8c44b875198b6ef13833532cac59dd9eb6f359
+Section: misc
+Priority: optional
+Description: TogetheROS hobot usb camera
+
+Package: tros-humble-hobot-rtsp-client
+Version: 1.0.0-jammy.20250702.121433
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 1658
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libgomp1 (>= 4.2.1), libstdc++6 (>= 11), ffmpeg, libavcodec-dev, libavformat-dev, libavutil-dev, libswscale-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-img-msgs, v4l-utils, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-rtsp-client_1.0.0-jammy.20250702.121433_arm64.deb
+Size: 473740
+MD5sum: d14e843750b1f58718aa1319c19a8fcc
+SHA1: 0a93f9a06b7223b87bc6e47928e5dc393e70bfc6
+SHA256: 055b710dd60ce18a0cf31a1d7c6d9cd103f8f0f1462a1d4a8c2e5d5621484da4
+Section: misc
+Priority: optional
+Description: TogetheROS hobot usb camera
+
+Package: tros-humble-hobot-shm
+Version: 0.0.1-jammy.20240519.000016
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 47
+Depends: tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-shm_0.0.1-jammy.20240519.000016_arm64.deb
+Size: 6036
+MD5sum: 4db848721dca5f5cab153ed086b1d8e3
+SHA1: 2962eb05fbe56cd075231b1f61c34da6b9c77c28
+SHA256: 40f2f895ee559dab561c7cec1da0baaafaea61cccf82123759f001df991fe50a
+Section: misc
+Priority: optional
+Description: TogetheROS shared memory setting package
+
+Package: tros-humble-hobot-shm
+Version: 0.0.1-jammy.20250620.104107
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 47
+Depends: tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-shm_0.0.1-jammy.20250620.104107_arm64.deb
+Size: 6048
+MD5sum: 3aed2b37996c2654b1c87505c44f6674
+SHA1: c22c9ce57ad8706a4b4d16a41e9d8b5a25452859
+SHA256: 57fb6a24977beb3fe6cd5914dbb7380dd5ea0b6de9e67f184db8dadccdfbb5d7
+Section: misc
+Priority: optional
+Description: TogetheROS shared memory setting package
+
+Package: tros-humble-hobot-shm
+Version: 0.0.1-jammy.20250702.120616
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 47
+Depends: tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-shm_0.0.1-jammy.20250702.120616_arm64.deb
+Size: 6044
+MD5sum: afb3757007fe21e38532ec2107b328c4
+SHA1: fc985b577cb0d1b522da61a7ed7a0eb813429b9f
+SHA256: cd5831b2b3960686e2213529b9b3e2086560b48a87a5d6fd15ed4b648edc2351
+Section: misc
+Priority: optional
+Description: TogetheROS shared memory setting package
+
+Package: tros-humble-hobot-stereo-usb-cam
+Version: 2.1.0-jammy.20240518.235117
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 3439
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), libudev1 (>= 183), ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-stereo-usb-cam_2.1.0-jammy.20240518.235117_arm64.deb
+Size: 1099074
+MD5sum: 0dd0b8ef9aa271937f79c65923595ccf
+SHA1: 0aa73f19c611cf388177ebe7446abab7f8b290aa
+SHA256: 7457955789ae9ca4d30d0caa54adaccf562f1b5e0557964081555cc69389dbc5
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Stereo Cameras
+
+Package: tros-humble-hobot-stereo-usb-cam
+Version: 2.1.1-jammy.20250620.105224
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 3427
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-highgui4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libudev1 (>= 183), ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-stereo-usb-cam_2.1.1-jammy.20250620.105224_arm64.deb
+Size: 1095718
+MD5sum: fe1cef63a70df7df0001577f1350adf9
+SHA1: 55218f4b8d0af85a3330b9b778b666deabdd0a46
+SHA256: 977bb48ca2c304d6b34b57a3ca6ac289e360f28244c6a3f5285ee6e29893b259
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Stereo Cameras
+
+Package: tros-humble-hobot-stereo-usb-cam
+Version: 2.1.1-jammy.20250702.121740
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 3427
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-highgui4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libudev1 (>= 183), ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-stereo-usb-cam_2.1.1-jammy.20250702.121740_arm64.deb
+Size: 1095798
+MD5sum: 98cb0615fa7bbc47ffcec52cff617aa3
+SHA1: 98fed695399d11f3b2feca25b0b20cf1a726625d
+SHA256: 69c8429912c5caa0101689d2c596e01ab3ebd4cd5976098b5ebfa4284c3871f4
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Stereo Cameras
+
+Package: tros-humble-hobot-stereonet-utils
+Version: 2.3.1-jammy.20250620.084754
+Architecture: arm64
+Maintainer: zhikang.zeng <zhikang.zeng@d-robotics.cc>
+Installed-Size: 955
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-stereonet-utils_2.3.1-jammy.20250620.084754_arm64.deb
+Size: 174292
+MD5sum: d2dea126c0b3255f1270aabe3799d9e3
+SHA1: 8fa3b89a474088a0c94d77adc4b7b593326753f9
+SHA256: 440e63b797654b82be2a5b43ade3893575223f75ea888349796c4427f5d0b6c7
+Section: misc
+Priority: optional
+Description: hobot_stereonet_utils
+
+Package: tros-humble-hobot-stereonet-utils
+Version: 2.3.1-jammy.20250702.101601
+Architecture: arm64
+Maintainer: zhikang.zeng <zhikang.zeng@d-robotics.cc>
+Installed-Size: 955
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-stereonet-utils_2.3.1-jammy.20250702.101601_arm64.deb
+Size: 174294
+MD5sum: 5730ebfdddcd71ef5223c90a98a22ffa
+SHA1: 7ec90e5408b2a6c7fe76870b44809a543eb48536
+SHA256: adf7e97885a0d4445cbec99625d00388b4d5016183de1958bc94dbae8da3b645
+Section: misc
+Priority: optional
+Description: hobot_stereonet_utils
+
+Package: tros-humble-hobot-tts
+Version: 2.0.5-jammy.20240518.232113
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 15049
+Depends: libasound2 (>= 1.0.16), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-tts_2.0.5-jammy.20240518.232113_arm64.deb
+Size: 4295432
+MD5sum: 021d27c72ac40d346f2ae86c7c16dbf5
+SHA1: b7785c556f23830ba921f8deadc5d8f6af5428c1
+SHA256: 1ad27ae4d002144afac297a239b1aebd5479846cc7b304fd2ea086716284bbb6
+Section: misc
+Priority: optional
+Description: Hobot Text To Speech
+
+Package: tros-humble-hobot-tts
+Version: 2.0.5-jammy.20250620.103937
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 15045
+Depends: libasound2 (>= 1.0.16), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-tts_2.0.5-jammy.20250620.103937_arm64.deb
+Size: 4296982
+MD5sum: ac3b0282ae2e92d1ff527f3df264d76f
+SHA1: b6967730fa62941afe4649c1fc8e68ae7982498f
+SHA256: 6b4b0d64e931562bdeed53c438a51d13306f635c11d384179b4a2a35b7445315
+Section: misc
+Priority: optional
+Description: Hobot Text To Speech
+
+Package: tros-humble-hobot-tts
+Version: 2.0.5-jammy.20250702.120446
+Architecture: arm64
+Maintainer: zhuo.wang <zhuo.wang@horizon.cc>
+Installed-Size: 15045
+Depends: libasound2 (>= 1.0.16), libc6 (>= 2.34), libgcc-s1 (>= 4.2), libstdc++6 (>= 12), ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-tts_2.0.5-jammy.20250702.120446_arm64.deb
+Size: 4297056
+MD5sum: 6ef9ea3dd3280e7b44d80307f81616c4
+SHA1: 48cf59069dec9d49bc61776e158aba20ec0bfd11
+SHA256: 21a9416a6bc31b5e51045ba5f49f1c46cf0da92fe47d9b04dd03702bf3c231a5
+Section: misc
+Priority: optional
+Description: Hobot Text To Speech
+
+Package: tros-humble-hobot-usb-cam
+Version: 2.2.0-jammy.20240518.235616
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 416
+Depends: libavcodec58 (>= 7:4.4), libavutil56 (>= 7:4.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libswscale5 (>= 7:4.4), libyaml-cpp0.7 (>= 0.7.0), ffmpeg, libavcodec-dev, libavformat-dev, libavutil-dev, libswscale-dev, ros-humble-rclcpp, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, v4l-utils, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-usb-cam_2.2.0-jammy.20240518.235616_arm64.deb
+Size: 124110
+MD5sum: 378f9704360a1e3fbef8996a5db759d7
+SHA1: 4e454b75a0efce8f62835cf9c2937f528e20072a
+SHA256: e8d2c030038623de6dcbf66b00f960172e32f95e40cee109108e541d5c58dd02
+Section: misc
+Priority: optional
+Description: TogetheROS hobot usb camera
+
+Package: tros-humble-hobot-usb-cam
+Version: 2.3.0-jammy.20250620.105326
+Architecture: arm64
+Maintainer: kairui <kairui.wang@d-robotics.cc>
+Installed-Size: 416
+Depends: libavcodec58 (>= 7:4.4), libavutil56 (>= 7:4.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libswscale5 (>= 7:4.4), libyaml-cpp0.7 (>= 0.7.0), ffmpeg, libavcodec-dev, libavformat-dev, libavutil-dev, libswscale-dev, ros-humble-rclcpp, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, v4l-utils, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-usb-cam_2.3.0-jammy.20250620.105326_arm64.deb
+Size: 120234
+MD5sum: a9f04f0cdb63360ef842db505c9a5c45
+SHA1: 937c3cb9901a11011215ce79ea3efee2eabfe0ef
+SHA256: 433438fd4ff8e634ee778bc8765742b85928eb58419d9658154c1ffae43096fc
+Section: misc
+Priority: optional
+Description: TogetheROS hobot usb camera
+
+Package: tros-humble-hobot-usb-cam
+Version: 2.3.0-jammy.20250702.121844
+Architecture: arm64
+Maintainer: kairui <kairui.wang@d-robotics.cc>
+Installed-Size: 416
+Depends: libavcodec58 (>= 7:4.4), libavutil56 (>= 7:4.4), libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libswscale5 (>= 7:4.4), libyaml-cpp0.7 (>= 0.7.0), ffmpeg, libavcodec-dev, libavformat-dev, libavutil-dev, libswscale-dev, ros-humble-rclcpp, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, v4l-utils, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-usb-cam_2.3.0-jammy.20250702.121844_arm64.deb
+Size: 120240
+MD5sum: 610e97eb23ddc2ff8bd4ba7bfe617ae8
+SHA1: a7ff5cc30080b7a8a87c94e6c94584a4c815c039
+SHA256: 68b0fad99a116521c826f8e1bbffa7a1e516e311e1f7f42dfcd0ef5a0911fbef
+Section: misc
+Priority: optional
+Description: TogetheROS hobot usb camera
+
+Package: tros-humble-hobot-vio
+Version: 2.1.0-jammy.20240518.232354
+Architecture: arm64
+Maintainer: huaiyu.zhang <huaiyu.zhang@horizon.cc>
+Installed-Size: 5612
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-vio_2.1.0-jammy.20240518.232354_arm64.deb
+Size: 1826858
+MD5sum: 39d1aa968f3b209d28d7cfa24ef31b88
+SHA1: 6e8f7e08b36ed69c4816a1d500aea0a593fcb595
+SHA256: f813ae9ea252987fe10653e7bb487d951f9dd68246dbdaffb156d6ade192445f
+Section: misc
+Priority: optional
+Description: TogetheROS hobot_vio node
+
+Package: tros-humble-hobot-vio
+Version: 2.1.1-jammy.20250620.084406
+Architecture: arm64
+Maintainer: huaiyu.zhang <huaiyu.zhang@d-robotics.cc>
+Installed-Size: 5194
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-features2d4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libopencv-video4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-vio_2.1.1-jammy.20250620.084406_arm64.deb
+Size: 1757324
+MD5sum: 5c68cfe4a85e8ad4e25e9a5b7d28785e
+SHA1: 9364b7280ecee8acbfdeb22ad31a2021a70e3f77
+SHA256: 0c2b85fc034bff8233c36ab8d59dcbcf094690030905d0932c1d30f15f7bc21d
+Section: misc
+Priority: optional
+Description: TogetheROS hobot_vio node
+
+Package: tros-humble-hobot-vio
+Version: 2.1.1-jammy.20250702.101255
+Architecture: arm64
+Maintainer: huaiyu.zhang <huaiyu.zhang@d-robotics.cc>
+Installed-Size: 5194
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-features2d4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libopencv-video4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-vio_2.1.1-jammy.20250702.101255_arm64.deb
+Size: 1757650
+MD5sum: ecb9f4988da2daca10ac65c6a1ce7ab2
+SHA1: 3b8d0358a196dc9b6574f469f7e2dfbebff3a212
+SHA256: edff404ee2583dc9b1c819c10fb677d008cef53577ad54601c44e62ce8081d58
+Section: misc
+Priority: optional
+Description: TogetheROS hobot_vio node
+
+Package: tros-humble-hobot-visualization
+Version: 2.0.3-jammy.20240519.032209
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.ai>
+Installed-Size: 350
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-visualization-msgs, tros-humble-ai-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-hobot-visualization_2.0.3-jammy.20240519.032209_arm64.deb
+Size: 94852
+MD5sum: 96dfffcf975ae3a3160fa0912e119b28
+SHA1: b61c7be7ed366e2cd442363a71f5d3f9aac369d7
+SHA256: 21f27743bdad221544747129605a5d1ebcbbbd2eb286a5180ab5cbe8c193f476
+Section: misc
+Priority: optional
+Description: TogetheROS hobot ai_msgs to visualization_msgs
+
+Package: tros-humble-hobot-visualization
+Version: 2.0.3-jammy.20250620.112148
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.ai>
+Installed-Size: 358
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-visualization-msgs, tros-humble-ai-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-visualization_2.0.3-jammy.20250620.112148_arm64.deb
+Size: 95208
+MD5sum: ab080bed6f6319eb79f3467154da2ce0
+SHA1: 9a81b0ef558379aa4192963fcc1c729099f7df89
+SHA256: c457232f6aaa745a9ed266614c6b8c760caa802032e7bd5eafe6286b28353b64
+Section: misc
+Priority: optional
+Description: TogetheROS hobot ai_msgs to visualization_msgs
+
+Package: tros-humble-hobot-visualization
+Version: 2.0.3-jammy.20250702.124830
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.ai>
+Installed-Size: 358
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-visualization-msgs, tros-humble-ai-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-hobot-visualization_2.0.3-jammy.20250702.124830_arm64.deb
+Size: 95124
+MD5sum: d0ee0a289fded8e56e9ccecdf53751c0
+SHA1: c9221ee022e6d897efe5205dd84b4b3ef88f2c5c
+SHA256: f0ad6e83e937a4dd847f2cc554f1ea2d6cdda264a0c8b28fc678edad2eac5c43
+Section: misc
+Priority: optional
+Description: TogetheROS hobot ai_msgs to visualization_msgs
+
+Package: tros-humble-img-msgs
+Version: 2.0.0-jammy.20240518.234429
+Architecture: arm64
+Maintainer: wenli <wenli.wu@horizon.ai>
+Installed-Size: 394
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.0), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5), ros-humble-fastcdr, ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-img-msgs_2.0.0-jammy.20240518.234429_arm64.deb
+Size: 45016
+MD5sum: 7c98fa5f98cfdff093a2949c061190fa
+SHA1: 85e9fcf8ceb9d007de331195df4f2c776dd248f6
+SHA256: e203a6a43a87c16fd0fc208b7976223ba1a38e9ede82c201ce5906e9f174c84e
+Section: misc
+Priority: optional
+Description: TogetheROS image messages
+
+Package: tros-humble-img-msgs
+Version: 2.0.0-jammy.20250620.104727
+Architecture: arm64
+Maintainer: wenli <wenli.wu@d-robotics.cc>
+Installed-Size: 397
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.0), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5), ros-humble-fastcdr, ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-img-msgs_2.0.0-jammy.20250620.104727_arm64.deb
+Size: 45026
+MD5sum: 05b4c7f961a1a840338c495c451147fc
+SHA1: 197d281cfa1fe7c7a00e532eb37fe3e3180645d8
+SHA256: 25282a2a7194d5e04659ff7eaeeef4b8faafea38fe3ecb1730201af26c0ebb0b
+Section: misc
+Priority: optional
+Description: TogetheROS image messages
+
+Package: tros-humble-img-msgs
+Version: 2.0.0-jammy.20250702.121240
+Architecture: arm64
+Maintainer: wenli <wenli.wu@d-robotics.cc>
+Installed-Size: 397
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.0), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5), ros-humble-fastcdr, ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-img-msgs_2.0.0-jammy.20250702.121240_arm64.deb
+Size: 45014
+MD5sum: c9a1739bf2158e04dbde130316416a53
+SHA1: e014a2ddf15bafc7228fc90b9fb07eb56e25a56d
+SHA256: c4432f630e7d2c481b76229b47b55533335e055ccbbe13a3ba0fec464ab4da94
+Section: misc
+Priority: optional
+Description: TogetheROS image messages
+
+Package: tros-humble-imu-sensor
+Version: 2.0.1-jammy.20240518.234953
+Architecture: arm64
+Maintainer: zhy <huaiyu.zhang@horizon.ai>
+Installed-Size: 294
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), libyaml-cpp0.7 (>= 0.7.0), ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-imu-sensor_2.0.1-jammy.20240518.234953_arm64.deb
+Size: 76924
+MD5sum: 32fa1db4c12eb1c69df742eeb340ed07
+SHA1: 34b717877d089d5e4eee7ec84e52cf9753cc2dd6
+SHA256: 16b15754b183b344db39432b7ad67e623714d88853b71ad51357d5efb39ee352
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for IMU
+
+Package: tros-humble-imu-sensor
+Version: 2.0.1-jammy.20250620.103836
+Architecture: arm64
+Maintainer: zhy <huaiyu.zhang@horizon.ai>
+Installed-Size: 294
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), libyaml-cpp0.7 (>= 0.7.0), ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-imu-sensor_2.0.1-jammy.20250620.103836_arm64.deb
+Size: 76374
+MD5sum: 26f6ebe9ebb5c5f0d466cd0192ee427a
+SHA1: 369b649d643aa8f717c6de362c5890b27c5c0c80
+SHA256: 3f1a8d0b16da2524f33ae4491bd5dfcec3c8eab39cf326599a466af8e7751a6f
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for IMU
+
+Package: tros-humble-imu-sensor
+Version: 2.0.1-jammy.20250702.120344
+Architecture: arm64
+Maintainer: zhy <huaiyu.zhang@horizon.ai>
+Installed-Size: 294
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 12), libyaml-cpp0.7 (>= 0.7.0), ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-imu-sensor_2.0.1-jammy.20250702.120344_arm64.deb
+Size: 76366
+MD5sum: d2d60b04aebb160ce77c3f87e6969bad
+SHA1: ceef683793da526a8998dd1b23ebf142d692768e
+SHA256: 5be65384e2ed16543f0695d692636b09749cfb3320b3e99039ef4cd6b35ebbfb
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for IMU
+
+Package: tros-humble-ldlidar-ros2
+Version: 1.0.0-20240520090302
+Architecture: arm64
+Maintainer: David <support@ldrobot.com>
+Installed-Size: 1588
+Depends: ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs
+Filename: pool/main/jammy/nodehubs/tros-humble-ldlidar-ros2_1.0.0-20240520090302_arm64.deb
+Size: 212170
+MD5sum: 8fda4c583803d66a11cb75f1f9328dc1
+SHA1: 58cd6316eb6c7207862507011b9cb7babc955155
+SHA256: 0188f76e0fd79a120e0b96e2b18c43b8802b69f0b567a1df3d79b1cda7678a5e
+Description: This is LDLiDAR ROS2 Package
+
+Package: tros-humble-line-follower-model
+Version: 2.0.0-jammy.20240519.040012
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 55
+Depends: ros-humble-cv-bridge, ros-humble-rclpy, ros-humble-sensor-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-line-follower-model_2.0.0-jammy.20240519.040012_arm64.deb
+Size: 10148
+MD5sum: 0367c53f42ff1d2b7f7b8b83ce7c73cb
+SHA1: 857887f0176400a5c7f7e6484684eb0c60b72787
+SHA256: 8deb4051580d2019382d7275f3b174610fb189eec1003ab61660c074c6850c59
+Section: misc
+Priority: optional
+Description: TogetheROS app line follower model
+
+Package: tros-humble-line-follower-perception
+Version: 2.1.0-jammy.20240519.040039
+Architecture: arm64
+Maintainer: kairui <kairui.wang@horizon.ai>
+Installed-Size: 375
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-std-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-line-follower-perception_2.1.0-jammy.20240519.040039_arm64.deb
+Size: 101096
+MD5sum: aec3d1f58ecfb7a9ab50c50d4a5bd328
+SHA1: f430c7d4e018c42161ca8d07655fc65755cbf44f
+SHA256: 21db57eb9f50ab4a5d41807eefcbcd11580f4e0e364c8210d06065699353c563
+Section: misc
+Priority: optional
+Description: TogetheROS app line follower perception
+
+Package: tros-humble-lslidar-msgs
+Version: 1.2.0-20240520090523
+Architecture: arm64
+Maintainer: Nick Shu <shaohuashu@lslidar.com>
+Installed-Size: 1192
+Depends: ros-humble-builtin-interfaces, ros-humble-rosidl-default-runtime, ros-humble-std-msgs
+Filename: pool/main/jammy/nodehubs/tros-humble-lslidar-msgs_1.2.0-20240520090523_arm64.deb
+Size: 81534
+MD5sum: 6d00c14970334f05b48f68d97face7c3
+SHA1: faa4eb41340ee2b1603a4e0ea7ab23bedf40be39
+SHA256: 129b1e48c8aab4713241ea49977807fbf911aa920eb2303710adca50029d8a77
+Description: ROS message definitions for Leishen LIDARs.
+
+Package: tros-humble-mipi-cam
+Version: 2.2.0-jammy.20240518.235242
+Architecture: arm64
+Maintainer: wenli wu <wenli.wu@horizon.ai>
+Installed-Size: 721
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-mipi-cam_2.2.0-jammy.20240518.235242_arm64.deb
+Size: 226760
+MD5sum: e118e3e794334e4c8953535a072ce13e
+SHA1: 0dd4ca9930b8e865435429f3c08195c0ca0f630c
+SHA256: 78b8a08e43a350dbcac38af96c3fedde36bce66950f460af176cd4fff674a59f
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Mipi Cameras
+
+Package: tros-humble-mipi-cam
+Version: 2.3.4-jammy.20250620.105457
+Architecture: arm64
+Maintainer: wenli wu <wenli.wu@d-robotics.cc>
+Installed-Size: 975
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mipi-cam_2.3.4-jammy.20250620.105457_arm64.deb
+Size: 287956
+MD5sum: bfbd402170f58a8d8212d079409cde1a
+SHA1: bb19b4e4605eba8dbc704303a9372bd72f214e31
+SHA256: 30c73a88a6b261ff4ed8ad938f5764b9f8ef452b25ec97ef47a038905f1a892d
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Mipi Cameras
+
+Package: tros-humble-mipi-cam
+Version: 2.3.9-jammy.20250627.094311
+Architecture: arm64
+Maintainer: wenli wu <wenli.wu@d-robotics.cc>
+Installed-Size: 1060
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mipi-cam_2.3.9-jammy.20250627.094311_arm64.deb
+Size: 360032
+MD5sum: dbb8600c34a9c4a34f2bedb04d99b7ec
+SHA1: 3931d917912bcc1f3b0efaa07a002b87053e6617
+SHA256: f1d30448186de6db4a2837a0ffc62a4e8d5344daaebf8d80365d36e49b113935
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Mipi Cameras
+
+Package: tros-humble-mipi-cam
+Version: 2.3.9-jammy.20250702.122014
+Architecture: arm64
+Maintainer: wenli wu <wenli.wu@d-robotics.cc>
+Installed-Size: 1060
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mipi-cam_2.3.9-jammy.20250702.122014_arm64.deb
+Size: 360112
+MD5sum: 47e7fa5a415bd137dd11f482df77c1f4
+SHA1: 74d075ab5d53b95dc79c231698e81aeb76c4e11b
+SHA256: 8fb5cca876f1f2aeb3f95c2793c2f98e09392430d8104d37d25e19b46d35bac9
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for Mipi Cameras
+
+Package: tros-humble-mono2d-body-detection
+Version: 2.3.0-jammy.20240519.025359
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@horizon.ai>
+Installed-Size: 13727
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-mot, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-mono2d-body-detection_2.3.0-jammy.20240519.025359_arm64.deb
+Size: 4974288
+MD5sum: c8d9fb6bf0a8d570f3eec908b3a97d5a
+SHA1: b647969135952aebc36f5c88fd3bd96b9400c012
+SHA256: 3cc0a47b1f51ffe98e86609a2de58d93cc988113272cf5644a4beb1dd83c1b2d
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d body detection
+
+Package: tros-humble-mono2d-body-detection
+Version: 2.4.1-jammy.20250620.112824
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 9972
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-mot, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono2d-body-detection_2.4.1-jammy.20250620.112824_arm64.deb
+Size: 2867938
+MD5sum: 4fb9452c6f9db5cc1ebfa5c26198c80b
+SHA1: cdf62a1f61716911d46f5e3f6f8a287ad7d61283
+SHA256: cb8526350966430e5d6818ee3f077cdb67db1690d85a6f7a0f726064b10e0273
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d body detection
+
+Package: tros-humble-mono2d-body-detection
+Version: 2.4.1-jammy.20250703.023817
+Architecture: arm64
+Maintainer: zhukao <kao.zhu@d-robotics.cc>
+Installed-Size: 9972
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-mot, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono2d-body-detection_2.4.1-jammy.20250703.023817_arm64.deb
+Size: 2867906
+MD5sum: 4d71619b27ef9fcf3424492a63c2ae18
+SHA1: 099dcc86df3010768882f9da490588b7518e0c07
+SHA256: 3ee836e6379d52275be4e4fe5fdc1fe09ff719f166283036f46fdcc4bacea7a4
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d body detection
+
+Package: tros-humble-mono2d-trash-detection
+Version: 2.1.0-jammy.20240519.032126
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.ai>
+Installed-Size: 13542
+Depends: tros-humble-dnn-node-example, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-mono2d-trash-detection_2.1.0-jammy.20240519.032126_arm64.deb
+Size: 11104240
+MD5sum: c31cb660d61d20b4ef9e7e23d3bc7d93
+SHA1: f421d54b9feee946caed6bdca5677aefcc6e4de1
+SHA256: 55c65bce4371bd663438160c255572f83163e4ed05bcdfe6884ae607ad22595d
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d trash detection
+
+Package: tros-humble-mono2d-trash-detection
+Version: 2.4.0-jammy.20250620.112635
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@d-robotics.cc>
+Installed-Size: 13542
+Depends: tros-humble-dnn-node-example, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono2d-trash-detection_2.4.0-jammy.20250620.112635_arm64.deb
+Size: 11105450
+MD5sum: 7204c9ed2c4687cefdcd98a1e6cf0d97
+SHA1: d2c36e985abb3cab9583e5be292bca7d6a5d123a
+SHA256: a3582c83d396b91a091005e4c65d45e1abb8981eb7d27f0f38ea18423d986c2b
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d trash detection
+
+Package: tros-humble-mono2d-trash-detection
+Version: 2.4.0-jammy.20250703.025616
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@d-robotics.cc>
+Installed-Size: 13542
+Depends: tros-humble-dnn-node-example, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono2d-trash-detection_2.4.0-jammy.20250703.025616_arm64.deb
+Size: 11105488
+MD5sum: a4688655be5b4d78273de52367101624
+SHA1: aa4b223e463dbba708efea175d9b0f45772370ac
+SHA256: 2594cbb499f32c68b75ca08f36c075bda94aed1f37725222906d6fca83036900
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d trash detection
+
+Package: tros-humble-mono2d-trash-detection
+Version: 2.4.1-jammy.20250813.074119
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@d-robotics.cc>
+Installed-Size: 13223
+Depends: tros-humble-dnn-node-example, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono2d-trash-detection_2.4.1-jammy.20250813.074119_arm64.deb
+Size: 11078348
+MD5sum: b632165c4798090cc688314d7e34183c
+SHA1: fd852ab86e569a18bfe11397f8a0f6fbaaf4ec02
+SHA256: 92ae5422f05f12410bc9f06b15c61ea0a87de3a307dac10a1338f358f72b7b60
+Section: misc
+Priority: optional
+Description: TogetheROS mono2d trash detection
+
+Package: tros-humble-mono3d-indoor-detection
+Version: 2.1.0-jammy.20240519.030904
+Architecture: arm64
+Maintainer: huaiyu.zhang <huaiyu.zhang@horizon.ai>
+Installed-Size: 5770
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-mono3d-indoor-detection_2.1.0-jammy.20240519.030904_arm64.deb
+Size: 4482076
+MD5sum: 61bf159c4d89fac49f376eaa09d65660
+SHA1: 586b33665bf815bb3a87030bf44d2f3dc1cbd74e
+SHA256: 2ba5eb066b5b73597e08308ad85679f93decbe0923d1435d9aee68ef87dadac6
+Section: misc
+Priority: optional
+Description: TogetheROS mono3d indoor detection
+
+Package: tros-humble-mono3d-indoor-detection
+Version: 2.2.1-jammy.20250620.114021
+Architecture: arm64
+Maintainer: huaiyu.zhang <huaiyu.zhang@d-robotics.cc>
+Installed-Size: 5766
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono3d-indoor-detection_2.2.1-jammy.20250620.114021_arm64.deb
+Size: 4481592
+MD5sum: 6a21bf43d08a04803c9f7523782528d7
+SHA1: 330210f219b6c17474f8395498367eea96232646
+SHA256: 0b7dc249a5e0b891e31ea4020fe7086afcacfad1283811d075bc38f73b0a55ac
+Section: misc
+Priority: optional
+Description: TogetheROS mono3d indoor detection
+
+Package: tros-humble-mono3d-indoor-detection
+Version: 2.2.1-jammy.20250703.024141
+Architecture: arm64
+Maintainer: huaiyu.zhang <huaiyu.zhang@d-robotics.cc>
+Installed-Size: 5766
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-rclcpp, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-mono3d-indoor-detection_2.2.1-jammy.20250703.024141_arm64.deb
+Size: 4481638
+MD5sum: 80a230d4d9780eac6e14c1f13bff6bc5
+SHA1: b3f3c99810c5f3be9597e739e6b8a3bcf4e14ce9
+SHA256: 45a3244a3ee1cfb759401623e14f11abf226b0da04a6a4b0d6bfcf74aab22b53
+Section: misc
+Priority: optional
+Description: TogetheROS mono3d indoor detection
+
+Package: tros-humble-orb-slam3
+Version: 2.0.3-jammy.20240519.001323
+Architecture: arm64
+Maintainer: together_ros <together_ros@horizon.ai>
+Installed-Size: 913727
+Depends: libboost-serialization1.74.0 (>= 1.74.0), libc6 (>= 2.34), libgcc-s1 (>= 4.0), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-features2d4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), libconsole-bridge-dev, ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-ros, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-orb-slam3_2.0.3-jammy.20240519.001323_arm64.deb
+Size: 287091480
+MD5sum: 176c909f9de16515957b99d8413d6f2a
+SHA1: ba46e744632756de2a3407f759f95b839400146b
+SHA256: 5f64bb5709b3966f60278d326409e4acbbf0597365b236ecac985deb304d7474
+Section: misc
+Priority: optional
+Description: TogetheROS orb slam3
+
+Package: tros-humble-orb-slam3
+Version: 2.3.1-jammy.20250620.085810
+Architecture: arm64
+Maintainer: together_ros <together_ros@d-robotics.cc>
+Installed-Size: 913734
+Depends: libboost-serialization1.74.0 (>= 1.74.0), libc6 (>= 2.34), libgcc-s1 (>= 4.0), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-features2d4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), libconsole-bridge-dev, ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-ros, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-orb-slam3_2.3.1-jammy.20250620.085810_arm64.deb
+Size: 287217060
+MD5sum: cbab30181f1a91120a23837761538721
+SHA1: 3e447a2e5719ff7f5878cb35c00d2b63e89b7825
+SHA256: cb80b37ffb87962804e93d20606c52cef7f6cc4f908c5d6b535d0e413a3be5e0
+Section: misc
+Priority: optional
+Description: TogetheROS orb slam3
+
+Package: tros-humble-orb-slam3
+Version: 2.3.1-jammy.20250702.102403
+Architecture: arm64
+Maintainer: together_ros <together_ros@d-robotics.cc>
+Installed-Size: 913734
+Depends: libboost-serialization1.74.0 (>= 1.74.0), libc6 (>= 2.34), libgcc-s1 (>= 4.0), libopencv-calib3d4.5d (>= 4.5.4+dfsg), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-features2d4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), libconsole-bridge-dev, ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-ros, tros-humble-dnn-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-orb-slam3_2.3.1-jammy.20250702.102403_arm64.deb
+Size: 287216798
+MD5sum: 78e08a3eec3c8c257d86a15ae71d5d0a
+SHA1: 6447943b2aee686adc6937779d16ff7c78411b19
+SHA256: e18a92517db06d3308f077f87a1e8c7ddf3c7d76024d9b646ac7a12b0efc5eb7
+Section: misc
+Priority: optional
+Description: TogetheROS orb slam3
+
+Package: tros-humble-orb-slam3-example-ros2
+Version: 2.1.0-jammy.20240519.022434
+Architecture: arm64
+Maintainer: fzn <zhennan.feng@horizon.ai>
+Installed-Size: 3173
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), libconsole-bridge-dev, ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-orb-slam3, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-orb-slam3-example-ros2_2.1.0-jammy.20240519.022434_arm64.deb
+Size: 456680
+MD5sum: a8a5e241a034586a162dfdf66eefff27
+SHA1: 4ead30356bb7c9f30d747e36e36eeec238b0f108
+SHA256: f898b9bde8830f8ec5e0bf91445bc195bb887b67e9b06610b89dde4f6b36ab02
+Section: misc
+Priority: optional
+Description: TogetheROS orb slam3 example
+
+Package: tros-humble-orb-slam3-example-ros2
+Version: 2.3.1-jammy.20250620.102720
+Architecture: arm64
+Maintainer: fzn <zhennan.feng@d-robotics.cc>
+Installed-Size: 3209
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), libconsole-bridge-dev, ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-orb-slam3, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-orb-slam3-example-ros2_2.3.1-jammy.20250620.102720_arm64.deb
+Size: 467126
+MD5sum: 3ad18c2b7665412639b7c6e13bb18f01
+SHA1: ecb9064f0a689e18ddad8a9665831d8f99243427
+SHA256: 97a0dd84089ea11bd889b0a947666ba2793cc120629e1ffc7b5902524e931bd0
+Section: misc
+Priority: optional
+Description: TogetheROS orb slam3 example
+
+Package: tros-humble-orb-slam3-example-ros2
+Version: 2.3.1-jammy.20250702.115230
+Architecture: arm64
+Maintainer: fzn <zhennan.feng@d-robotics.cc>
+Installed-Size: 3209
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libopencv-stitching4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 12), libconsole-bridge-dev, ros-humble-cv-bridge, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-sensor-msgs, ros-humble-tf2, ros-humble-tf2-geometry-msgs, ros-humble-tf2-ros, tros-humble-orb-slam3, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-orb-slam3-example-ros2_2.3.1-jammy.20250702.115230_arm64.deb
+Size: 467204
+MD5sum: eee7a175614ab11b7aa2cb3d5a15a252
+SHA1: cb49f15fbd86638a27bdea549458401017cfdeb3
+SHA256: 8ec52d0935da6939014ec7c004129e73642f249e9469c43828ac5e4ed4ef1eac
+Section: misc
+Priority: optional
+Description: TogetheROS orb slam3 example
+
+Package: tros-humble-originbot-base
+Version: 0.0.0-20240527034834
+Architecture: arm64
+Maintainer: GuYueHome <support@ps-micro.com>
+Installed-Size: 5128
+Depends: ros-humble-geometry-msgs, ros-humble-nav-msgs, tros-humble-originbot-msgs (>= 0.0.0), tros-humble-originbot-msgs (<< 1.0.0), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-serial (>= 1.2.1), tros-humble-serial (<< 2.0.0), ros-humble-tf2-ros, tros-teleop-twist-keyboard
+Filename: pool/main/jammy/nodehubs/tros-humble-originbot-base_0.0.0-20240527034834_arm64.deb
+Size: 525504
+MD5sum: e73ce142d908ba5a72e5c47e611b18f8
+SHA1: dccf445aec7ce552ad9da80a76d90a08385fa7a8
+SHA256: 9a619eb80e3143153e035e05c9c0b51816bf4537c925a18c951017f7694b61ac
+Description: OriginBot base driver
+
+Package: tros-humble-originbot-base
+Version: 0.0.0-20240822035012
+Architecture: arm64
+Maintainer: GuYueHome <support@ps-micro.com>
+Installed-Size: 12
+Depends: ros-humble-geometry-msgs, ros-humble-nav-msgs, tros-humble-originbot-msgs (>= 0.0.0), tros-humble-originbot-msgs (<< 1.0.0), ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-serial (>= 1.2.1), tros-humble-serial (<< 2.0.0), ros-humble-tf2-ros, tros-teleop-twist-keyboard
+Filename: pool/main/jammy/nodehubs/tros-humble-originbot-base_0.0.0-20240822035012_arm64.deb
+Size: 670
+MD5sum: 3d446a2b0f91218d0bf0cc25cfd070d1
+SHA1: 2ee57dc41c37ada5179d5d181ea2140f48ef5e8f
+SHA256: 85a0874fdad73db54aef9005914d2c2df67ce5cded6ec0ec3d932df041500450
+Description: OriginBot base driver
+
+Package: tros-humble-originbot-msgs
+Version: 0.0.0-20240527034730
+Architecture: arm64
+Maintainer: GuYueHome <support@ps-micro.com>
+Installed-Size: 1180
+Depends: ros-humble-rosidl-default-generators, ros-humble-rosidl-default-runtime
+Filename: pool/main/jammy/nodehubs/tros-humble-originbot-msgs_0.0.0-20240527034730_arm64.deb
+Size: 64130
+MD5sum: 8564905e49b9142aad6fd5bc147fbbfd
+SHA1: d2e996e7d05e985f2e3a582855ee9792173776d0
+SHA256: b9ac4728775023cccc7a4518cdcbbbbaddad9bf9cafde72b1bebdae30189bd0e
+Description: message for originbot base
+
+Package: tros-humble-originbot-msgs
+Version: 0.0.0-20240822034939
+Architecture: arm64
+Maintainer: GuYueHome <support@ps-micro.com>
+Installed-Size: 12
+Depends: ros-humble-rosidl-default-generators, ros-humble-rosidl-default-runtime
+Filename: pool/main/jammy/nodehubs/tros-humble-originbot-msgs_0.0.0-20240822034939_arm64.deb
+Size: 606
+MD5sum: ee8747b32fa4c5140ae42879f3dbc892
+SHA1: 7d37f58fdf3d09b9af525b06f2c218749e453a79
+SHA256: 73ddae9b68fe966e3146e8830061c57b9d1dc3892a818bf6d58baa06e76cc79e
+Description: message for originbot base
+
+Package: tros-humble-parking-perception
+Version: 2.1.0-jammy.20240519.031210
+Architecture: arm64
+Maintainer: chenzixi <zixi01.chen@horizon.ai>
+Installed-Size: 3420
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-parking-perception_2.1.0-jammy.20240519.031210_arm64.deb
+Size: 2417710
+MD5sum: 8f28111f4c4cc60d690592a9bf0d4ddf
+SHA1: e43d2ba8b8fc4fad5656522d6097973c5855dac6
+SHA256: 74fa159400197316d2fab1b8c49291033172529494be139364cac69b78d1903e
+Section: misc
+Priority: optional
+Description: TogetheROS parking perception
+
+Package: tros-humble-parking-perception
+Version: 2.1.0-jammy.20250620.114246
+Architecture: arm64
+Maintainer: chenzixi <zixi01.chen@horizon.ai>
+Installed-Size: 3420
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-parking-perception_2.1.0-jammy.20250620.114246_arm64.deb
+Size: 2417410
+MD5sum: a6735697ddc29bd5ae8a2f33582de69d
+SHA1: c52389516ec6a7afae49e4f2986607bbb8f92ec2
+SHA256: a60c77032c00dc77ab870d7087d036bf8aae8f6fd840b4e5bd43a56ff683b2e0
+Section: misc
+Priority: optional
+Description: TogetheROS parking perception
+
+Package: tros-humble-parking-perception
+Version: 2.1.0-jammy.20250703.024402
+Architecture: arm64
+Maintainer: chenzixi <zixi01.chen@horizon.ai>
+Installed-Size: 3420
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), ros-humble-cv-bridge, ros-humble-rclcpp, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-dnn-node, tros-humble-hbm-img-msgs, tros-humble-hobot-codec, tros-humble-hobot-image-publisher, tros-humble-hobot-usb-cam, tros-humble-mipi-cam, tros-humble-websocket, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-parking-perception_2.1.0-jammy.20250703.024402_arm64.deb
+Size: 2417416
+MD5sum: 1624d580858e5e520894d077baa8a593
+SHA1: 22964663965e69fb51de0d1434b6b816a5f22bd8
+SHA256: e6335cea8756cd33aafd44d6b5805c7dd710858df4d7f41f04972eea537fe6fb
+Section: misc
+Priority: optional
+Description: TogetheROS parking perception
+
+Package: tros-humble-parking-search
+Version: 2.1.0-jammy.20240519.031445
+Architecture: arm64
+Maintainer: chenzixi <zixi01.chen@horizon.ai>
+Installed-Size: 407
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-ai-msgs, tros-humble-parking-perception, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-parking-search_2.1.0-jammy.20240519.031445_arm64.deb
+Size: 112514
+MD5sum: f8a6547fc57441e51d7af230879eb7be
+SHA1: d978b6e7b7501299084d4fa8bd1365a4db999487
+SHA256: b1dc00db0aa3c5d36655575e68f7e6b32b8080b93509e0817939441d03169be2
+Section: misc
+Priority: optional
+Description: TogetheROS parking search
+
+Package: tros-humble-parking-search
+Version: 2.1.0-jammy.20250620.114440
+Architecture: arm64
+Maintainer: chenzixi <zixi01.chen@horizon.ai>
+Installed-Size: 407
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-ai-msgs, tros-humble-parking-perception, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-parking-search_2.1.0-jammy.20250620.114440_arm64.deb
+Size: 112658
+MD5sum: 91f26992bae53140a9de47090f751e62
+SHA1: 25ccc051de68d3a0019f17a91eb4f8c26d31a59a
+SHA256: d0273ae401a6857a2cf11c06d62661dde6cb0f93afe8d94ae9da363b4dbe551d
+Section: misc
+Priority: optional
+Description: TogetheROS parking search
+
+Package: tros-humble-parking-search
+Version: 2.1.0-jammy.20250703.024555
+Architecture: arm64
+Maintainer: chenzixi <zixi01.chen@horizon.ai>
+Installed-Size: 407
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rclcpp-action, tros-humble-ai-msgs, tros-humble-parking-perception, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-parking-search_2.1.0-jammy.20250703.024555_arm64.deb
+Size: 112640
+MD5sum: 02b1711a3f0abfa107c7b38efa538c6a
+SHA1: 64c6f611cb9edddf884341ad715a76a07ecc9fb4
+SHA256: e86cb549e9ada14fdd03eec8e92984df278933ab7459ba21e898bc15d141953d
+Section: misc
+Priority: optional
+Description: TogetheROS parking search
+
+Package: tros-humble-performance-test
+Version: 2.1.0-jammy.20240519.034742
+Architecture: arm64
+Maintainer: Apex AI, Inc. <opensource@apex.ai>
+Installed-Size: 3489
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 11), ros-humble-fastcdr, ros-humble-osrf-testing-tools-cpp, ros-humble-rclcpp, ros-humble-rmw-implementation, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-performance-test_2.1.0-jammy.20240519.034742_arm64.deb
+Size: 488156
+MD5sum: 05bd096a72b237d02a6d4ca0c0313c23
+SHA1: 5d01acd935a4a8079ca51d500fc5ff128e4a3d7e
+SHA256: 2e7af9563c5b7e4ce3b6ce17c22aa3538132ebd50d7997eea24e6792f72a7de5
+Section: misc
+Priority: optional
+Description: Tool to test performance of ROS2 and DDS data layers and communication.
+
+Package: tros-humble-performance-test
+Version: 2.1.0-jammy.20250620.114617
+Architecture: arm64
+Maintainer: Apex AI, Inc. <opensource@apex.ai>
+Installed-Size: 3502
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 11), ros-humble-fastcdr, ros-humble-osrf-testing-tools-cpp, ros-humble-rclcpp, ros-humble-rmw-implementation, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-performance-test_2.1.0-jammy.20250620.114617_arm64.deb
+Size: 492438
+MD5sum: 130c8666ce16d0cce353d79350cce6c8
+SHA1: d449aa3a9a3962b8fad024b96e91986684f9e22c
+SHA256: b16b017006725beb5047d33aeb217915670d9bff8fa64a1fe6fc67b8854fa9b0
+Section: misc
+Priority: optional
+Description: Tool to test performance of ROS2 and DDS data layers and communication.
+
+Package: tros-humble-performance-test
+Version: 2.1.0-jammy.20250703.025639
+Architecture: arm64
+Maintainer: Apex AI, Inc. <opensource@apex.ai>
+Installed-Size: 3502
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 11), ros-humble-fastcdr, ros-humble-osrf-testing-tools-cpp, ros-humble-rclcpp, ros-humble-rmw-implementation, ros-humble-rosidl-default-runtime, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-performance-test_2.1.0-jammy.20250703.025639_arm64.deb
+Size: 492466
+MD5sum: 40a1d10f888cc36db54151f2c3a69770
+SHA1: b719557ca5ad3aa49a7ec184808ed706b07c6362
+SHA256: 731aaf62d4767b5fe61d6b3654f2000e8d1a02b4f4d0c0a51f385ca56f021912
+Section: misc
+Priority: optional
+Description: Tool to test performance of ROS2 and DDS data layers and communication.
+
+Package: tros-humble-racing-control
+Version: 2.0.0-20240520093744
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@horizon.cc>
+Installed-Size: 3592
+Depends: tros-humble-ai-msgs (>= 2.0.0), tros-humble-ai-msgs (<< 3.0.0), tros-humble-dnn-node (>= 2.3.0), tros-humble-dnn-node (<< 3.0.0), ros-humble-geometry-msgs, tros-humble-hbm-img-msgs (>= 2.0.0), tros-humble-hbm-img-msgs (<< 3.0.0), tros-humble-hobot-codec (>= 2.2.0), tros-humble-hobot-codec (<< 3.0.0), ros-humble-rclcpp, ros-humble-std-msgs, tros-racing-obstacle-detection-yolo, tros-racing-track-detection-resnet, tros-humble-websocket (>= 2.1.0), tros-humble-websocket (<< 3.0.0)
+Filename: pool/main/jammy/nodehubs/tros-humble-racing-control_2.0.0-20240520093744_arm64.deb
+Size: 368954
+MD5sum: a1c7609ed169c19a29cc85a826cea747
+SHA1: 8b2e565eadd056c5ecb6d93faba90ace294aa82a
+SHA256: 71fd242994316adf10a6032bd5d107536f8f7ebf14ec2ca094c29132e4176fdf
+Description: racing control
+
+Package: tros-humble-racing-image-collect
+Version: 0.0.0-20240724105803
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@horizon.cc>
+Installed-Size: 168
+Depends: ros-humble-cv-bridge, ros-humble-rclpy, ros-humble-sensor-msgs
+Filename: pool/main/jammy/nodehubs/tros-humble-racing-image-collect_0.0.0-20240724105803_arm64.deb
+Size: 6870
+MD5sum: 487b77155214116c50ce90c34dd1fb38
+SHA1: 80ba732664706a5a6586fa5cf5f9a8daab230beb
+SHA256: ec771f5725002cf5174bb37c704208e179153b31408b7ccc90f17b5e903778d4
+Description: image collect
+
+Package: tros-humble-racing-light-detection-cv
+Version: 0.0.0-20240520073622
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@horizon.cc>
+Installed-Size: 184
+Depends: tros-humble-ai-msgs (>= 2.0.0), tros-humble-ai-msgs (<< 3.0.0), ros-humble-cv-bridge, ros-humble-geometry-msgs, ros-humble-rclpy, ros-humble-sensor-msgs
+Filename: pool/main/jammy/nodehubs/tros-humble-racing-light-detection-cv_0.0.0-20240520073622_arm64.deb
+Size: 9008
+MD5sum: 133ef5f815f7562f384e8ac60ea12fef
+SHA1: 28fbcf5afd1bf7dbeda7854fe53f2111816e99e5
+SHA256: 1acebf9e1fa329797a96f6c3d29223ba6eb173852ae2aef79e07831e2d0c8331
+Description: traffic light detection
+
+Package: tros-humble-recorder-node
+Version: 2.1.0-jammy.20240518.231835
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 104
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-recorder-node_2.1.0-jammy.20240518.231835_arm64.deb
+Size: 27892
+MD5sum: 14407828622910aa86820793c197a0af
+SHA1: 838bd8888b29a0fceebd1b1de85f28c9e7f401a5
+SHA256: 16acd9d191f67f2e06a19fe722e6125e99a067277017046ea79d6de58b60f972
+Section: misc
+Priority: optional
+Description: TogetheROS recorder node
+
+Package: tros-humble-recorder-node
+Version: 2.1.0-jammy.20250620.084549
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 104
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-recorder-node_2.1.0-jammy.20250620.084549_arm64.deb
+Size: 27890
+MD5sum: 6976d3b225fe15dc4c2b7c556ec20662
+SHA1: 5363a7346b704436107f0c847c15d92d1a117a26
+SHA256: 397dca042df7a13483adf5d0c75098fe57d7b3cfd6d836fefaae24b7839917fa
+Section: misc
+Priority: optional
+Description: TogetheROS recorder node
+
+Package: tros-humble-recorder-node
+Version: 2.1.0-jammy.20250702.101436
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 104
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-recorder-node_2.1.0-jammy.20250702.101436_arm64.deb
+Size: 27902
+MD5sum: d7651fb008dbaca15dc0ac54c49e4885
+SHA1: e84c00e567fe57d093abfdb0505976bd146cc38b
+SHA256: b372e3f5acc554305d3082d4ac06cc8b307c2f976b997c5a5414b89e9a25ec2c
+Section: misc
+Priority: optional
+Description: TogetheROS recorder node
+
+Package: tros-humble-rgbd-sensor
+Version: 2.1.0-jammy.20240518.235821
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.ai>
+Installed-Size: 2468
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-rgbd-sensor_2.1.0-jammy.20240518.235821_arm64.deb
+Size: 962360
+MD5sum: 423c7a7f7e8441a3fd0e24c6ff466754
+SHA1: 46e79ffca088494336b4e0e9f63072872d5cda78
+SHA256: cc6bf37a7840eb5780e4c6b0d032840a152cdca7f9f607bf03dab292e00a2abe
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for rgbd Cameras
+
+Package: tros-humble-rgbd-sensor
+Version: 2.1.0-jammy.20250620.105053
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.ai>
+Installed-Size: 2468
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-rgbd-sensor_2.1.0-jammy.20250620.105053_arm64.deb
+Size: 951656
+MD5sum: ad56e72e80a9c8741ee3870894ed6e1c
+SHA1: 5f6a5007444b092da594927b61d334103bd96e8f
+SHA256: 0171037b8acdda4f69b02ba5db2335dfa53a44670c065f2b321e90f83094b0dc
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for rgbd Cameras
+
+Package: tros-humble-rgbd-sensor
+Version: 2.1.0-jammy.20250702.121607
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.ai>
+Installed-Size: 2468
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libstdc++6 (>= 11), libyaml-cpp0.7 (>= 0.7.0), hobot-multimedia-dev, ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-sensor-msgs, ros-humble-std-msgs, ros-humble-std-srvs, ros-humble-yaml-cpp-vendor, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-rgbd-sensor_2.1.0-jammy.20250702.121607_arm64.deb
+Size: 962352
+MD5sum: 012a6fc808939059edc73c6d3a748150
+SHA1: 8098205660b950987d0624b458a115ee449aaa12
+SHA256: 898c4848e5e31742423ae1e5ac8384c0b3bf6bf7b8f64d198784f1e8c8626ac6
+Section: misc
+Priority: optional
+Description: A TogetheROS Driver for rgbd Cameras
+
+Package: tros-humble-ros-workspace
+Version: 1.0.3-jammy.20240410.033708
+Architecture: arm64
+Maintainer: Michael Jeronimo <michael.jeronimo@openrobotics.org>
+Installed-Size: 90
+Filename: pool/main/jammy/tros/humble/tros-humble-ros-workspace_1.0.3-jammy.20240410.033708_arm64.deb
+Size: 16880
+MD5sum: c480b91a62e5ebe1cc4f585dff94b00b
+SHA1: 74d34f04cf3e98bb63134f7e9ac09601185bf042
+SHA256: cc2dfbc4638b915cc28646d4d4a4c39b60f83d3a06a106325db587c660389811
+Section: misc
+Priority: optional
+Description: Provides the prefix level environment files for ROS 2 packages.
+
+Package: tros-humble-serial
+Version: 1.2.1-20240527034749
+Architecture: arm64
+Maintainer: William Woodall <william@osrfoundation.org>
+Installed-Size: 556
+Filename: pool/main/jammy/nodehubs/tros-humble-serial_1.2.1-20240527034749_arm64.deb
+Size: 56204
+MD5sum: 9f58eacc90e615a287dc18e403f9a447
+SHA1: c7f471a98c4c9c9f5e68dbd7092666151157174f
+SHA256: 2cd4a07e21b684a76a7f0e41b2e3ecea97ce58aea39bfa6332ada4d52bf0e0d9
+Description: Serial is a cross-platform, simple to use library for using serial ports on computers.
+    This library provides a C++, object oriented interface for interacting with RS-232
+    like devices on Linux and Windows.
+
+Package: tros-humble-serial
+Version: 1.2.1-20240822034955
+Architecture: arm64
+Maintainer: William Woodall <william@osrfoundation.org>
+Installed-Size: 12
+Filename: pool/main/jammy/nodehubs/tros-humble-serial_1.2.1-20240822034955_arm64.deb
+Size: 698
+MD5sum: 0ad45f686da99e04018ba6446a02bf9b
+SHA1: a04eb01c97200f70bf672700a375a6f749159409
+SHA256: 88d37ac856c69f79b18eb821201c0b214b66570f58c56944309fb15d3ce6f176
+Description: Serial is a cross-platform, simple to use library for using serial ports on computers.
+    This library provides a C++, object oriented interface for interacting with RS-232
+    like devices on Linux and Windows.
+
+Package: tros-humble-sim-arm-location-msg
+Version: 0.0.1-20240520074748
+Architecture: arm64
+Maintainer: nuo.wu <nuo.wu@horizon.ai>
+Installed-Size: 872
+Depends: ros-humble-rclcpp, ros-humble-rosidl-default-generators
+Filename: pool/main/jammy/nodehubs/tros-humble-sim-arm-location-msg_0.0.1-20240520074748_arm64.deb
+Size: 50994
+MD5sum: c7ab1b6137b80729998bcebde010bbf2
+SHA1: 1b6bf0c312b6fd59c4f8aac86f6b1d5795d491be
+SHA256: 26945dd653b4e7487a16f40e1ebfa4dfc0f0c5825d1433a4d2948427e52ddb4b
+Description: target location msg
+
+Package: tros-humble-sllidar-ros2
+Version: 1.0.1-20240520092339
+Architecture: arm64
+Maintainer: Slamtec ROS Maintainer <ros@slamtec.com>
+Installed-Size: 4940
+Depends: ros-humble-rclcpp, ros-humble-sensor-msgs, ros-humble-std-srvs
+Filename: pool/main/jammy/nodehubs/tros-humble-sllidar-ros2_1.0.1-20240520092339_arm64.deb
+Size: 531368
+MD5sum: 00835d3ca2ef4f1933524c1ae230b396
+SHA1: be714f65e7960cd8ebdeb06ab393fa711e10a447
+SHA256: 0882ae90b1312cf5fcbb543dd5dff70503e998f4181428bda098f4617254d43c
+Description: The rplidar ros2 package, support rplidar A2/A1 and A3/S1
+
+Package: tros-humble-start
+Version: 0.0.0-20240724102707
+Architecture: arm64
+Maintainer: xgs <xgs11@qq.com>
+Installed-Size: 1012
+Filename: pool/main/jammy/nodehubs/tros-humble-start_0.0.0-20240724102707_arm64.deb
+Size: 132492
+MD5sum: 18dee65eb93357c0771419e0353e913e
+SHA1: 4cc0ac3259003bef0825bce1115140c1b862f1e9
+SHA256: 437c3f1c535efcc7ac1d918b16d7b2f0aed3c619b3d79f37224bfd9a43feb983
+Description: TODO: Package description
+
+Package: tros-humble-test-11
+Version: 0.0.0-20240516044619
+Architecture: arm64
+Maintainer: xgs <xgs11@qq.com>
+Installed-Size: 1012
+Filename: pool/main/jammy/nodehubs/tros-humble-test-11_0.0.0-20240516044619_arm64.deb
+Size: 132498
+MD5sum: d6a2c4756f9e684726ff6f800ace4591
+SHA1: 0255c12434394c4d8174290a01a9214b961bb315
+SHA256: d5e8f0e453e415ccb1ed57804b1de2c3f566a59127bc22e6afac43c7f8404d58
+Description: TODO: Package description
+
+Package: tros-humble-trigger-node
+Version: 2.1.0-jammy.20240518.231938
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 563
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-trigger-node_2.1.0-jammy.20240518.231938_arm64.deb
+Size: 137140
+MD5sum: 5771de81d1c35ed10adc15cb0bceb6ea
+SHA1: 2916ec321e35f4a25a2a647be43f8b47659ac4cb
+SHA256: 8655acf8699b8b0b755dabf3ac0cafb3e79a7e8d8b579d155d85b02ac557fc86
+Section: misc
+Priority: optional
+Description: TogetheROS hobot trigger node
+
+Package: tros-humble-trigger-node
+Version: 2.1.0-jammy.20250620.084635
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 567
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-trigger-node_2.1.0-jammy.20250620.084635_arm64.deb
+Size: 137462
+MD5sum: 7733f82192f9cbc7fc125180b6f88373
+SHA1: f79527b2d871c719fda039b389be2fac30c1f2cb
+SHA256: 3c16a3ee2aacc535525d98d4dba2ee806a2317bd82a98245e651c18b25d9c92a
+Section: misc
+Priority: optional
+Description: TogetheROS hobot trigger node
+
+Package: tros-humble-trigger-node
+Version: 2.1.0-jammy.20250702.101451
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 567
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-trigger-node_2.1.0-jammy.20250702.101451_arm64.deb
+Size: 137450
+MD5sum: c0895038a80e8d2b2a3a11e59824f29d
+SHA1: 683574a5e2c2b66cccd29e879a1ad04ec0de3ad9
+SHA256: da6a70fb238024b46cf9b69afa90af686302913dce0a46386203b5fe720fb3f6
+Section: misc
+Priority: optional
+Description: TogetheROS hobot trigger node
+
+Package: tros-humble-trigger-node-example
+Version: 2.1.0-jammy.20240518.234250
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 333
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, tros-humble-ai-msgs, tros-humble-trigger-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-trigger-node-example_2.1.0-jammy.20240518.234250_arm64.deb
+Size: 90416
+MD5sum: 00e278dc73f8be633a5b7b7afccb03c0
+SHA1: fe258a79f28a395dd30ea776074dedd32509e359
+SHA256: c43660ea2bae1440939480c10be01f25597c7f8d3c254d577d069697228d38bc
+Section: misc
+Priority: optional
+Description: TogetheROS hobot trigger node example
+
+Package: tros-humble-trigger-node-example
+Version: 2.1.0-jammy.20250620.110158
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 333
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, tros-humble-ai-msgs, tros-humble-trigger-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-trigger-node-example_2.1.0-jammy.20250620.110158_arm64.deb
+Size: 90444
+MD5sum: 702392cb1e939c6b21b907b558e6ffc7
+SHA1: 75301b4971a523c5ab1343520e5664b7641c4542
+SHA256: 464f5ad4a76e3e5d4f6639ac02e7fd624eda6a7bd828e63fbea5ff7ce09734ad
+Section: misc
+Priority: optional
+Description: TogetheROS hobot trigger node example
+
+Package: tros-humble-trigger-node-example
+Version: 2.1.0-jammy.20250702.122734
+Architecture: arm64
+Maintainer: zixi01.chen <zixi01.chen@horizon.cc>
+Installed-Size: 333
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rosbag2-cpp, tros-humble-ai-msgs, tros-humble-trigger-node, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-trigger-node-example_2.1.0-jammy.20250702.122734_arm64.deb
+Size: 90442
+MD5sum: fcc4cdbeb91cbb3850913445e84bf2de
+SHA1: b71251133d269e0da05db8b8027975bb8e771618
+SHA256: a7ba1eca23ed5aca595c5cabdb69b3899e77e10e233da9d72381b869c8edcd25
+Section: misc
+Priority: optional
+Description: TogetheROS hobot trigger node example
+
+Package: tros-humble-tros-lowpass-filter
+Version: 0.0.1-jammy.20250620.110807
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 580
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-std-msgs, tros-humble-ai-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-tros-lowpass-filter_0.0.1-jammy.20250620.110807_arm64.deb
+Size: 138712
+MD5sum: c54a67f149d18f79313e5ae0d9fea090
+SHA1: 9b42993c9472ee87bc8b32f0043cc73cb9728ea8
+SHA256: 72e7aabdadfe09f520c5faace6890bba63384e39447de4e52c89a0193837651c
+Section: misc
+Priority: optional
+Description: TODO: Package description
+
+Package: tros-humble-tros-lowpass-filter
+Version: 0.0.1-jammy.20250702.123348
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 580
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-std-msgs, tros-humble-ai-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-tros-lowpass-filter_0.0.1-jammy.20250702.123348_arm64.deb
+Size: 138720
+MD5sum: acb2cc68530445446a0bdb5c37d800a8
+SHA1: 3929f9f22f7e738184b2f0d6a83fef873117fd75
+SHA256: 1d823ea48e367b227c7b0c7518e5c21951a9d633c1fc46b5199b694c6e7e148b
+Section: misc
+Priority: optional
+Description: TODO: Package description
+
+Package: tros-humble-tros-perception-fusion
+Version: 0.0.1-jammy.20250620.110933
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 694
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-message-filters, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ai-msgs, tros-humble-tros-perception-fusion-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-tros-perception-fusion_0.0.1-jammy.20250620.110933_arm64.deb
+Size: 163666
+MD5sum: 027f5993c07e3b05a34a2882a88adbfe
+SHA1: 34582a4b4deb7851944c400214726ea82d84bca6
+SHA256: e021cbeb3bc1a7bf99954c17cb37aba840d04bba567023db2ee7c5dd1b2f18b5
+Section: misc
+Priority: optional
+Description: TODO: Package description
+
+Package: tros-humble-tros-perception-fusion
+Version: 0.0.1-jammy.20250702.123552
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 694
+Depends: libc6 (>= 2.34), libconsole-bridge1.0 (>= 1.0.1+dfsg2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), ros-humble-message-filters, ros-humble-rclcpp, ros-humble-rclcpp-components, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ai-msgs, tros-humble-tros-perception-fusion-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-tros-perception-fusion_0.0.1-jammy.20250702.123552_arm64.deb
+Size: 163350
+MD5sum: e2e1d1fa6561224176af39bafe6b78c9
+SHA1: d88e8dd4a3a023ffe3efff4a52157fbf068a5f96
+SHA256: 4615e109653278694ce775d03dedee2d440d3e4d76487e1834e290766dff9d85
+Section: misc
+Priority: optional
+Description: TODO: Package description
+
+Package: tros-humble-tros-perception-fusion-msgs
+Version: 0.0.1-jammy.20250620.085155
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 503
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5.2), ros-humble-fastcdr, ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-tros-perception-fusion-msgs_0.0.1-jammy.20250620.085155_arm64.deb
+Size: 50810
+MD5sum: 5e970028578bb2b85a2b479ca197ad0e
+SHA1: 3b1b5d62ed3678e109e2badd4990acddec29f6a2
+SHA256: 0f090bb120200c688ed011997274978028b97ddadcc088c97ffd5327c66333a6
+Section: misc
+Priority: optional
+Description: TODO: Package description
+
+Package: tros-humble-tros-perception-fusion-msgs
+Version: 0.0.1-jammy.20250702.101920
+Architecture: arm64
+Maintainer: kao.zhu <kao.zhu@d-robotics.cc>
+Installed-Size: 503
+Depends: libc6 (>= 2.17), libgcc-s1 (>= 3.3.1), libpython3.10 (>= 3.10.0), libstdc++6 (>= 5.2), ros-humble-fastcdr, ros-humble-rclcpp, ros-humble-rosidl-default-runtime, ros-humble-std-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-tros-perception-fusion-msgs_0.0.1-jammy.20250702.101920_arm64.deb
+Size: 50806
+MD5sum: 8d6335b7caeded7cf88a630dbc2b2b54
+SHA1: bcf21c14592bc40517ca21cc30d94ae89ec39fb0
+SHA256: ebe6e65b2392cef4303fd7b4d567fb0c11484480c9a447441a0147f47c644005
+Section: misc
+Priority: optional
+Description: TODO: Package description
+
+Package: tros-humble-websocket
+Version: 2.2.0-jammy.20240519.000459
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@horizon.ai>
+Installed-Size: 32579
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), zlib1g (>= 1:1.1.4), ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-websocket_2.2.0-jammy.20240519.000459_arm64.deb
+Size: 3696708
+MD5sum: 029107f74a0e06870f796a82bde89b12
+SHA1: c861bf29128b8698b1fb06ba37c0c93a791bc071
+SHA256: fc346d4b550f5daa746f3b6a26f870751c3387a231915aa2812f706c553e2472
+Section: misc
+Priority: optional
+Description: TogetheROS websocket
+
+Package: tros-humble-websocket
+Version: 2.2.1-jammy.20240806.062544
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 32533
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), zlib1g (>= 1:1.1.4), ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.2.0/tros-humble-websocket_2.2.1-jammy.20240806.062544_arm64.deb
+Size: 3655350
+MD5sum: 2114acfa28c2a7c0c56ddec83ed3b1f8
+SHA1: 0db5fe72be936bb5d35f87ccc92e353c12f1107b
+SHA256: b558530b7523c8d1db47233a5bcaf063c7340e8e4e237899fa60256e2c37d173
+Section: misc
+Priority: optional
+Description: TogetheROS websocket
+
+Package: tros-humble-websocket
+Version: 2.3.1-jammy.20250620.111356
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 32530
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), zlib1g (>= 1:1.1.4), ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-websocket_2.3.1-jammy.20250620.111356_arm64.deb
+Size: 3659756
+MD5sum: 0b015646202bd474e602f8df8b884011
+SHA1: f517554fef42ff6b977051fb51ccb0b0f21a6276
+SHA256: a507b3658cf89e48e7faf1c39efef4055809ca3d832c402e1898c9eec9151ac0
+Section: misc
+Priority: optional
+Description: TogetheROS websocket
+
+Package: tros-humble-websocket
+Version: 2.3.1-jammy.20250702.124015
+Architecture: arm64
+Maintainer: zhuo <zhuo.wang@d-robotics.cc>
+Installed-Size: 32530
+Depends: libc6 (>= 2.34), libgcc-s1 (>= 3.3.1), libopencv-core4.5d (>= 4.5.4+dfsg), libopencv-imgcodecs4.5d (>= 4.5.4+dfsg), libopencv-imgproc4.5d (>= 4.5.4+dfsg), libssl3 (>= 3.0.0~~alpha1), libstdc++6 (>= 12), zlib1g (>= 1:1.1.4), ros-humble-rclcpp, ros-humble-ros2launch, ros-humble-sensor-msgs, tros-humble-ai-msgs, tros-humble-hbm-img-msgs, tros-humble-ros-workspace
+Filename: pool/main/jammy/tros/humble/tros.b-2.3.1/tros-humble-websocket_2.3.1-jammy.20250702.124015_arm64.deb
+Size: 3659226
+MD5sum: 72584618b79f41b9bc7c7ea00ae7551c
+SHA1: b7eadaf6ba9161c48654154fc0bb0531b87a4fe9
+SHA256: 59b3b0af9621d6ea001d33dc8fe037c147b68c2c69acd280f967e564a178b430
+Section: misc
+Priority: optional
+Description: TogetheROS websocket
+
+Package: tros-humble-x3pfnode
+Version: 0.0.0-20240520075937
+Architecture: arm64
+Maintainer: chao.wu <2672873269@qq.com>
+Installed-Size: 1268
+Filename: pool/main/jammy/nodehubs/tros-humble-x3pfnode_0.0.0-20240520075937_arm64.deb
+Size: 301934
+MD5sum: d1cbc2d25abb705cbdcfbcaff61b76d2
+SHA1: 3919e0c500989da8ff587a35cf3624cd870ef51a
+SHA256: 3684ee4da78f09087c02ac933991d1078e9f5091cf2184da1ec630952da656c7
+Description: TODO: Package description
+
+Package: tros-humble-yahboom-sunrise-robot-lib
+Version: 0.0.0-20240527070513
+Architecture: arm64
+Maintainer: carry <carry_2022@outlook.com>
+Installed-Size: 248
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboom-sunrise-robot-lib_0.0.0-20240527070513_arm64.deb
+Size: 25312
+MD5sum: 25ba7ff45aa07cd07a78282e97885a11
+SHA1: 5aebb9eded982e9fe65d3a370ce8af9e56c46121
+SHA256: e8727d8c2af5446b36a1d0f38bfad16cc765883aae9f058cc8f4157dff692745
+Description: TODO: Package description
+
+Package: tros-humble-yahboom-sunrise-robot-lib
+Version: 0.0.0-20240822034602
+Architecture: arm64
+Maintainer: carry <carry_2022@outlook.com>
+Installed-Size: 248
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboom-sunrise-robot-lib_0.0.0-20240822034602_arm64.deb
+Size: 25312
+MD5sum: bb2b872e70485e09adddf7c5fbf0dbdb
+SHA1: a0978d25ff4747574dd8507b59e04fcee41ca188
+SHA256: 5db4437bbfb3ae176a3f0b50ae355de17f19a26fe000a38c57e8b9a940f7afa7
+Description: TODO: Package description
+
+Package: tros-humble-yahboomcar-base-node
+Version: 0.0.0-20240527070615
+Architecture: arm64
+Maintainer: root <yahboom@todo.todo>
+Installed-Size: 3528
+Depends: ros-humble-geometry-msgs, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-tf2, ros-humble-tf2-ros
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboomcar-base-node_0.0.0-20240527070615_arm64.deb
+Size: 352152
+MD5sum: c2b98cff54286bbcbdff643f53b66c0f
+SHA1: 61d12c12dc5c4c1f47c9caac7bb777f12e1729e4
+SHA256: de104383e67d9c4058f1e647c3977291b0cad0b1d45b459f9dafba85df537899
+Description: TODO: Package description
+
+Package: tros-humble-yahboomcar-base-node
+Version: 0.0.0-20240822034702
+Architecture: arm64
+Maintainer: root <yahboom@todo.todo>
+Installed-Size: 3528
+Depends: ros-humble-geometry-msgs, ros-humble-nav-msgs, ros-humble-rclcpp, ros-humble-tf2, ros-humble-tf2-ros
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboomcar-base-node_0.0.0-20240822034702_arm64.deb
+Size: 352148
+MD5sum: 1e3092d1a8471f2dba823595714fd445
+SHA1: 859f939edf7702d5c11775d6a43f15b7aab6886f
+SHA256: 9548b5843aa3f41e0c444e699da1d71117e52d969b422e28322773980ca33944
+Description: TODO: Package description
+
+Package: tros-humble-yahboomcar-bringup
+Version: 0.0.0-20240527070634
+Architecture: arm64
+Maintainer: root <yahboom@todo.todo>
+Installed-Size: 268
+Depends: imu-filter-madgwick, joint-state-publisher, ros-humble-rclcpp, robot-localization, ros-humble-std-msgs, tros-humble-yahboom-sunrise-robot-lib (>= 0.0.0), tros-humble-yahboom-sunrise-robot-lib (<< 1.0.0), tros-humble-yahboomcar-base-node (>= 0.0.0), tros-humble-yahboomcar-base-node (<< 1.0.0), tros-humble-yahboomcar-description (>= 0.0.0), tros-humble-yahboomcar-description (<< 1.0.0)
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboomcar-bringup_0.0.0-20240527070634_arm64.deb
+Size: 17400
+MD5sum: 1f89c75245ec234dc1b32185e476ac01
+SHA1: 7f389cf74de482391635b2e58d1c13247a12a0a6
+SHA256: b32a554856e6426970d7d14bc6efed794ab91f61390e9600e6c6870201e2ff63
+Description: TODO: Package description
+
+Package: tros-humble-yahboomcar-bringup
+Version: 0.0.0-20240822034721
+Architecture: arm64
+Maintainer: root <yahboom@todo.todo>
+Installed-Size: 268
+Depends: imu-filter-madgwick, joint-state-publisher, ros-humble-rclcpp, robot-localization, ros-humble-std-msgs, tros-humble-yahboom-sunrise-robot-lib (>= 0.0.0), tros-humble-yahboom-sunrise-robot-lib (<< 1.0.0), tros-humble-yahboomcar-base-node (>= 0.0.0), tros-humble-yahboomcar-base-node (<< 1.0.0), tros-humble-yahboomcar-description (>= 0.0.0), tros-humble-yahboomcar-description (<< 1.0.0)
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboomcar-bringup_0.0.0-20240822034721_arm64.deb
+Size: 17396
+MD5sum: 6475e0b3f2d11f03157865e8953cc675
+SHA1: f33ecdc929b909ce1d157c11fc515fdcab44ff31
+SHA256: c7f42513632de102be6445f01d6ed726451b28a1698f7e33da53e66be46af609
+Description: TODO: Package description
+
+Package: tros-humble-yahboomcar-description
+Version: 0.0.0-20240527070531
+Architecture: arm64
+Maintainer: yahboom <yahboom@todo.todo>
+Installed-Size: 32952
+Depends: ros-humble-robot-state-publisher, xacro
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboomcar-description_0.0.0-20240527070531_arm64.deb
+Size: 8910460
+MD5sum: 50a18fb9fdad56911da2b65fe3db5e75
+SHA1: ba325097abd33308dc7b5d91e03269150805d3c2
+SHA256: 7a41217f346b296c7ee4c0963a06bb3e817baa960b44cc1e9a374131bfe10c93
+Description: TODO: Package description
+
+Package: tros-humble-yahboomcar-description
+Version: 0.0.0-20240822034620
+Architecture: arm64
+Maintainer: yahboom <yahboom@todo.todo>
+Installed-Size: 32952
+Depends: ros-humble-robot-state-publisher, xacro
+Filename: pool/main/jammy/nodehubs/tros-humble-yahboomcar-description_0.0.0-20240822034620_arm64.deb
+Size: 8910434
+MD5sum: bdc00293e34bf111186b5a79bd1ffb67
+SHA1: e3e00d46030eaaf8bd694cbd2b34e7f3046bc2fd
+SHA256: fbc42934435610acdf33745f6dcb8b6830ffb65127489d8d1372d72a90f9e4ab
+Description: TODO: Package description
+
+Package: tros-humble-ydlidar-ros2-driver
+Version: 1.0.1-20240527095257
+Architecture: arm64
+Maintainer: Tony <support@ydlidar.com>
+Installed-Size: 4896
+Depends: ros-humble-geometry-msgs, ros-humble-rclcpp, ros-humble-sensor-msgs, ros-humble-std-srvs, ros-humble-visualization-msgs, ydlidar-sdk-1.1.15
+Filename: pool/main/jammy/nodehubs/tros-humble-ydlidar-ros2-driver_1.0.1-20240527095257_arm64.deb
+Size: 553670
+MD5sum: 3f0045fc684cbbfb70a5b891a525ca62
+SHA1: 231be80eefa5143f1d51f5a700e5a2ec254d3def
+SHA256: 45442d06181de37ca1240adb5ace65acb06ba8e78231e1f826739950623d60c3
+Description: The ROS2 device driver for YDLIDAR LIDARS
+
