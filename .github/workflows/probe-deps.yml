@@ -1,10 +1,7 @@
 name: probe-deps
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/probe-deps.yml'
-      - 'tools/probe_deps.py'
+
 permissions:
   contents: write
 jobs:

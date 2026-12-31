@@ -6,9 +6,6 @@ name: probe-and-fetch
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/probe-and-fetch.yml'
 
 permissions:
   contents: write

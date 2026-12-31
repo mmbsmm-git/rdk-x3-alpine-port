@@ -5,10 +5,6 @@ name: fetch-glibc-and-config
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/fetch-glibc-and-config.yml'
-      - 'tools/fetch_glibc.py'
 
 permissions:
   contents: write

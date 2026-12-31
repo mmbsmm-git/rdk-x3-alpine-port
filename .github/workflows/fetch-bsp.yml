@@ -6,15 +6,9 @@ name: fetch-bsp
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/fetch-bsp.yml'
-      - 'tools/fetch_debs.py'
-      - 'tools/analyze_bsp.py'
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   fetch:
