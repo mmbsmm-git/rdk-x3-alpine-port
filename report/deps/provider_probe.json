@@ -1,0 +1,101 @@
+{
+  "targets": [
+    "libhbrt_bernoulli_aarch64.so",
+    "libcnn_intf.so.1",
+    "libavformat.so.58",
+    "libavcodec.so.58",
+    "libavutil.so.56",
+    "libswresample.so.3"
+  ],
+  "found": {
+    "libhbrt_bernoulli_aarch64.so": {
+      "provider": "hobot-dnn",
+      "version": "2.1.1-20250628172957",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "files": [
+        "bsp/probe/hobot-dnn/usr/lib/hbbpu/libhbrt_bernoulli_aarch64.so"
+      ],
+      "size": 689776
+    },
+    "libcnn_intf.so.1": {
+      "provider": "hobot-dnn",
+      "version": "2.1.1-20250628172957",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "files": [
+        "bsp/probe/hobot-dnn/usr/lib/hbbpu/libcnn_intf.so.1",
+        "bsp/probe/hobot-dnn/usr/lib/hbbpu/libcnn_intf.so.1.3.3"
+      ],
+      "size": 294360
+    }
+  },
+  "not_found": [
+    "libavformat.so.58",
+    "libavcodec.so.58",
+    "libavutil.so.56",
+    "libswresample.so.3"
+  ],
+  "inspected": [
+    {
+      "package": "hobot-dnn",
+      "version": "2.1.1-20250628172957",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "so_files": 16,
+      "names": [
+        "libcnn_intf.so",
+        "libcnn_intf.so.1",
+        "libcnn_intf.so.1.3.3",
+        "libdnn.so",
+        "libeasy_dnn.so",
+        "libhbrt_bernoulli_aarch64.so",
+        "libhlog.so",
+        "libhlog.so.1",
+        "libhlog.so.1.6.1",
+        "liblog.so",
+        "libopencv_world.so",
+        "libopencv_world.so.3.4",
+        "libopencv_world.so.3.4.5"
+      ]
+    },
+    {
+      "package": "hobot-spdev",
+      "version": "3.0.1-20250826121104",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-spdev_3.0.1-20250826121104_arm64.deb",
+      "so_files": 5,
+      "names": [
+        "libdnnpy.so",
+        "libhbspdev.so",
+        "libpostprocess.so",
+        "libspcdev.so",
+        "libsrcampy.so"
+      ]
+    },
+    {
+      "package": "hobot-multimedia-dev",
+      "version": "3.0.0-20250627165332",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-multimedia-dev_3.0.0-20250627165332_arm64.deb",
+      "so_files": 0,
+      "names": []
+    },
+    {
+      "package": "hobot-multimedia-samples",
+      "version": "3.0.1-20250825185224",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-multimedia-samples_3.0.1-20250825185224_arm64.deb",
+      "so_files": 0,
+      "names": []
+    },
+    {
+      "package": "hobot-bpu-drivers",
+      "version": "3.0.0-20250627165332",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-bpu-drivers_3.0.0-20250627165332_arm64.deb",
+      "so_files": 0,
+      "names": []
+    },
+    {
+      "package": "hobot-sp-samples",
+      "version": "3.0.2-20250904111159",
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-sp-samples_3.0.2-20250904111159_arm64.deb",
+      "so_files": 0,
+      "names": []
+    }
+  ]
+}
