@@ -1,0 +1,2 @@
+fsck.fat 4.2 (2021-01-31)
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/p1.vfat: 3 files, 2/130553 clusters

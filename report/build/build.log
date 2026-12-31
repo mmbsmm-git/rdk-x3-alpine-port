@@ -1,4 +1,4 @@
-=== RDK X3 Alpine clean build 2026-12-31T13:20:19Z mode=--ci ===
+=== RDK X3 Alpine clean build 2026-12-31T13:24:29Z mode=--ci ===
 ec3045bc27d4fdb0a6f4405f7f8a71058477832225c03f853f062e949d442964  /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/alpine/alpine-minirootfs-3.25.1-aarch64.tar.gz
 1c4d867bfc48d7da777e363c5e1c5643a275a2c654020cd8ba4831294edda7b3  /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/glibc/glibc-runtime.tar.zst
 6d19189cf00a417ae4342cd1b84fd75edf3443303e7f2535196e67b4ca871db4  /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/assets.tar.zst
@@ -143,40 +143,53 @@ libz.so.1.2.11
 }
 --- deliver boot/ + rootfs.tar.zst
 total 126M
-drwxrwxr-x 5 runner runner 4.0K Dec 31 13:20 boot
--rw-r--r-- 1 root   root   5.7K Dec 31 13:20 build.log
--rw-r--r-- 1 root   root    564 Dec 31 13:20 dependency_check.json
--rw-r--r-- 1 root   root    476 Dec 31 13:20 input-sha256.txt
--rw-r--r-- 1 root   root   120K Dec 31 13:20 rootfs-manifest.txt
--rw-r--r-- 1 root   root   126M Dec 31 13:20 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Dec 31 13:20 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Dec 31 13:20 services.txt
+drwxrwxr-x 5 runner runner 4.0K Dec 31 13:24 boot
+-rw-r--r-- 1 root   root   5.7K Dec 31 13:24 build.log
+-rw-r--r-- 1 root   root    564 Dec 31 13:24 dependency_check.json
+-rw-r--r-- 1 root   root    476 Dec 31 13:24 input-sha256.txt
+-rw-r--r-- 1 root   root   120K Dec 31 13:24 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   126M Dec 31 13:24 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Dec 31 13:24 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Dec 31 13:24 services.txt
 layout: p1 [4194304,272629760) fat32 CONFIG; p2 [272629760,985661440) ext4 rootfs; boot flag on p2
 Disk /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img: 940 MiB, 985661440 bytes, 1925120 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disklabel type: dos
-Disk identifier: 0xbf18bb99
+Disk identifier: 0x0008df1c
 
 Device                                                                               Boot  Start     End Sectors  Size Id Type
 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img1        8192  532479  524288  256M  c W95 FAT32 (LBA)
 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img2 *    532480 1925119 1392640  680M 83 Linux
 loop=/dev/loop3
 mkfs.fat 4.2 (2021-01-31)
-mount: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/img_mnt/boot/config: mount point does not exist.
-WARNING: .img packing unavailable here; boot/ + rootfs.tar.zst + tools/pack_image.sh are the deliverables
+--- verify filesystems
+fsck.fat 4.2 (2021-01-31)
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/p1.vfat: 3 files, 2/130553 clusters
+e2fsck 1.46.5 (30-Dec-2021)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+rootfs: 3314/43584 files (0.5% non-contiguous), 110130/174080 blocks
+--- compress
+-rw-r--r-- 1 root root 81M Dec 31 13:24 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img.xz
 === DONE ===
-total 126M
--rw-r--r-- 1 root   root   7.1K Dec 31 13:20 PORT_REPORT.md
--rw-r--r-- 1 root   root    591 Dec 31 13:20 SHA256SUMS
-drwxrwxr-x 5 runner runner 4.0K Dec 31 13:20 boot
--rw-r--r-- 1 root   root   7.2K Dec 31 13:20 build.log
--rwxr-xr-x 1 root   root   2.7K Dec 31 13:20 build.sh
--rw-r--r-- 1 root   root    564 Dec 31 13:20 dependency_check.json
--rw-r--r-- 1 root   root    476 Dec 31 13:20 input-sha256.txt
--rw-r--r-- 1 root   root    716 Dec 31 13:20 partition_table.txt
--rw-r--r-- 1 root   root   120K Dec 31 13:20 rootfs-manifest.txt
--rw-r--r-- 1 root   root   126M Dec 31 13:20 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Dec 31 13:20 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Dec 31 13:20 services.txt
+total 207M
+-rw-r--r-- 1 root   root   7.1K Dec 31 13:26 PORT_REPORT.md
+-rw-r--r-- 1 root   root    844 Dec 31 13:26 SHA256SUMS
+drwxrwxr-x 5 runner runner 4.0K Dec 31 13:24 boot
+-rw-r--r-- 1 root   root   7.6K Dec 31 13:26 build.log
+-rwxr-xr-x 1 root   root   2.7K Dec 31 13:26 build.sh
+-rw-r--r-- 1 root   root    564 Dec 31 13:24 dependency_check.json
+-rw-r--r-- 1 root   root    294 Dec 31 13:24 fsck-ext4.txt
+-rw-r--r-- 1 root   root    124 Dec 31 13:24 fsck-vfat.txt
+-rw-r--r-- 1 root   root    476 Dec 31 13:24 input-sha256.txt
+-rw-r--r-- 1 root   root    716 Dec 31 13:24 partition_table.txt
+-rw-r--r-- 1 root   root    81M Dec 31 13:24 rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root   root   120K Dec 31 13:24 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   126M Dec 31 13:24 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Dec 31 13:24 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Dec 31 13:24 services.txt
