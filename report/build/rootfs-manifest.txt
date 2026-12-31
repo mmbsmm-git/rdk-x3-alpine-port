@@ -1795,7 +1795,6 @@
 5336 lib/modules/4.14.87/kernel/net/bridge/netfilter/ebt_nflog.ko
 5368 lib/modules/4.14.87/kernel/fs/nls/nls_utf8.ko
 5368 lib/modules/4.14.87/kernel/net/netfilter/xt_NFLOG.ko
-539 etc/group
 53904 lib/modules/4.14.87/kernel/drivers/media/rc/mceusb.ko
 54 etc/conf.d/crond
 54 etc/modules-load.d/15-hobot_bt.conf
@@ -2338,6 +2337,7 @@
 7760 lib/modules/4.14.87/kernel/net/netfilter/xt_LOG.ko
 77616 usr/lib/libsfmu.so
 77688 lib/modules/4.14.87/kernel/lib/zstd/zstd_decompress.ko
+778 etc/group
 7792 lib/modules/4.14.87/kernel/drivers/hid/hid-chicony.ko
 77928 usr/lib/libffmedia.so.1.1.2
 7824 lib/modules/4.14.87/kernel/net/netfilter/xt_TEE.ko
