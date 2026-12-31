@@ -57,19 +57,19 @@ jobs:
           cp bsp/glibc/manifest.json out/opt/glibc/SOURCES.json
           mkdir -p out/usr/bin out/etc/profile.d
           cat > out/usr/bin/with-glibc <<'EOF'
-#!/bin/sh
-GLIBC=/opt/glibc/lib
-exec "$GLIBC/ld-linux-aarch64.so.1" \
-  --library-path "$GLIBC:/usr/lib/hbmedia:/usr/lib:/usr/lib/aarch64-linux-gnu" \
-  "$@"
-EOF
+          #!/bin/sh
+          GLIBC=/opt/glibc/lib
+          exec "$GLIBC/ld-linux-aarch64.so.1" \
+            --library-path "$GLIBC:/usr/lib/hbmedia:/usr/lib:/usr/lib/aarch64-linux-gnu" \
+            "$@"
+          EOF
           chmod 755 out/usr/bin/with-glibc
           cat > out/etc/profile.d/20-glibc-isolation.sh <<'EOF'
-# Do NOT export LD_LIBRARY_PATH globally: it would break Alpine's musl apk.
-# Use: with-glibc <official-binary> [args...]
-export HOBOT_GLIBC_ROOT=/opt/glibc
-export HOBOT_GLIBC_LIB=/opt/glibc/lib
-EOF
+          # Do NOT export LD_LIBRARY_PATH globally: it would break Alpine's musl apk.
+          # Use: with-glibc <official-binary> [args...]
+          export HOBOT_GLIBC_ROOT=/opt/glibc
+          export HOBOT_GLIBC_LIB=/opt/glibc/lib
+          EOF
           tar -C out --zstd -cf vendor/glibc/glibc-runtime.tar.zst opt usr etc
           sha256sum vendor/glibc/glibc-runtime.tar.zst > report/glibc-runtime.sha256
           ls -lh vendor/glibc/
