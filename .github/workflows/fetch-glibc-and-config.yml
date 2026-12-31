@@ -1,0 +1,136 @@
+name: fetch-glibc-and-config
+# Stage 3: obtain the exact glibc runtime the official D-Robotics libraries
+# need (GLIBC_2.34 + ld-linux-aarch64.so.1) and the official kernel defconfig,
+# then stage both back into the repo for the sandbox.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-glibc-and-config.yml'
+      - 'tools/fetch_glibc.py'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upstream reachability
+        run: |
+          for u in \
+            "http://ports.ubuntu.com/ubuntu-ports/dists/jammy-updates/main/binary-arm64/Packages.gz" \
+            "http://ports.ubuntu.com/ubuntu-ports/dists/jammy/main/binary-arm64/Packages.gz" \
+            "https://api.github.com/repos/D-Robotics/kernel/contents/arch/arm64/configs/xj3_perf_ubuntu_defconfig" \
+            "https://dl-cdn.alpinelinux.org/alpine/latest-stable/main/aarch64/apk-tools-static-2.14.10-r1.apk" ; do
+            printf '%-120s ' "$u"
+            curl -sS -m 30 -o /dev/null -w '%{http_code} %{size_download}\n' "$u" || echo FAIL
+          done
+
+      - name: Fetch Ubuntu jammy arm64 glibc runtime packages
+        run: |
+          python3 tools/fetch_glibc.py
+          mkdir -p bsp/glibc/root
+          for f in bsp/glibc/*.deb; do dpkg-deb -x "$f" bsp/glibc/root; done
+          find bsp/glibc/root -name '*.so*' -printf '%s %p\n' | sort -nr | head -60
+
+      - name: Build isolated /opt/glibc runtime tree
+        run: |
+          set -e
+          mkdir -p vendor/glibc out/opt/glibc/lib
+          # Copy the loader and the exact SONAMEs required by the official libs.
+          cp -a bsp/glibc/root/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 out/opt/glibc/lib/
+          for n in libc.so.6 libm.so.6 libpthread.so.0 libdl.so.2 librt.so.1 \
+                   libresolv.so.2 libnss_dns.so.2 libnss_files.so.2 libutil.so.1 \
+                   libgcc_s.so.1 libstdc++.so.6 libcjson.so.1 libjsoncpp.so.25 libz.so.1 ; do
+            find bsp/glibc/root -name "$n" -exec cp -a {} out/opt/glibc/lib/ \;
+          done
+          ls -lh out/opt/glibc/lib/
+          echo "=== loader version check ==="
+          out/opt/glibc/lib/ld-linux-aarch64.so.1 --version | head -2 || true
+          echo "=== glibc version strings ==="
+          strings out/opt/glibc/lib/libc.so.6 | grep -m5 'GNU C Library\|GLIBC_2.3' || true
+          # Provenance + wrapper scripts (installed into the Alpine rootfs later)
+          cp bsp/glibc/manifest.json out/opt/glibc/SOURCES.json
+          mkdir -p out/usr/bin out/etc/profile.d
+          cat > out/usr/bin/with-glibc <<'EOF'
+#!/bin/sh
+GLIBC=/opt/glibc/lib
+exec "$GLIBC/ld-linux-aarch64.so.1" \
+  --library-path "$GLIBC:/usr/lib/hbmedia:/usr/lib:/usr/lib/aarch64-linux-gnu" \
+  "$@"
+EOF
+          chmod 755 out/usr/bin/with-glibc
+          cat > out/etc/profile.d/20-glibc-isolation.sh <<'EOF'
+# Do NOT export LD_LIBRARY_PATH globally: it would break Alpine's musl apk.
+# Use: with-glibc <official-binary> [args...]
+export HOBOT_GLIBC_ROOT=/opt/glibc
+export HOBOT_GLIBC_LIB=/opt/glibc/lib
+EOF
+          tar -C out --zstd -cf vendor/glibc/glibc-runtime.tar.zst opt usr etc
+          sha256sum vendor/glibc/glibc-runtime.tar.zst > report/glibc-runtime.sha256
+          ls -lh vendor/glibc/
+
+      - name: Fetch official kernel defconfig and audit CONFIG_*
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p report/kernel
+          URL=https://api.github.com/repos/D-Robotics/kernel/contents/arch/arm64/configs/xj3_perf_ubuntu_defconfig
+          if curl -fsSL -m 60 -H "Authorization: Bearer $GH_TOKEN" \
+             -H "Accept: application/vnd.github+json" "$URL" \
+             -o report/kernel/defconfig.json ; then
+            python3 - <<'PY'
+          import json, base64
+          d = json.load(open('report/kernel/defconfig.json'))
+          if 'content' in d:
+              open('report/kernel/xj3_perf_ubuntu_defconfig','wb').write(base64.b64decode(d['content']))
+              print('defconfig bytes:', len(base64.b64decode(d['content'])))
+          else:
+              print('API response:', d)
+          PY
+          else
+            echo "defconfig not available on default branch" | tee report/kernel/README.txt
+          fi
+          if [ -f report/kernel/xj3_perf_ubuntu_defconfig ]; then
+            python3 - <<'PY'
+          keys = ["CONFIG_DRM", "CONFIG_DRM_KMS_HELPER", "CONFIG_FB", "CONFIG_FB_HOBOT",
+                  "CONFIG_HOBOT", "CONFIG_DEVTMPFS", "CONFIG_DEVTMPFS_MOUNT", "CONFIG_CGROUPS",
+                  "CONFIG_NAMESPACES", "CONFIG_INOTIFY_USER", "CONFIG_SIGNALFD", "CONFIG_TIMERFD",
+                  "CONFIG_EPOLL", "CONFIG_UNIX", "CONFIG_SYSFS", "CONFIG_PROC_FS", "CONFIG_TMPFS",
+                  "CONFIG_VT", "CONFIG_FRAMEBUFFER_CONSOLE", "CONFIG_OF", "CONFIG_CMA",
+                  "CONFIG_ION", "CONFIG_MMC", "CONFIG_USB", "CONFIG_NET", "CONFIG_UNIX98_PTYS",
+                  "CONFIG_SERIAL_AMBA_PL011", "CONFIG_SERIAL_8250", "CONFIG_MODULES",
+                  "CONFIG_MODULE_UNLOAD", "CONFIG_CFG80211", "CONFIG_BT", "CONFIG_INPUT_EVDEV",
+                  "CONFIG_MEDIA_SUPPORT", "CONFIG_VIDEO_V4L2", "CONFIG_DMABUF",
+                  "CONFIG_SYNC_FILE", "CONFIG_SW_SYNC", "CONFIG_STAGING"]
+          lines = open('report/kernel/xj3_perf_ubuntu_defconfig').read().splitlines()
+          conf = {}
+          for l in lines:
+              if l.startswith('CONFIG_'):
+                  k, _, v = l.partition('=')
+                  conf[k] = v
+              elif l.startswith('# CONFIG_') and l.endswith(' is not set'):
+                  conf[l[2:].split(' is not set')[0]] = 'n'
+          with open('report/kernel/config_audit.md','w') as f:
+              f.write('# Official xj3_perf_ubuntu_defconfig CONFIG_* audit\n\n')
+              f.write(f'total CONFIG_ keys: {len(conf)}\n\n')
+              for k in keys:
+                  f.write(f'- `{k}` = `{conf.get(k, "NOT IN DEFCONFIG")}`\n')
+              f.write('\n## hobot / display / drm related keys\n\n')
+              for k, v in sorted(conf.items()):
+                  if any(x in k for x in ('HOBOT','DRM','FB_','ION','CMA','V4L2','DMABUF')):
+                      f.write(f'- `{k}` = `{v}`\n')
+          PY
+            cat report/kernel/config_audit.md
+          fi
+
+      - name: Commit
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add vendor/glibc report/kernel report/glibc-runtime.sha256 tools/fetch_glibc.py .github/workflows/fetch-glibc-and-config.yml || true
+          git diff --cached --quiet || { git commit -m "glibc: isolated jammy arm64 runtime + official kernel defconfig audit"; git push; }
