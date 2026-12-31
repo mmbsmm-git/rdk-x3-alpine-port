@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-ARCHIVE = os.environ.get("RDK_ARCHIVE_URL", "http://archive.d-robotics.cc/ubuntu-rdk")
+ARCHIVE = os.environ.get("RDK_ARCHIVE_URL", "https://archive.d-robotics.cc/ubuntu-rdk")
 INDEX = "vendor/d-robotics/Packages"
 OUT = "bsp/debs"
 
@@ -78,9 +78,13 @@ def main():
                 e = sorted(small, key=lambda x: x.get("Version", ""))[-1]
         dest = os.path.join(OUT, os.path.basename(e["Filename"]))
         url = f"{ARCHIVE}/{e['Filename']}"
+        want = e.get("SHA256")
+        if not want:
+            print(f"FATAL: no SHA256 in official index for {name}", flush=True)
+            sys.exit(2)
         if os.path.exists(dest):
-            md5 = hashlib.md5(open(dest, "rb").read()).hexdigest()
-            if md5 == e.get("MD5sum"):
+            got = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+            if got == want:
                 print(f"CACHED {dest}", flush=True)
                 manifest.append({**e, "url": url, "file": dest})
                 continue
@@ -89,14 +93,14 @@ def main():
         try:
             curl(url, dest)
         except subprocess.CalledProcessError as ex:
-            print(f"FAIL download {name}: {ex}", flush=True)
-            continue
-        md5 = hashlib.md5(open(dest, "rb").read()).hexdigest()
-        if md5 != e.get("MD5sum"):
-            print(f"FAIL md5 {name}: expected {e.get('MD5sum')} got {md5}", flush=True)
+            print(f"FATAL download {name}: {ex}", flush=True)
+            sys.exit(2)
+        got = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+        if got != want:
+            print(f"FATAL sha256 {name}: expected {want} got {got}", flush=True)
             os.remove(dest)
             sys.exit(2)
-        print(f"OK   {dest} md5={md5}", flush=True)
+        print(f"OK   {dest} sha256={got}", flush=True)
         manifest.append({**e, "url": url, "file": dest})
     with open(os.path.join(OUT, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=2)

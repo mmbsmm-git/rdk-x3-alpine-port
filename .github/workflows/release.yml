@@ -1,0 +1,44 @@
+name: release
+# Publish the official deliverables from the staged transfer slices. Run manually
+# after a successful build-image run. Assets: img.xz, rootfs.tar.zst,
+# SHA256SUMS, PORT_REPORT.md and the dependency/boot-chain audit JSONs.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify
+        run: |
+          ./assemble.sh
+          ls -lh assembled/
+      - name: Create Release with assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.tag }}"
+          cp report/build/SHA256SUMS assembled/SHA256SUMS
+          cp report/PORT_REPORT.md assembled/PORT_REPORT.md
+          cp report/build/dependency_check.json assembled/dependency_check.json
+          cp report/build/bootchain_check.json assembled/bootchain_check.json
+          cp report/deps/fill_report.json assembled/fill_report.json
+          gh release create "$TAG" \
+            assembled/rdk-x3-alpine-clean.img.xz \
+            assembled/rootfs.tar.zst \
+            assembled/SHA256SUMS \
+            assembled/PORT_REPORT.md \
+            assembled/dependency_check.json \
+            assembled/bootchain_check.json \
+            assembled/fill_report.json \
+            --title "RDK X3 Alpine clean base $TAG" \
+            --notes "极简 Alpine aarch64/OpenRC TF 卡底座。尚未真机验证；烧录与验证见 README.md 与 report/ONBOARD_CHECKLIST.md。仅面向 TF 卡，不含 eMMC/U-Boot 刷写逻辑。"

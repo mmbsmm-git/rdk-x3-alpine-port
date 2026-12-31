@@ -1,0 +1,16 @@
+# Python 缓存与本地构建中间物
+__pycache__/
+*.pyc
+build/
+out/
+*.img
+*.img.tmp
+*.log
+.venv/
+
+# 编辑器 / 系统
+.DS_Store
+*.swp
+
+# 注：vendor/**/part-* 是 CI 回传通道，已跟踪的切片不受本文件影响；
+# 正式下载请用 Release 附件或 ./assemble.sh 重组。

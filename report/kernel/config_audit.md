@@ -1,34 +1,42 @@
 # Official xj3_perf_ubuntu_defconfig CONFIG_* audit
 
+> 口径说明：本文件只核对**官方 defconfig 中显式写出的键**。
+> `未在 defconfig 显式列出` **不代表内核未启用**：defconfig 是相对
+> arch/arm64 default 配置的增量，未列出的键可能由默认配置、Kconfig 依赖
+> 或 `# CONFIG_X is not set` 之外的方式确定。要判定实际内核是否启用，
+> 必须从 `/boot/Image` 提取 ikconfig（`scripts/extract-ikconfig`）或用
+> `make savedefconfig` 后的完整 `.config` 核对。本仓库当前**未**对实际
+> Image 做 ikconfig 提取，因此不对这类键下"已启用/未启用"的结论。
+
 total CONFIG_ keys: 1390
 
 - `CONFIG_DRM` = `y`
-- `CONFIG_DRM_KMS_HELPER` = `NOT IN DEFCONFIG`
-- `CONFIG_FB` = `NOT IN DEFCONFIG`
+- `CONFIG_DRM_KMS_HELPER` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_FB` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_FB_HOBOT` = `y`
-- `CONFIG_HOBOT` = `NOT IN DEFCONFIG`
+- `CONFIG_HOBOT` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_DEVTMPFS` = `y`
 - `CONFIG_DEVTMPFS_MOUNT` = `y`
-- `CONFIG_CGROUPS` = `NOT IN DEFCONFIG`
+- `CONFIG_CGROUPS` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_NAMESPACES` = `y`
-- `CONFIG_INOTIFY_USER` = `NOT IN DEFCONFIG`
-- `CONFIG_SIGNALFD` = `NOT IN DEFCONFIG`
-- `CONFIG_TIMERFD` = `NOT IN DEFCONFIG`
-- `CONFIG_EPOLL` = `NOT IN DEFCONFIG`
+- `CONFIG_INOTIFY_USER` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_SIGNALFD` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_TIMERFD` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_EPOLL` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_UNIX` = `y`
-- `CONFIG_SYSFS` = `NOT IN DEFCONFIG`
-- `CONFIG_PROC_FS` = `NOT IN DEFCONFIG`
+- `CONFIG_SYSFS` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_PROC_FS` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_TMPFS` = `y`
-- `CONFIG_VT` = `NOT IN DEFCONFIG`
+- `CONFIG_VT` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_FRAMEBUFFER_CONSOLE` = `y`
-- `CONFIG_OF` = `NOT IN DEFCONFIG`
+- `CONFIG_OF` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_CMA` = `y`
 - `CONFIG_ION` = `y`
 - `CONFIG_MMC` = `y`
 - `CONFIG_USB` = `y`
 - `CONFIG_NET` = `y`
-- `CONFIG_UNIX98_PTYS` = `NOT IN DEFCONFIG`
-- `CONFIG_SERIAL_AMBA_PL011` = `NOT IN DEFCONFIG`
+- `CONFIG_UNIX98_PTYS` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_SERIAL_AMBA_PL011` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_SERIAL_8250` = `m`
 - `CONFIG_MODULES` = `y`
 - `CONFIG_MODULE_UNLOAD` = `y`
@@ -36,10 +44,10 @@ total CONFIG_ keys: 1390
 - `CONFIG_BT` = `m`
 - `CONFIG_INPUT_EVDEV` = `y`
 - `CONFIG_MEDIA_SUPPORT` = `y`
-- `CONFIG_VIDEO_V4L2` = `NOT IN DEFCONFIG`
-- `CONFIG_DMABUF` = `NOT IN DEFCONFIG`
-- `CONFIG_SYNC_FILE` = `NOT IN DEFCONFIG`
-- `CONFIG_SW_SYNC` = `NOT IN DEFCONFIG`
+- `CONFIG_VIDEO_V4L2` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_DMABUF` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_SYNC_FILE` = `未在 defconfig 显式列出（不代表未启用）`
+- `CONFIG_SW_SYNC` = `未在 defconfig 显式列出（不代表未启用）`
 - `CONFIG_STAGING` = `y`
 
 ## hobot / display / drm related keys

@@ -1,0 +1,24 @@
+NOTICE — 第三方材料与再分发提示
+
+本项目自身的构建脚本、文档与配置以 Apache-2.0 许可发布（见 LICENSE）。
+但仓库 vendor/ 与产品镜像内包含大量第三方二进制，其许可与本仓库不同，
+且本仓库**未取得这些二进制的再分发授权**，仅用于个人移植与技术验证。
+
+主要第三方来源：
+1. D-Robotics（地瓜机器人 / Horizon）官方发行包
+   http://archive.d-robotics.cc/ubuntu-rdk ，jammy/rdk_linux 的 hobot-* arm64 .deb
+   内容：Linux 4.14.87 内核 Image、dtb、内核模块、固件、boot.cmd、
+   显示/媒体/BPU 闭源用户态库、udev 规则与模块加载清单。
+2. Alpine Linux 官方 https://dl-cdn.alpinelinux.org/alpine/v3.25/
+   alpine-minirootfs-3.25.1-aarch64.tar.gz 与 main/community 的 apk 包（musl、OpenRC 等）。
+3. Ubuntu ports（jammy / jammy-updates arm64）
+   http://ports.ubuntu.com/ubuntu-ports ：glibc 2.35 运行库、FFmpeg 4.4 运行时、
+   libcjson/libjsoncpp 等，以及各库自身的依赖包。
+
+逐包名、精确版本、来源 URL 与安装位置见 LICENSES/THIRD_PARTY.md 与
+report/deps/fill_report.json 的 provenance 字段。
+
+若要公开再分发镜像，请先：
+- 逐项核对上述二进制的许可条款并补入 LICENSES/；
+- 取得 D-Robotics 官方闭源库的再分发许可，或改为构建时从官方源下载（不入库）；
+- 保留各上游的版权声明与许可文本。

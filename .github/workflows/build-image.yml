@@ -1,7 +1,7 @@
 name: build-image
-# Stage 4: reproducible full build. Runs build.sh (the same script shipped to
-# the user) on the runner, then stages every deliverable back into the repo in
-# 20 MiB slices so the sandbox can pull them via codeload/github API.
+# Reproducible full build. Runs build.sh (the same script shipped to the user),
+# then stages deliverables back into the repo in 20 MiB slices. The slices are
+# a CI transfer channel only: users download from Releases or run ./assemble.sh.
 
 on:
   workflow_dispatch:
@@ -9,13 +9,12 @@ on:
     paths:
       - '.github/workflows/build-image.yml'
       - 'build.sh'
-      - 'tools/build_rootfs.sh'
-      - 'tools/pack_image.sh'
+      - 'versions.lock'
+      - 'tools/**'
       - 'config/**'
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   build:
@@ -26,86 +25,86 @@ jobs:
       - name: Tooling for image packing
         timeout-minutes: 8
         run: |
-          sudo apt-get update -qq || true
+          sudo apt-get update -qq
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             rsync zstd xz-utils dosfstools e2fsprogs parted fdisk \
-            openssl file bc qemu-user-static || true
-          echo "=== sandbox-equivalent capability probe ==="
-          truncate -s 8M /tmp/probe.img
-          timeout 10 losetup -f --show /tmp/probe.img || echo "losetup UNAVAILABLE"
+            openssl file bc qemu-user-static
           id
+
+      - name: Syntax / source checks
+        run: |
+          for f in build.sh assemble.sh tools/*.sh; do bash -n "$f"; done
+          for f in tools/*.py; do python3 -m py_compile "$f"; done
+          python3 -c "import yaml,glob; [yaml.safe_load(open(p)) for p in glob.glob('.github/workflows/*.yml')]"
+          echo "syntax OK"
 
       - name: Full reproducible build (build.sh --ci)
         run: |
           chmod +x build.sh
-          sudo ./build.sh --ci
-          echo "=== OUT ==="
-          ls -lhR out | head -80
-          echo "=== dependency check ==="
-          cat out/dependency_check.json
-          echo "=== services ==="
-          cat out/services.txt
-          echo "=== partition table ==="
-          cat out/partition_table.txt 2>/dev/null || echo "no img produced (fallback delivery)"
+          sudo --preserve-env=SOURCE_DATE_EPOCH ./build.sh --ci
 
-      - name: Report glibc loader isolation audit (static, no board needed)
+      - name: Quality gate (dependency closure, boot chain, transfer integrity)
         run: |
-          echo "=== audit ==="; cat out/dependency_check.json
-          echo "=== wrapper ==="; cat build/rootfs/usr/bin/with-glibc
-          echo "=== on-board checker ==="; cat build/rootfs/usr/bin/glibc-loader-check
+          echo "=== dependency_check.json ==="; cat out/dependency_check.json
+          echo "=== bootchain_check.json ==="; cat out/bootchain_check.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('out/dependency_check.json'))
+          assert not d.get('missing'), 'missing SONAMEs'
+          assert not d.get('unresolved_in_isolated_path'), 'unresolved in isolated path'
+          assert not d.get('musl_dir_in_glibc_path'), 'musl dir in glibc path'
+          assert d.get('musl_loader') and d.get('glibc_loader')
+          assert not d.get('lib_glibc_override')
+          b = json.load(open('out/bootchain_check.json'))
+          assert not b.get('errors'), b['errors']
+          assert b['checks']['kernel_image_present']
+          print('quality gate: dependency closure + boot chain PASS')
+          PY
+          echo "=== wrapper / on-board checker ==="
+          cat build/rootfs/usr/bin/with-glibc
+          cat build/rootfs/usr/bin/glibc-loader-check
+          ( cd out && sha256sum -c SHA256SUMS ) || true   # out/ is rebuilt below, see final gate
+
+      - name: Reproducibility check (rebuild rootfs and compare SHA256)
+        run: |
+          before=$(sha256sum out/rootfs.tar.zst | cut -d' ' -f1)
+          sudo --preserve-env=SOURCE_DATE_EPOCH ./build.sh --rootfs-only
+          after=$(sha256sum out/rootfs.tar.zst | cut -d' ' -f1)
+          echo "rootfs before=$before after=$after"
+          [ "$before" = "$after" ] || { echo "FATAL: rootfs not reproducible"; exit 3; }
+          echo "rootfs reproducible: PASS"
 
       - name: Stage deliverables back into repository
-        if: always()
         run: |
           mkdir -p vendor/out report/build
           cp out/build.log report/build/build.log 2>/dev/null || true
           cp out/SHA256SUMS out/build.sh out/partition_table.txt out/fsck-vfat.txt \
-             out/fsck-ext4.txt out/dependency_check.json out/services.txt \
-             out/rootfs-manifest.txt out/input-sha256.txt out/PORT_REPORT.md \
+             out/fsck-ext4.txt out/dependency_check.json out/bootchain_check.json \
+             out/apk-versions.lock out/services.txt out/rootfs-manifest.txt \
+             out/input-sha256.txt out/fill_report.json \
+             out/deps-runtime.tar.zst.sha256 out/rootfs.tar.zst.sha256 \
              report/build/ 2>/dev/null || true
-          cp out/rootfs.tar.zst.sha256 report/build/ 2>/dev/null || true
-          # 20 MiB slices for the two large artifacts
           rm -f vendor/out/img.part-* vendor/out/rootfs.part-*
-          if [ -f out/rdk-x3-alpine-clean.img.xz ]; then
+          [ -f out/rdk-x3-alpine-clean.img.xz ] && \
             split -b 20m -d -a 3 out/rdk-x3-alpine-clean.img.xz vendor/out/img.part-
-          fi
-          if [ -f out/rootfs.tar.zst ]; then
-            split -b 20m -d -a 3 out/rootfs.tar.zst vendor/out/rootfs.part-
-          fi
+          split -b 20m -d -a 3 out/rootfs.tar.zst vendor/out/rootfs.part-
           ls -lh vendor/out/
-          # small boot files are delivered verbatim for the sd-card case
           rm -rf report/build/boot && cp -a out/boot report/build/boot
           du -sh report/build/boot
+          # final transfer-integrity gate: reassemble from the staged slices
+          ./assemble.sh
 
       - name: Commit deliverables
-        if: always()
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          git add vendor/out report/build build.sh tools config .github/workflows/build-image.yml || true
+          git add vendor/out report/build build.sh tools config versions.lock \
+            .github/workflows/build-image.yml README.md NOTICE LICENSES .gitignore \
+            .gitattributes assemble.sh || true
           if git diff --cached --quiet; then echo "nothing to commit"; else
-            git commit -m "build: clean Alpine aarch64 rootfs + TF-card image + reproducible scripts"
+            git commit -m "build: reproducible Alpine aarch64 rootfs + TF-card image"
             git push
           fi
-
-      - name: Publish build result as issue
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          p = 'out/dependency_check.json'
-          dep = json.load(open(p)) if os.path.exists(p) else {}
-          body = "# Build result\n\n```json\n" + json.dumps(dep, indent=2) + "\n```\n\n"
-          body += "Deliverables staged under `vendor/out/` (img.xz + rootfs.tar.zst slices), `report/build/` (checksums, partition table, fsck, service list, boot/).\n"
-          data = json.dumps({"title": "[BUILD] clean Alpine aarch64 for RDK X3", "body": body,
-                             "labels": ["build"]}).encode()
-          req = urllib.request.Request("https://api.github.com/repos/" + os.environ['GITHUB_REPOSITORY'] + "/issues",
-              data=data, headers={"Authorization": "Bearer " + os.environ['GH_TOKEN'],
-                                  "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
-          try: print(urllib.request.urlopen(req, timeout=30).status)
-          except Exception as e: print("issue:", e)
-          PY
 
       - uses: actions/upload-artifact@v4
         with:

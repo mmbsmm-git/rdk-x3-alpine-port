@@ -9,12 +9,13 @@ Alpine /lib (musl) and apk are never touched.
 Facts (versions, filenames) come from the Ubuntu ports Packages.gz index.
 """
 import gzip
+import hashlib
 import json
 import os
 import re
 import subprocess
 
-PORTS = os.environ.get("UBUNTU_PORTS", "http://ports.ubuntu.com/ubuntu-ports")
+PORTS = os.environ.get("UBUNTU_PORTS", "https://ports.ubuntu.com/ubuntu-ports")
 DIST = "jammy-updates"
 INDEX_URL = f"{PORTS}/dists/{DIST}/main/binary-arm64/Packages.gz"
 WANTED = ["libc6", "libstdc++6", "libgcc-s1", "libcjson1", "libjsoncpp25", "zlib1g"]
@@ -51,8 +52,14 @@ def main():
         url = f"{PORTS}/{e['Filename']}"
         print(f"GET {name} {e['Version']} ({e.get('Size')} B)", flush=True)
         subprocess.run(["curl", "-fsSL", "--retry", "4", "-m", "600", "-o", dest, url], check=True)
+        want = e.get("SHA256")
+        got = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+        if not want or got != want:
+            print(f"FATAL sha256 {name}: index={want} got={got}", flush=True)
+            sys.exit(2)
+        print(f"OK   {name} sha256={got}", flush=True)
         manifest.append({"package": name, "version": e["Version"], "file": dest, "url": url,
-                         "sha256_index": e.get("SHA256")})
+                         "sha256_index": want, "sha256_verified": True})
     with open(f"{OUT}/manifest.json", "w") as f:
         json.dump(manifest, f, indent=2)
     print(json.dumps(manifest, indent=2))

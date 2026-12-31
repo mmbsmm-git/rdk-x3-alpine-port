@@ -4,7 +4,10 @@
 set -euo pipefail
 B="$1"; MINI="$2"; ASSETS="$3"; GLIBC="$4"; OUT="$5"
 R="$B/rootfs"
-CDN="https://dl-cdn.alpinelinux.org/alpine/latest-stable"
+# Pinned by versions.lock (never latest-stable / sort -V | tail -1).
+ALPINE_REPO="${ALPINE_REPO:-v3.25}"
+APK_TOOLS_STATIC="${APK_TOOLS_STATIC:-apk-tools-static-3.0.15-r0.apk}"
+CDN="https://dl-cdn.alpinelinux.org/alpine/$ALPINE_REPO"
 mkdir -p "$R" "$B/bsp" "$OUT"
 
 echo "--- extract official Alpine minirootfs"
@@ -17,9 +20,8 @@ APK="$B/sbin/apk.static"
 if [ -n "${APK_STATIC:-}" ] && [ -x "$APK_STATIC" ]; then
   APK="$APK_STATIC"
 elif [ ! -x "$APK" ]; then
-  APK_NAME=$(curl -fsSL --retry 3 "$CDN/main/x86_64/" |
-    grep -o 'apk-tools-static-[0-9][^"<]*\.apk' | sort -V | tail -1)
-  echo "apk-tools-static: $APK_NAME"
+  APK_NAME="$APK_TOOLS_STATIC"
+  echo "apk-tools-static (pinned): $APK_NAME"
   curl -fsSL --retry 3 -o "$B/apk-tools-static.apk" "$CDN/main/x86_64/$APK_NAME"
   mkdir -p "$B/sbin"
   tar -xzf "$B/apk-tools-static.apk" -C "$B" sbin/apk.static 2>/dev/null ||
@@ -39,11 +41,28 @@ eudev eudev-openrc udev-init-scripts-openrc doas openssh openssh-server-common-o
 libdrm libdrm-tests mesa-gbm tzdata wpa_supplicant wpa_supplicant-openrc
 dhcpcd dhcpcd-openrc ifupdown-ng ifupdown-ng-openrc kmod kmod-openrc
 e2fsprogs dosfstools file zstd bash"
-PKGS=""
-for p in $WANT; do
-  if grep -qx "P:$p" "$IDX" 2>/dev/null; then PKGS="$PKGS $p"; else echo "skip (not in index): $p"; fi
-done
-echo "installing:$PKGS"
+# Pin EVERY package to the exact version in the vendored official APKINDEX.
+# apk add "pkg=version" fails loudly if that version disappears, instead of
+# silently drifting to whatever the CDN serves that night.
+PINFILE="$OUT/apk-versions.lock"
+python3 - "$IDX" "$PINFILE" $WANT <<'PY'
+import sys
+idx, out, want = sys.argv[1], sys.argv[2], sys.argv[3:]
+vers = {}
+for chunk in open(idx, errors='replace').read().split('\n\n'):
+    d = {}
+    for line in chunk.splitlines():
+        if ':' in line:
+            k, v = line.split(':', 1); d[k] = v
+    if d.get('P') and d.get('V'): vers[d['P']] = d['V']
+lines = []
+for p in want:
+    if p in vers: lines.append(f"{p}={vers[p]}")
+    else: print("skip (not in index):", p)
+open(out, 'w').write('\n'.join(lines) + '\n')
+PY
+PKGS=$(tr '\n' ' ' < "$PINFILE")
+echo "pinned packages: $(wc -l < "$PINFILE")"; cat "$PINFILE"
 
 echo "--- apk --root install (no scripts, no chroot needed)"
 APK_EXTRA=""
@@ -60,9 +79,9 @@ echo "--- /etc/apk/repositories"
 cat > "$R/etc/apk/repositories" <<EOF
 $CDN/main
 $CDN/community
-# Optional China mirror (uncomment if dl-cdn is slow):
-# https://mirrors.ustc.edu.cn/alpine/latest-stable/main
-# https://mirrors.ustc.edu.cn/alpine/latest-stable/community
+# Optional China mirror (same pinned branch):
+# https://mirrors.ustc.edu.cn/alpine/$ALPINE_REPO/main
+# https://mirrors.ustc.edu.cn/alpine/$ALPINE_REPO/community
 EOF
 
 echo "--- integrate official kernel / dtb / modules / firmware (excluding eMMC/NAND miniboot flash images)"
@@ -229,7 +248,9 @@ iface eth0 inet dhcp
 EOF
 mkdir -p "$R/etc/wpa_supplicant"
 cat > "$R/etc/wpa_supplicant/wpa_supplicant.conf" <<'EOF'
-# Wi-Fi template (fill in and run:  wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf; udhcpc -i wlan0)
+# Wi-Fi template: fill in the network block, then
+#   rc-update add wpa_supplicant default; rc-service wpa_supplicant start
+# DHCP is provided by dhcpcd (already in the default runlevel), not udhcpc.
 ctrl_interface=/run/wpa_supplicant
 update_config=1
 # network={
@@ -243,8 +264,31 @@ permit persist :wheel
 EOF
 if [ -f "$R/etc/ssh/sshd_config" ]; then
   sed -i 's/^#\?PermitRootLogin .*/PermitRootLogin no/' "$R/etc/ssh/sshd_config"
-  sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication yes/' "$R/etc/ssh/sshd_config"
+  sed -i 's/^#\?PasswordAuthentication .*/PasswordAuthentication no/' "$R/etc/ssh/sshd_config"
+  sed -i 's/^#\?KbdInteractiveAuthentication .*/KbdInteractiveAuthentication no/' "$R/etc/ssh/sshd_config"
+  grep -q '^PasswordAuthentication no' "$R/etc/ssh/sshd_config" || \
+    echo 'PasswordAuthentication no' >> "$R/etc/ssh/sshd_config"
 fi
+# First interactive login MUST change the initial password.  The marker is not
+# shipped, so every fresh image asks once; the initial hash itself is fixed
+# (fixed salt) so the image stays reproducible.
+mkdir -p "$R/etc/profile.d"
+cat > "$R/etc/profile.d/99-firstboot-passwd.sh" <<'EOF'
+# Force initial-password change on the first interactive (login) shell.
+# /etc/profile.d is only sourced by login shells; -t 0 guards non-TTY cases.
+[ -f /etc/.firstboot-passwd-done ] && return 0
+[ -t 0 ] || return 0
+echo "=== 首次登录：必须修改 sunrise 的初始口令 sunrise ===" >&2
+if passwd; then
+  : > /etc/.firstboot-passwd-done
+  chmod 644 /etc/.firstboot-passwd-done
+  echo "口令已更新，后续登录不再提示。" >&2
+else
+  echo "改密未完成，本次会话终止；请重新登录并修改口令。" >&2
+  exit 1
+fi
+EOF
+chmod 644 "$R/etc/profile.d/99-firstboot-passwd.sh"
 
 echo "--- groups, default user, doas"
 # NOTE: never use the name GROUPS here: it is a read-only bash special array.
@@ -280,7 +324,9 @@ open(p, 'w').write('\n'.join(lines) + '\n')
 print("groups configured:", len(wanted), "user sunrise in",
       sum(1 for g in wanted if "sunrise" in lines[by_name[g]].split(':')[3].split(',')))
 PY
-HASH=$(openssl passwd -6 sunrise)
+# Fixed salt => byte-identical /etc/shadow => reproducible image.
+# Security comes from the forced first-login change above, not from salt randomness.
+HASH=$(openssl passwd -6 -salt rdkx3alpine sunrise)
 if ! grep -q '^sunrise:' "$R/etc/passwd"; then
   echo 'sunrise:x:1000:1000:RDK X3 user:/home/sunrise:/bin/sh' >> "$R/etc/passwd"
   printf 'sunrise:%s:1:0:99999:7:::\n' "$HASH" >> "$R/etc/shadow"
@@ -291,7 +337,8 @@ echo "--- enable real OpenRC services (only those the installed packages provide
 declare -A RL=(
   [sysinit]="devfs dmesg hwdrivers udev modules"
   [boot]="hostname bootmisc syslog hwclock modules-load localmount networking udev-postmount"
-  [default]="sshd local klogd wpa_supplicant dhcpcd"
+  # sshd intentionally NOT auto-enabled: enable manually after adding a key.
+  [default]="local klogd wpa_supplicant dhcpcd"
   [shutdown]="killprocs mount-ro savecache"
 )
 for level in sysinit boot default shutdown; do
@@ -354,10 +401,27 @@ print(json.dumps({"glibc_elfs": len(elfs), "available_sonames": len(avail),
                   "lib_glibc_override": os.path.exists(os.path.join(R, 'lib/ld-linux-aarch64.so.1'))}, indent=2))
 PY
 cat "$OUT/dependency_check.json"
+echo "--- quality gate: dependency closure + loader isolation"
+python3 - "$OUT/dependency_check.json" <<'PY'
+import json, sys
+d = json.load(open(sys.argv[1]))
+bad = []
+if d.get("missing"): bad.append("missing SONAMEs: " + str(list(d["missing"])[:8]))
+if d.get("unresolved_in_isolated_path"): bad.append("unresolved in isolated path")
+if d.get("musl_dir_in_glibc_path"): bad.append("musl dir in glibc --library-path")
+if not d.get("musl_loader") or not d.get("glibc_loader"): bad.append("loader missing")
+if d.get("lib_glibc_override"): bad.append("glibc overwrote /lib")
+if bad:
+    print("FATAL quality gate:", "; ".join(bad)); sys.exit(3)
+print("quality gate: PASS")
+PY
+echo "--- quality gate: official boot chain"
+python3 "$(dirname "$0")/check_bootchain.py" "$R" "$OUT/bootchain_check.json"
 find "$R" -type f -printf '%s %P\n' | sort > "$OUT/rootfs-manifest.txt"
 
 echo "--- deliver boot/ + rootfs.tar.zst"
 rm -rf "$OUT/boot"; cp -a "$R/boot" "$OUT/boot"
-tar -C "$R" --zstd -cf "$OUT/rootfs.tar.zst" . 2>/dev/null || tar -C "$R" --zstd -cf "$OUT/rootfs.tar.zst" .
+tar -C "$R" --sort=name --mtime="@${SOURCE_DATE_EPOCH:-1798675200}" \
+  --owner=0 --group=0 --numeric-owner --zstd -cf "$OUT/rootfs.tar.zst" .
 sha256sum "$OUT/rootfs.tar.zst" > "$OUT/rootfs.tar.zst.sha256"
 ls -lh "$OUT"
