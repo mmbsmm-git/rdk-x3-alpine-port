@@ -1,0 +1,1620 @@
+{
+  "ffmpeg": {
+    "apt_packages_inspected": 121,
+    "distinct_sonames": 552,
+    "install_dir": "/opt/glibc/lib/ffmpeg",
+    "readelf_closure_libs": 115,
+    "roots": [
+      "libavformat.so.58",
+      "libavcodec.so.58",
+      "libavutil.so.56",
+      "libswresample.so.3"
+    ]
+  },
+  "hobot_dnn": {
+    "files": 13,
+    "install_dir": "/usr/lib/hbbpu",
+    "package": "hobot-dnn",
+    "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+    "version": "2.1.1-20250628172957"
+  },
+  "originally_missing_now_closed": true,
+  "provenance": {
+    "libOpenCL.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "ocl-icd-libopencl1",
+      "size": 60856,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/o/ocl-icd/ocl-icd-libopencl1_2.2.14-3_arm64.deb",
+      "version": "2.2.14-3"
+    },
+    "libX11.so.6": {
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libx11-6",
+      "size": 1276208,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libx11/libx11-6_1.7.5-1_arm64.deb",
+      "version": "2:1.7.5-1"
+    },
+    "libXau.so.6": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxau6",
+      "size": 14392,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxau/libxau6_1.0.9-1build5_arm64.deb",
+      "version": "1:1.0.9-1build5"
+    },
+    "libXdmcp.so.6": {
+      "needed": [
+        "libbsd.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxdmcp6",
+      "size": 22472,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxdmcp/libxdmcp6_1.1.3-0ubuntu5_arm64.deb",
+      "version": "1:1.1.3-0ubuntu5"
+    },
+    "libXext.so.6": {
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxext6",
+      "size": 77248,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxext/libxext6_1.3.4-1build1_arm64.deb",
+      "version": "2:1.3.4-1build1"
+    },
+    "libXfixes.so.3": {
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxfixes3",
+      "size": 22496,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxfixes/libxfixes3_6.0.0-1_arm64.deb",
+      "version": "1:6.0.0-1"
+    },
+    "libXrender.so.1": {
+      "needed": [
+        "libX11.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxrender1",
+      "size": 39280,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrender/libxrender1_0.9.10-1build4_arm64.deb",
+      "version": "1:0.9.10-1build4"
+    },
+    "libaom.so.3": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libaom3",
+      "size": 3088008,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/aom/libaom3_3.3.0-1_arm64.deb",
+      "version": "3.3.0-1"
+    },
+    "libavcodec.so.58": {
+      "needed": [
+        "libswresample.so.3",
+        "libavutil.so.56",
+        "libvpx.so.7",
+        "libm.so.6",
+        "libwebpmux.so.3",
+        "libwebp.so.7",
+        "liblzma.so.5",
+        "libdav1d.so.5",
+        "librsvg-2.so.2",
+        "libgobject-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libcairo.so.2",
+        "libzvbi.so.0",
+        "libz.so.1",
+        "libsnappy.so.1",
+        "libaom.so.3",
+        "libcodec2.so.1.0",
+        "libgsm.so.1",
+        "libmp3lame.so.0",
+        "libopenjp2.so.7",
+        "libopus.so.0",
+        "libshine.so.3",
+        "libspeex.so.1",
+        "libtheoraenc.so.1",
+        "libtheoradec.so.1",
+        "libtwolame.so.0",
+        "libvorbis.so.0",
+        "libvorbisenc.so.2",
+        "libx264.so.163",
+        "libx265.so.199",
+        "libxvidcore.so.4",
+        "libva.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libavcodec58",
+      "size": 12336632,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libavcodec58_4.4.1-3ubuntu5_arm64.deb",
+      "version": "7:4.4.1-3ubuntu5"
+    },
+    "libavformat.so.58": {
+      "needed": [
+        "libavcodec.so.58",
+        "libavutil.so.56",
+        "libm.so.6",
+        "libxml2.so.2",
+        "libbz2.so.1.0",
+        "libgme.so.0",
+        "libopenmpt.so.0",
+        "libchromaprint.so.1",
+        "libbluray.so.2",
+        "libz.so.1",
+        "libgnutls.so.30",
+        "librabbitmq.so.4",
+        "libsrt-gnutls.so.1.4",
+        "libssh-gcrypt.so.4",
+        "libzmq.so.5",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libavformat58",
+      "size": 2680136,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libavformat58_4.4.1-3ubuntu5_arm64.deb",
+      "version": "7:4.4.1-3ubuntu5"
+    },
+    "libavutil.so.56": {
+      "needed": [
+        "libva-drm.so.2",
+        "libva.so.2",
+        "libva-x11.so.2",
+        "libvdpau.so.1",
+        "libX11.so.6",
+        "libm.so.6",
+        "libdrm.so.2",
+        "libOpenCL.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libavutil56",
+      "size": 629560,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libavutil56_4.4.1-3ubuntu5_arm64.deb",
+      "version": "7:4.4.1-3ubuntu5"
+    },
+    "libblkid.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libblkid1",
+      "size": 215888,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/util-linux/libblkid1_2.37.2-4ubuntu3_arm64.deb",
+      "version": "2.37.2-4ubuntu3"
+    },
+    "libbluray.so.2": {
+      "needed": [
+        "libxml2.so.2",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libudfread.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libbluray2",
+      "size": 326400,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libb/libbluray/libbluray2_1.3.1-1_arm64.deb",
+      "version": "1:1.3.1-1"
+    },
+    "libbrotlicommon.so.1": {
+      "needed": [
+        "libc.so.6"
+      ],
+      "package": "libbrotli1",
+      "size": 133232,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/brotli/libbrotli1_1.0.9-2build6_arm64.deb",
+      "version": "1.0.9-2build6"
+    },
+    "libbrotlidec.so.1": {
+      "needed": [
+        "libbrotlicommon.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libbrotli1",
+      "size": 43088,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/brotli/libbrotli1_1.0.9-2build6_arm64.deb",
+      "version": "1.0.9-2build6"
+    },
+    "libbsd.so.0": {
+      "needed": [
+        "libmd.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libbsd0",
+      "size": 80696,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libb/libbsd/libbsd0_0.11.5-1_arm64.deb",
+      "version": "0.11.5-1"
+    },
+    "libbz2.so.1.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libbz2-1.0",
+      "size": 70504,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/bzip2/libbz2-1.0_1.0.8-5build1_arm64.deb",
+      "version": "1.0.8-5build1"
+    },
+    "libcairo-gobject.so.2": {
+      "needed": [
+        "libcairo.so.2",
+        "libgobject-2.0.so.0",
+        "libglib-2.0.so.0"
+      ],
+      "package": "libcairo-gobject2",
+      "size": 38600,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cairo/libcairo-gobject2_1.16.0-5ubuntu2_arm64.deb",
+      "version": "1.16.0-5ubuntu2"
+    },
+    "libcairo.so.2": {
+      "needed": [
+        "libpixman-1.so.0",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libpng16.so.16",
+        "libxcb-shm.so.0",
+        "libxcb.so.1",
+        "libxcb-render.so.0",
+        "libXrender.so.1",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libz.so.1",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libcairo2",
+      "size": 1133872,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cairo/libcairo2_1.16.0-5ubuntu2_arm64.deb",
+      "version": "1.16.0-5ubuntu2"
+    },
+    "libchromaprint.so.1": {
+      "needed": [
+        "libavcodec.so.58",
+        "libavutil.so.56",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libchromaprint1",
+      "size": 51552,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/c/chromaprint/libchromaprint1_1.5.1-2_arm64.deb",
+      "version": "1.5.1-2"
+    },
+    "libcnn_intf.so": {
+      "needed": [
+        "libhbmem.so",
+        "libalog.so",
+        "libion.so",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 294360,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libcnn_intf.so.1": {
+      "needed": [
+        "libhbmem.so",
+        "libalog.so",
+        "libion.so",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 294360,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libcnn_intf.so.1.3.3": {
+      "needed": [
+        "libhbmem.so",
+        "libalog.so",
+        "libion.so",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 294360,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libcodec2.so.1.0": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libcodec2-1.0",
+      "size": 15338000,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/c/codec2/libcodec2-1.0_1.0.1-3_arm64.deb",
+      "version": "1.0.1-3"
+    },
+    "libcom_err.so.2": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libcom-err2",
+      "size": 14184,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/libcom-err2_1.46.5-2ubuntu1_arm64.deb",
+      "version": "1.46.5-2ubuntu1"
+    },
+    "libcrypto.so.3": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libssl3",
+      "size": 4040856,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1_arm64.deb",
+      "version": "3.0.2-0ubuntu1"
+    },
+    "libdatrie.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libdatrie1",
+      "size": 26472,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libd/libdatrie/libdatrie1_0.2.13-2_arm64.deb",
+      "version": "0.2.13-2"
+    },
+    "libdav1d.so.5": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libdav1d5",
+      "size": 698216,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/d/dav1d/libdav1d5_0.9.2-1_arm64.deb",
+      "version": "0.9.2-1"
+    },
+    "libdnn.so": {
+      "needed": [
+        "libcnn_intf.so.1",
+        "libhbrt_bernoulli_aarch64.so",
+        "libpthread.so.0",
+        "libdl.so.2",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "hobot-dnn",
+      "size": 6519056,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libdrm.so.2": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libdrm2",
+      "size": 80360,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libd/libdrm/libdrm2_2.4.110-1ubuntu1_arm64.deb",
+      "version": "2.4.110-1ubuntu1"
+    },
+    "libeasy_dnn.so": {
+      "needed": [
+        "libhlog.so.1",
+        "libdnn.so",
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "hobot-dnn",
+      "size": 607040,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libexpat.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libexpat1",
+      "size": 174168,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/e/expat/libexpat1_2.4.7-1_arm64.deb",
+      "version": "2.4.7-1"
+    },
+    "libffi.so.8": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libffi8",
+      "size": 39272,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libf/libffi/libffi8_3.4.2-4_arm64.deb",
+      "version": "3.4.2-4"
+    },
+    "libfontconfig.so.1": {
+      "needed": [
+        "libfreetype.so.6",
+        "libexpat.so.1",
+        "libuuid.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libfontconfig1",
+      "size": 293800,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/fontconfig/libfontconfig1_2.13.1-4.2ubuntu5_arm64.deb",
+      "version": "2.13.1-4.2ubuntu5"
+    },
+    "libfreetype.so.6": {
+      "needed": [
+        "libpng16.so.16",
+        "libz.so.1",
+        "libbrotlidec.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libfreetype6",
+      "size": 751704,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/freetype/libfreetype6_2.11.1+dfsg-1build1_arm64.deb",
+      "version": "2.11.1+dfsg-1build1"
+    },
+    "libfribidi.so.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libfribidi0",
+      "size": 108616,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/fribidi/libfribidi0_1.0.8-2ubuntu3_arm64.deb",
+      "version": "1.0.8-2ubuntu3"
+    },
+    "libgcrypt.so.20": {
+      "needed": [
+        "libgpg-error.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgcrypt20",
+      "size": 893312,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgcrypt20/libgcrypt20_1.9.4-3ubuntu3_arm64.deb",
+      "version": "1.9.4-3ubuntu3"
+    },
+    "libgdk_pixbuf-2.0.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgmodule-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libpng16.so.16",
+        "libjpeg.so.8",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgdk-pixbuf-2.0-0",
+      "size": 178280,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-0_2.42.8+dfsg-1_arm64.deb",
+      "version": "2.42.8+dfsg-1"
+    },
+    "libgio-2.0.so.0": {
+      "needed": [
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgmodule-2.0.so.0",
+        "libz.so.1",
+        "libmount.so.1",
+        "libselinux.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libglib2.0-0",
+      "size": 1981848,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/glib2.0/libglib2.0-0_2.72.1-1_arm64.deb",
+      "version": "2.72.1-1"
+    },
+    "libglib-2.0.so.0": {
+      "needed": [
+        "libpcre.so.3",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libglib2.0-0",
+      "size": 1289920,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/glib2.0/libglib2.0-0_2.72.1-1_arm64.deb",
+      "version": "2.72.1-1"
+    },
+    "libgme.so.0": {
+      "needed": [
+        "libz.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgme0",
+      "size": 289160,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/game-music-emu/libgme0_0.6.3-2_arm64.deb",
+      "version": "0.6.3-2"
+    },
+    "libgmodule-2.0.so.0": {
+      "needed": [
+        "libglib-2.0.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libglib2.0-0",
+      "size": 14328,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/glib2.0/libglib2.0-0_2.72.1-1_arm64.deb",
+      "version": "2.72.1-1"
+    },
+    "libgmp.so.10": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgmp10",
+      "size": 485688,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gmp/libgmp10_6.2.1+dfsg-3ubuntu1_arm64.deb",
+      "version": "2:6.2.1+dfsg-3ubuntu1"
+    },
+    "libgnutls.so.30": {
+      "needed": [
+        "libp11-kit.so.0",
+        "libidn2.so.0",
+        "libunistring.so.2",
+        "libtasn1.so.6",
+        "libnettle.so.8",
+        "libhogweed.so.6",
+        "libgmp.so.10",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgnutls30",
+      "size": 2032648,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gnutls28/libgnutls30_3.7.3-4ubuntu1_arm64.deb",
+      "version": "3.7.3-4ubuntu1"
+    },
+    "libgobject-2.0.so.0": {
+      "needed": [
+        "libglib-2.0.so.0",
+        "libffi.so.8",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libglib2.0-0",
+      "size": 397168,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/glib2.0/libglib2.0-0_2.72.1-1_arm64.deb",
+      "version": "2.72.1-1"
+    },
+    "libgomp.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgomp1",
+      "size": 282120,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libgomp1_12-20220319-1ubuntu1_arm64.deb",
+      "version": "12-20220319-1ubuntu1"
+    },
+    "libgpg-error.so.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgpg-error0",
+      "size": 141304,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgpg-error/libgpg-error0_1.43-3_arm64.deb",
+      "version": "1.43-3"
+    },
+    "libgraphite2.so.3": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgraphite2-3",
+      "size": 116808,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/graphite2/libgraphite2-3_1.3.14-1build2_arm64.deb",
+      "version": "1.3.14-1build2"
+    },
+    "libgsm.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgsm1",
+      "size": 38832,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libg/libgsm/libgsm1_1.0.19-1_arm64.deb",
+      "version": "1.0.19-1"
+    },
+    "libgssapi_krb5.so.2": {
+      "needed": [
+        "libkrb5.so.3",
+        "libk5crypto.so.3",
+        "libcom_err.so.2",
+        "libkrb5support.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libgssapi-krb5-2",
+      "size": 317880,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/libgssapi-krb5-2_1.19.2-2_arm64.deb",
+      "version": "1.19.2-2"
+    },
+    "libharfbuzz.so.0": {
+      "needed": [
+        "libglib-2.0.so.0",
+        "libfreetype.so.6",
+        "libgraphite2.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libharfbuzz0b",
+      "size": 807424,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/h/harfbuzz/libharfbuzz0b_2.7.4-1ubuntu3_arm64.deb",
+      "version": "2.7.4-1ubuntu3"
+    },
+    "libhbrt_bernoulli_aarch64.so": {
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "hobot-dnn",
+      "size": 689776,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libhlog.so": {
+      "needed": [
+        "libpthread.so.0",
+        "libdl.so.2",
+        "libz.so.1",
+        "libalog.so",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "hobot-dnn",
+      "size": 3416168,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libhlog.so.1": {
+      "needed": [
+        "libpthread.so.0",
+        "libdl.so.2",
+        "libz.so.1",
+        "libalog.so",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "hobot-dnn",
+      "size": 3416168,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libhlog.so.1.6.1": {
+      "needed": [
+        "libpthread.so.0",
+        "libdl.so.2",
+        "libz.so.1",
+        "libalog.so",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "hobot-dnn",
+      "size": 3416168,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libhogweed.so.6": {
+      "needed": [
+        "libnettle.so.8",
+        "libgmp.so.10",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libhogweed6",
+      "size": 285496,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nettle/libhogweed6_3.7.3-1build2_arm64.deb",
+      "version": "3.7.3-1build2"
+    },
+    "libicudata.so.70": {
+      "needed": [],
+      "package": "libicu70",
+      "size": 29472384,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/i/icu/libicu70_70.1-2_arm64.deb",
+      "version": "70.1-2"
+    },
+    "libicuuc.so.70": {
+      "needed": [
+        "libicudata.so.70",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libicu70",
+      "size": 2037928,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/i/icu/libicu70_70.1-2_arm64.deb",
+      "version": "70.1-2"
+    },
+    "libidn2.so.0": {
+      "needed": [
+        "libunistring.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libidn2-0",
+      "size": 120680,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libidn2/libidn2-0_2.3.2-2build1_arm64.deb",
+      "version": "2.3.2-2build1"
+    },
+    "libjpeg.so.8": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libjpeg-turbo8",
+      "size": 301792,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libj/libjpeg-turbo/libjpeg-turbo8_2.1.2-0ubuntu1_arm64.deb",
+      "version": "2.1.2-0ubuntu1"
+    },
+    "libk5crypto.so.3": {
+      "needed": [
+        "libkrb5support.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libk5crypto3",
+      "size": 174424,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/libk5crypto3_1.19.2-2_arm64.deb",
+      "version": "1.19.2-2"
+    },
+    "libkeyutils.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libkeyutils1",
+      "size": 18280,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/keyutils/libkeyutils1_1.6.1-2ubuntu3_arm64.deb",
+      "version": "1.6.1-2ubuntu3"
+    },
+    "libkrb5.so.3": {
+      "needed": [
+        "libk5crypto.so.3",
+        "libcom_err.so.2",
+        "libkrb5support.so.0",
+        "libkeyutils.so.1",
+        "libresolv.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libkrb5-3",
+      "size": 798528,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/libkrb5-3_1.19.2-2_arm64.deb",
+      "version": "1.19.2-2"
+    },
+    "libkrb5support.so.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libkrb5support0",
+      "size": 47712,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/libkrb5support0_1.19.2-2_arm64.deb",
+      "version": "1.19.2-2"
+    },
+    "liblog.so": {
+      "needed": [
+        "libpthread.so.0",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 114008,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "liblzma.so.5": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "liblzma5",
+      "size": 157936,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/x/xz-utils/liblzma5_5.2.5-2ubuntu1_arm64.deb",
+      "version": "5.2.5-2ubuntu1"
+    },
+    "libmd.so.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libmd0",
+      "size": 43128,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libm/libmd/libmd0_1.0.4-1build1_arm64.deb",
+      "version": "1.0.4-1build1"
+    },
+    "libmount.so.1": {
+      "needed": [
+        "libblkid.so.1",
+        "libselinux.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libmount1",
+      "size": 272896,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/util-linux/libmount1_2.37.2-4ubuntu3_arm64.deb",
+      "version": "2.37.2-4ubuntu3"
+    },
+    "libmp3lame.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libmp3lame0",
+      "size": 268136,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/l/lame/libmp3lame0_3.100-3build2_arm64.deb",
+      "version": "3.100-3build2"
+    },
+    "libmpg123.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libmpg123-0",
+      "size": 310904,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/m/mpg123/libmpg123-0_1.29.3-1build1_arm64.deb",
+      "version": "1.29.3-1build1"
+    },
+    "libnettle.so.8": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libnettle8",
+      "size": 264304,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nettle/libnettle8_3.7.3-1build2_arm64.deb",
+      "version": "3.7.3-1build2"
+    },
+    "libnorm.so.1": {
+      "needed": [
+        "libpthread.so.0",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libnorm1",
+      "size": 468928,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/n/norm/libnorm1_1.5.9+dfsg-2_arm64.deb",
+      "version": "1.5.9+dfsg-2"
+    },
+    "libnuma.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libnuma1",
+      "size": 47928,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/numactl/libnuma1_2.0.14-3ubuntu2_arm64.deb",
+      "version": "2.0.14-3ubuntu2"
+    },
+    "libogg.so.0": {
+      "needed": [
+        "libc.so.6"
+      ],
+      "package": "libogg0",
+      "size": 30456,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libo/libogg/libogg0_1.3.5-0ubuntu3_arm64.deb",
+      "version": "1.3.5-0ubuntu3"
+    },
+    "libopencv_world.so": {
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 15013936,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libopencv_world.so.3.4": {
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 15013936,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libopencv_world.so.3.4.5": {
+      "needed": [
+        "libdl.so.2",
+        "libpthread.so.0",
+        "librt.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "package": "hobot-dnn",
+      "size": 15013936,
+      "url": "http://archive.d-robotics.cc/ubuntu-rdk/pool/main/jammy/rdk_linux/hobot-dnn_2.1.1-20250628172957_arm64.deb",
+      "version": "2.1.1-20250628172957"
+    },
+    "libopenjp2.so.7": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libopenjp2-7",
+      "size": 330000,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/o/openjpeg2/libopenjp2-7_2.4.0-6_arm64.deb",
+      "version": "2.4.0-6"
+    },
+    "libopenmpt.so.0": {
+      "needed": [
+        "libz.so.1",
+        "libmpg123.so.0",
+        "libvorbis.so.0",
+        "libvorbisfile.so.3",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "libgcc_s.so.1"
+      ],
+      "package": "libopenmpt0",
+      "size": 1296600,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libo/libopenmpt/libopenmpt0_0.6.1-1_arm64.deb",
+      "version": "0.6.1-1"
+    },
+    "libopus.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libopus0",
+      "size": 333672,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/o/opus/libopus0_1.3.1-0.1build2_arm64.deb",
+      "version": "1.3.1-0.1build2"
+    },
+    "libp11-kit.so.0": {
+      "needed": [
+        "libffi.so.8",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libp11-kit0",
+      "size": 1285520,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/p11-kit/libp11-kit0_0.24.0-6build1_arm64.deb",
+      "version": "0.24.0-6build1"
+    },
+    "libpango-1.0.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libfribidi.so.0",
+        "libthai.so.0",
+        "libharfbuzz.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpango-1.0-0",
+      "size": 408864,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pango1.0/libpango-1.0-0_1.50.6+ds-2_arm64.deb",
+      "version": "1.50.6+ds-2"
+    },
+    "libpangocairo-1.0.so.0": {
+      "needed": [
+        "libpango-1.0.so.0",
+        "libpangoft2-1.0.so.0",
+        "libm.so.6",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libharfbuzz.so.0",
+        "libfontconfig.so.1",
+        "libcairo.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpangocairo-1.0-0",
+      "size": 55176,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pango1.0/libpangocairo-1.0-0_1.50.6+ds-2_arm64.deb",
+      "version": "1.50.6+ds-2"
+    },
+    "libpangoft2-1.0.so.0": {
+      "needed": [
+        "libpango-1.0.so.0",
+        "libglib-2.0.so.0",
+        "libgobject-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libharfbuzz.so.0",
+        "libfontconfig.so.1",
+        "libfreetype.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpangoft2-1.0-0",
+      "size": 96024,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pango1.0/libpangoft2-1.0-0_1.50.6+ds-2_arm64.deb",
+      "version": "1.50.6+ds-2"
+    },
+    "libpcre.so.3": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpcre3",
+      "size": 415632,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pcre3/libpcre3_8.39-13build5_arm64.deb",
+      "version": "2:8.39-13build5"
+    },
+    "libpcre2-8.so.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpcre2-8-0",
+      "size": 526784,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pcre2/libpcre2-8-0_10.39-3build1_arm64.deb",
+      "version": "10.39-3build1"
+    },
+    "libpgm-5.3.so.0": {
+      "needed": [
+        "libpthread.so.0",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpgm-5.3-0",
+      "size": 305904,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libp/libpgm/libpgm-5.3-0_5.3.128~dfsg-2_arm64.deb",
+      "version": "5.3.128~dfsg-2"
+    },
+    "libpixman-1.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpixman-1-0",
+      "size": 411600,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pixman/libpixman-1-0_0.40.0-1build4_arm64.deb",
+      "version": "0.40.0-1build4"
+    },
+    "libpng16.so.16": {
+      "needed": [
+        "libz.so.1",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libpng16-16",
+      "size": 214888,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpng1.6/libpng16-16_1.6.37-3build5_arm64.deb",
+      "version": "1.6.37-3build5"
+    },
+    "librabbitmq.so.4": {
+      "needed": [
+        "libssl.so.3",
+        "libcrypto.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "librabbitmq4",
+      "size": 87912,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libr/librabbitmq/librabbitmq4_0.10.0-1ubuntu2_arm64.deb",
+      "version": "0.10.0-1ubuntu2"
+    },
+    "librsvg-2.so.2": {
+      "needed": [
+        "libcairo-gobject.so.2",
+        "libgdk_pixbuf-2.0.so.0",
+        "libgio-2.0.so.0",
+        "libxml2.so.2",
+        "libpangocairo-1.0.so.0",
+        "libcairo.so.2",
+        "libpango-1.0.so.0",
+        "libgobject-2.0.so.0",
+        "libglib-2.0.so.0",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6"
+      ],
+      "package": "librsvg2-2",
+      "size": 10046840,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libr/librsvg/librsvg2-2_2.52.5+dfsg-3_arm64.deb",
+      "version": "2.52.5+dfsg-3"
+    },
+    "libselinux.so.1": {
+      "needed": [
+        "libpcre2-8.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libselinux1",
+      "size": 161936,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libselinux/libselinux1_3.3-1build2_arm64.deb",
+      "version": "3.3-1build2"
+    },
+    "libshine.so.3": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libshine3",
+      "size": 38872,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/shine/libshine3_3.1.1-2_arm64.deb",
+      "version": "3.1.1-2"
+    },
+    "libsnappy.so.1": {
+      "needed": [
+        "libstdc++.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libsnappy1v5",
+      "size": 30880,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/snappy/libsnappy1v5_1.1.8-1build3_arm64.deb",
+      "version": "1.1.8-1build3"
+    },
+    "libsodium.so.23": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libsodium23",
+      "size": 227504,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsodium/libsodium23_1.0.18-1build2_arm64.deb",
+      "version": "1.0.18-1build2"
+    },
+    "libsoxr.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libgomp.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libsoxr0",
+      "size": 117072,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsoxr/libsoxr0_0.1.3-4build2_arm64.deb",
+      "version": "0.1.3-4build2"
+    },
+    "libspeex.so.1": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libspeex1",
+      "size": 100168,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/speex/libspeex1_1.2~rc1.2-1.1ubuntu3_arm64.deb",
+      "version": "1.2~rc1.2-1.1ubuntu3"
+    },
+    "libsrt-gnutls.so.1.4": {
+      "needed": [
+        "libgnutls.so.30",
+        "libnettle.so.8",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libgcc_s.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libsrt1.4-gnutls",
+      "size": 670280,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/srt/libsrt1.4-gnutls_1.4.4-4_arm64.deb",
+      "version": "1.4.4-4"
+    },
+    "libssh-gcrypt.so.4": {
+      "needed": [
+        "libgcrypt.so.20",
+        "libgpg-error.so.0",
+        "libz.so.1",
+        "libgssapi_krb5.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libssh-gcrypt-4",
+      "size": 539712,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libssh/libssh-gcrypt-4_0.9.6-2build1_arm64.deb",
+      "version": "0.9.6-2build1"
+    },
+    "libssl.so.3": {
+      "needed": [
+        "libcrypto.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libssl3",
+      "size": 638912,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/o/openssl/libssl3_3.0.2-0ubuntu1_arm64.deb",
+      "version": "3.0.2-0ubuntu1"
+    },
+    "libswresample.so.3": {
+      "needed": [
+        "libavutil.so.56",
+        "libm.so.6",
+        "libsoxr.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libswresample3",
+      "size": 96184,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/ffmpeg/libswresample3_4.4.1-3ubuntu5_arm64.deb",
+      "version": "7:4.4.1-3ubuntu5"
+    },
+    "libtasn1.so.6": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libtasn1-6",
+      "size": 83896,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtasn1-6/libtasn1-6_4.18.0-4build1_arm64.deb",
+      "version": "4.18.0-4build1"
+    },
+    "libthai.so.0": {
+      "needed": [
+        "libdatrie.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libthai0",
+      "size": 36784,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libthai/libthai0_0.1.29-1build1_arm64.deb",
+      "version": "0.1.29-1build1"
+    },
+    "libtheoradec.so.1": {
+      "needed": [
+        "libcairo.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libtheora0",
+      "size": 88144,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtheora/libtheora0_1.1.1+dfsg.1-15ubuntu4_arm64.deb",
+      "version": "1.1.1+dfsg.1-15ubuntu4"
+    },
+    "libtheoraenc.so.1": {
+      "needed": [
+        "libogg.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libtheora0",
+      "size": 178256,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtheora/libtheora0_1.1.1+dfsg.1-15ubuntu4_arm64.deb",
+      "version": "1.1.1+dfsg.1-15ubuntu4"
+    },
+    "libtwolame.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libtwolame0",
+      "size": 120680,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/twolame/libtwolame0_0.4.0-2build2_arm64.deb",
+      "version": "0.4.0-2build2"
+    },
+    "libudfread.so.0": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libudfread0",
+      "size": 34584,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libu/libudfread/libudfread0_1.1.2-1_arm64.deb",
+      "version": "1.1.2-1"
+    },
+    "libunistring.so.2": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libunistring2",
+      "size": 1710008,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libu/libunistring/libunistring2_1.0-1_arm64.deb",
+      "version": "1.0-1"
+    },
+    "libuuid.so.1": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libuuid1",
+      "size": 26616,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/util-linux/libuuid1_2.37.2-4ubuntu3_arm64.deb",
+      "version": "2.37.2-4ubuntu3"
+    },
+    "libva-drm.so.2": {
+      "needed": [
+        "libva.so.2",
+        "libdrm.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libva-drm2",
+      "size": 10336,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libv/libva/libva-drm2_2.14.0-1_arm64.deb",
+      "version": "2.14.0-1"
+    },
+    "libva-x11.so.2": {
+      "needed": [
+        "libva.so.2",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXfixes.so.3",
+        "libdrm.so.2",
+        "libc.so.6"
+      ],
+      "package": "libva-x11-2",
+      "size": 22976,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libv/libva/libva-x11-2_2.14.0-1_arm64.deb",
+      "version": "2.14.0-1"
+    },
+    "libva.so.2": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libva2",
+      "size": 190784,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libv/libva/libva2_2.14.0-1_arm64.deb",
+      "version": "2.14.0-1"
+    },
+    "libvdpau.so.1": {
+      "needed": [
+        "libX11.so.6",
+        "libXext.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libvdpau1",
+      "size": 14272,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvdpau/libvdpau1_1.4-3build2_arm64.deb",
+      "version": "1.4-3build2"
+    },
+    "libvorbis.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libogg.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libvorbis0a",
+      "size": 165736,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvorbis/libvorbis0a_1.3.7-1build2_arm64.deb",
+      "version": "1.3.7-1build2"
+    },
+    "libvorbisenc.so.2": {
+      "needed": [
+        "libvorbis.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libvorbisenc2",
+      "size": 653216,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvorbis/libvorbisenc2_1.3.7-1build2_arm64.deb",
+      "version": "1.3.7-1build2"
+    },
+    "libvorbisfile.so.3": {
+      "needed": [
+        "libvorbis.so.0",
+        "libogg.so.0",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libvorbisfile3",
+      "size": 34616,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvorbis/libvorbisfile3_1.3.7-1build2_arm64.deb",
+      "version": "1.3.7-1build2"
+    },
+    "libvpx.so.7": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libvpx7",
+      "size": 2173448,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvpx/libvpx7_1.11.0-2ubuntu2_arm64.deb",
+      "version": "1.11.0-2ubuntu2"
+    },
+    "libwebp.so.7": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libwebp7",
+      "size": 309568,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebp7_1.2.2-2_arm64.deb",
+      "version": "1.2.2-2"
+    },
+    "libwebpmux.so.3": {
+      "needed": [
+        "libm.so.6",
+        "libwebp.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libwebpmux3",
+      "size": 34920,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebpmux3_1.2.2-2_arm64.deb",
+      "version": "1.2.2-2"
+    },
+    "libx264.so.163": {
+      "needed": [
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libx264-163",
+      "size": 1329952,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/x264/libx264-163_0.163.3060+git5db6aa6-2build1_arm64.deb",
+      "version": "2:0.163.3060+git5db6aa6-2build1"
+    },
+    "libx265.so.199": {
+      "needed": [
+        "libnuma.so.1",
+        "libstdc++.so.6",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libx265-199",
+      "size": 2742648,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/x265/libx265-199_3.5-2_arm64.deb",
+      "version": "3.5-2"
+    },
+    "libxcb-render.so.0": {
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxcb-render0",
+      "size": 51208,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcb/libxcb-render0_1.14-3ubuntu3_arm64.deb",
+      "version": "1.14-3ubuntu3"
+    },
+    "libxcb-shm.so.0": {
+      "needed": [
+        "libxcb.so.1",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxcb-shm0",
+      "size": 10232,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcb/libxcb-shm0_1.14-3ubuntu3_arm64.deb",
+      "version": "1.14-3ubuntu3"
+    },
+    "libxcb.so.1": {
+      "needed": [
+        "libXau.so.6",
+        "libXdmcp.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxcb1",
+      "size": 162168,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcb/libxcb1_1.14-3ubuntu3_arm64.deb",
+      "version": "1.14-3ubuntu3"
+    },
+    "libxml2.so.2": {
+      "needed": [
+        "libicuuc.so.70",
+        "libz.so.1",
+        "liblzma.so.5",
+        "libm.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libxml2",
+      "size": 1929936,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxml2/libxml2_2.9.13+dfsg-1build1_arm64.deb",
+      "version": "2.9.13+dfsg-1build1"
+    },
+    "libxvidcore.so.4": {
+      "needed": [
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "libm.so.6",
+        "libpthread.so.0"
+      ],
+      "package": "libxvidcore4",
+      "size": 453312,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/xvidcore/libxvidcore4_1.3.7-1_arm64.deb",
+      "version": "2:1.3.7-1"
+    },
+    "libzmq.so.5": {
+      "needed": [
+        "libbsd.so.0",
+        "libsodium.so.23",
+        "libpgm-5.3.so.0",
+        "libnorm.so.1",
+        "libgssapi_krb5.so.2",
+        "libstdc++.so.6",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1",
+        "libgcc_s.so.1"
+      ],
+      "package": "libzmq5",
+      "size": 569160,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/z/zeromq3/libzmq5_4.3.4-2_arm64.deb",
+      "version": "4.3.4-2"
+    },
+    "libzvbi.so.0": {
+      "needed": [
+        "libm.so.6",
+        "libpng16.so.16",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "package": "libzvbi0",
+      "size": 568488,
+      "url": "http://ports.ubuntu.com/ubuntu-ports/pool/universe/z/zvbi/libzvbi0_0.2.35-19_arm64.deb",
+      "version": "0.2.35-19"
+    }
+  },
+  "shipped_bytes": 184541480,
+  "shipped_count": 128,
+  "still_missing": {}
+}
