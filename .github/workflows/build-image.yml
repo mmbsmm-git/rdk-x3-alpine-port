@@ -51,7 +51,7 @@ jobs:
       - name: Verify glibc loader resolution with qemu-aarch64 (no board needed)
         run: |
           set -e
-          command -v qemu-aarch64
+          command -v qemu-aarch64-static
           R="$PWD/build/rootfs"
           L="$R/opt/glibc/lib/ld-linux-aarch64.so.1"
           P="/opt/glibc/lib:/opt/glibc/lib/ffmpeg:/opt/glibc/lib/hobot"
@@ -62,7 +62,7 @@ jobs:
                    /opt/glibc/lib/hobot/libtestlib.so \
                    /opt/glibc/lib/hobot/libhbmedia.so; do
             echo "===== $e =====" >> "$T/glibc_loader_probe.txt"
-            qemu-aarch64 -L "$R" "$L" --library-path "$P" --list "$e" \
+            qemu-aarch64-static -L "$R" "$L" --library-path "$P" --list "$e" \
               >> "$T/glibc_loader_probe.txt" 2>&1 || echo "LIST EXIT NONZERO: $e" >> "$T/glibc_loader_probe.txt"
           done
           cat "$T/glibc_loader_probe.txt"
@@ -73,7 +73,7 @@ jobs:
           resolved = re.findall(r'=>\s+(/\S+)', txt)
           outside = sorted({p for p in resolved if not p.startswith('/opt/glibc/')})
           notfound = [l.strip() for l in txt.splitlines() if 'not found' in l]
-          audit = {"loader": "qemu-aarch64 + /opt/glibc/lib/ld-linux-aarch64.so.1 --list",
+          audit = {"loader": "qemu-aarch64-static + /opt/glibc/lib/ld-linux-aarch64.so.1 --list",
                    "library_path": "/opt/glibc/lib:/opt/glibc/lib/ffmpeg:/opt/glibc/lib/hobot",
                    "resolved_count": len(resolved), "resolved_outside_isolated_tree": outside,
                    "not_found": notfound, "all_resolved_inside_glibc_tree": not outside and not notfound}
