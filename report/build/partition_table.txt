@@ -1,10 +1,10 @@
-Disk /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img: 940 MiB, 985661440 bytes, 1925120 sectors
+Disk /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img: 1.13 GiB, 1207959552 bytes, 2359296 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disklabel type: dos
-Disk identifier: 0x87b9e553
+Disk identifier: 0x60f81c1a
 
 Device                                                                               Boot  Start     End Sectors  Size Id Type
 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img1        8192  532479  524288  256M  c W95 FAT32 (LBA)
-/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img2 *    532480 1925119 1392640  680M 83 Linux
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img2 *    532480 2359295 1826816  892M 83 Linux
