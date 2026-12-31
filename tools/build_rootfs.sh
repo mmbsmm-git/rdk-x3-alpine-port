@@ -82,10 +82,16 @@ U-Boot environment supplies prefix/fdtfile/devnum/devplist. Nothing here writes
 to eMMC or U-Boot.
 EOF
 
-echo "--- integrate official display/media userspace libraries (musl-isolated glibc target)"
-cp -a "$B/bsp/usr/lib/hbmedia" "$R/usr/lib/"
-for f in "$B"/bsp/usr/lib/*.so*; do [ -e "$f" ] && cp -a "$f" "$R/usr/lib/"; done
-[ -d "$B/bsp/usr/lib/aarch64-linux-gnu" ] && cp -a "$B/bsp/usr/lib/aarch64-linux-gnu" "$R/usr/lib/"
+echo "--- integrate official display/media userspace libraries into ONE isolated glibc dir"
+# Alpine's /usr/lib is musl territory (libapk, libcrypto.so.3, libdrm.so.2,
+# libelf.so.1, libstdc++.so.6 ...).  Never put official glibc libraries there
+# and never let the glibc loader search it.  Everything official is flattened
+# into /opt/glibc/lib/hobot, which contains ONLY glibc (Ubuntu/origin) ELFs.
+HOBOT_LIB="$R/opt/glibc/lib/hobot"
+mkdir -p "$HOBOT_LIB"
+cp -a "$B"/bsp/usr/lib/hbmedia/. "$HOBOT_LIB"/ 2>/dev/null || true
+cp -a "$B"/bsp/usr/lib/*.so* "$HOBOT_LIB"/ 2>/dev/null || true
+[ -d "$B/bsp/usr/lib/aarch64-linux-gnu" ] && cp -a "$B"/bsp/usr/lib/aarch64-linux-gnu/. "$HOBOT_LIB"/ 2>/dev/null || true
 for t in hrut_bpu hrut_boardid hrut_ddr hrut_ip hrut_mac hrut_somid devmem \
          x3dispinit hobot_display_service get_edid_raw_data get_hdmi_res \
          hobot_parse_std_timing resize_tty; do
@@ -157,14 +163,26 @@ DEPS_TAR="$B/deps-runtime.tar.zst"
 if [ -d "$(dirname "$0")/../vendor/deps" ]; then
   cat "$(dirname "$0")"/../vendor/deps/part-* > "$DEPS_TAR"
   tar --zstd -xf "$DEPS_TAR" -C "$R" 2>/dev/null || tar --zstd -xf "$DEPS_TAR" -C "$R"
-  [ -f "$R/usr/lib/hbbpu/libcnn_intf.so.1" ] || { echo "FATAL: hobot-dnn runtime missing"; exit 3; }
   [ -f "$R/opt/glibc/lib/ffmpeg/libavcodec.so.58" ] || { echo "FATAL: FFmpeg runtime missing"; exit 3; }
-  # Extend the wrapper's library path ONLY (no global LD_LIBRARY_PATH, no /lib changes).
+  # The bundle may still materialise the hobot-dnn libraries as usr/lib/hbbpu;
+  # fold them into the isolated dir so the glibc search path never sees /usr/lib.
+  if [ -d "$R/usr/lib/hbbpu" ] && [ ! -L "$R/usr/lib/hbbpu" ]; then
+    cp -a "$R/usr/lib/hbbpu/." "$HOBOT_LIB"/ 2>/dev/null || true
+    rm -rf "$R/usr/lib/hbbpu"
+  fi
+  [ -f "$HOBOT_LIB/libcnn_intf.so.1" ] || { echo "FATAL: hobot-dnn runtime missing"; exit 3; }
+  # Compatibility symlinks only: any official tool hard-coding these paths
+  # still resolves to glibc libraries; --library-path deliberately excludes them.
+  for d in hbmedia hbbpu aarch64-linux-gnu; do
+    [ -e "$R/usr/lib/$d" ] || ln -s /opt/glibc/lib/hobot "$R/usr/lib/$d"
+  done
+  # Search ONLY the isolated glibc tree.  No /usr/lib, no /lib, no global
+  # LD_LIBRARY_PATH: musl libraries can never be picked up by this loader.
   cat > "$R/usr/bin/with-glibc" <<'EOF'
 #!/bin/sh
 GLIBC=/opt/glibc/lib
 exec "$GLIBC/ld-linux-aarch64.so.1" \
-  --library-path "$GLIBC:$GLIBC/ffmpeg:/usr/lib/hbmedia:/usr/lib/hbbpu:/usr/lib:/usr/lib/aarch64-linux-gnu" \
+  --library-path "$GLIBC:$GLIBC/ffmpeg:$GLIBC/hobot" \
   "$@"
 EOF
   chmod 755 "$R/usr/bin/with-glibc"
@@ -174,7 +192,7 @@ else
   echo "WARNING: vendor/deps missing; 6 non-core deps stay unresolved"
 fi
 ls -1 "$R/opt/glibc/lib/ffmpeg" 2>/dev/null | wc -l | xargs echo "ffmpeg libs:"
-ls -1 "$R/usr/lib/hbbpu" 2>/dev/null | wc -l | xargs echo "hbbpu libs:"
+ls -1 "$HOBOT_LIB" 2>/dev/null | wc -l | xargs echo "isolated hobot libs:"
 
 echo "--- OpenRC / system configuration"
 cat >> "$R/etc/fstab" <<'EOF'
@@ -284,7 +302,15 @@ avail = set()
 for d in search:
     p = os.path.join(R, d)
     if os.path.isdir(p): avail |= set(os.listdir(p))
-elfs, missing = [], {}
+iso_dirs = ["opt/glibc/lib", "opt/glibc/lib/ffmpeg", "opt/glibc/lib/hobot"]
+iso = set()
+for d in iso_dirs:
+    p = os.path.join(R, d)
+    if os.path.isdir(p): iso |= set(os.listdir(p))
+wrapper = open(os.path.join(R, 'usr/bin/with-glibc')).read()
+path_dirs = re.search(r'--library-path\s+"([^"]+)"', wrapper).group(1).split(':')
+musl_in_path = any(x in wrapper for x in ['/usr/lib', ':/lib', ' /lib'])
+elfs, missing, iso_missing, all_needs = [], {}, {}, set()
 for base, _, names in os.walk(R):
     for n in names:
         p = os.path.join(base, n)
@@ -295,11 +321,18 @@ for base, _, names in os.walk(R):
         d = subprocess.run(['readelf', '-dW', p], capture_output=True, text=True).stdout
         v = subprocess.run(['readelf', '-VW', p], capture_output=True, text=True).stdout
         if 'GLIBC_' not in v: continue
-        elfs.append(os.path.relpath(p, R))
+        rel = os.path.relpath(p, R)
+        elfs.append(rel)
         for need in re.findall(r'\(NEEDED\)\s+Shared library: \[([^\]]+)\]', d):
-            if need not in avail: missing.setdefault(need, []).append(os.path.relpath(p, R))
+            all_needs.add(need)
+            if need not in avail: missing.setdefault(need, []).append(rel)
+            if need not in iso: iso_missing.setdefault(need, []).append(rel)
 print(json.dumps({"glibc_elfs": len(elfs), "available_sonames": len(avail),
                   "missing": missing,
+                  "glibc_path_dirs": path_dirs,
+                  "musl_dir_in_glibc_path": musl_in_path,
+                  "isolated_sonames": len(iso),
+                  "unresolved_in_isolated_path": iso_missing,
                   "musl_loader": os.path.exists(os.path.join(R, 'lib/ld-musl-aarch64.so.1')),
                   "glibc_loader": os.path.exists(os.path.join(R, 'opt/glibc/lib/ld-linux-aarch64.so.1')),
                   "lib_glibc_override": os.path.exists(os.path.join(R, 'lib/ld-linux-aarch64.so.1'))}, indent=2))
