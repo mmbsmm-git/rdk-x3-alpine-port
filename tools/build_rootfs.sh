@@ -296,8 +296,9 @@ export R
 python3 - <<'PY' > "$OUT/dependency_check.json"
 import json, os, subprocess, re
 R = os.path.abspath(os.environ['R'])
-search = ["opt/glibc/lib", "opt/glibc/lib/ffmpeg", "usr/lib", "usr/lib/hbmedia",
-          "usr/lib/hbbpu", "usr/lib/aarch64-linux-gnu", "lib"]
+search = ["opt/glibc/lib", "opt/glibc/lib/ffmpeg", "opt/glibc/lib/hobot",
+          "usr/lib", "usr/lib/hbmedia", "usr/lib/hbbpu",
+          "usr/lib/aarch64-linux-gnu", "lib"]
 avail = set()
 for d in search:
     p = os.path.join(R, d)
@@ -319,8 +320,10 @@ for base, _, names in os.walk(R):
             if open(p, 'rb').read(4) != b'\x7fELF': continue
         except OSError: continue
         d = subprocess.run(['readelf', '-dW', p], capture_output=True, text=True).stdout
-        v = subprocess.run(['readelf', '-VW', p], capture_output=True, text=True).stdout
-        if 'GLIBC_' not in v: continue
+        i = subprocess.run(['readelf', '-lW', p], capture_output=True, text=True).stdout
+        # A glibc ELF is one whose interpreter is ld-linux or whose DT_NEEDED
+        # contains libc.so.6.  Version-node strings alone are not reliable.
+        if 'ld-linux-aarch64' not in i and 'libc.so.6' not in d: continue
         rel = os.path.relpath(p, R)
         elfs.append(rel)
         for need in re.findall(r'\(NEEDED\)\s+Shared library: \[([^\]]+)\]', d):
