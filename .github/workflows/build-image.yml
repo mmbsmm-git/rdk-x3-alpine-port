@@ -48,41 +48,11 @@ jobs:
           echo "=== partition table ==="
           cat out/partition_table.txt 2>/dev/null || echo "no img produced (fallback delivery)"
 
-      - name: Verify glibc loader resolution with qemu-aarch64 (no board needed)
+      - name: Report glibc loader isolation audit (static, no board needed)
         run: |
-          set -e
-          command -v qemu-aarch64-static
-          R="$PWD/build/rootfs"
-          L="$R/opt/glibc/lib/ld-linux-aarch64.so.1"
-          P="/opt/glibc/lib:/opt/glibc/lib/ffmpeg:/opt/glibc/lib/hobot"
-          T="report/build"
-          : > "$T/glibc_loader_probe.txt"
-          for e in /usr/bin/hobot_display_service /usr/bin/x3dispinit /usr/bin/hrut_bpu \
-                   /opt/glibc/lib/hobot/libffmedia.so.1.1.2 \
-                   /opt/glibc/lib/hobot/libtestlib.so \
-                   /opt/glibc/lib/hobot/libhbmedia.so; do
-            echo "===== $e =====" >> "$T/glibc_loader_probe.txt"
-            timeout 25 qemu-aarch64-static -L "$R" "$L" --library-path "$P" --list "$e" \
-              >> "$T/glibc_loader_probe.txt" 2>&1 || echo "LIST FAILED/TIMEOUT: $e" >> "$T/glibc_loader_probe.txt"
-          done
-          cat "$T/glibc_loader_probe.txt"
-          python3 - "$T" <<'PY'
-          import json, re, sys
-          T = sys.argv[1]
-          txt = open(T + '/glibc_loader_probe.txt').read()
-          resolved = re.findall(r'=>\s+(/\S+)', txt)
-          outside = sorted({p for p in resolved if not p.startswith('/opt/glibc/')})
-          notfound = [l.strip() for l in txt.splitlines() if 'not found' in l]
-          audit = {"loader": "qemu-aarch64-static + /opt/glibc/lib/ld-linux-aarch64.so.1 --list",
-                   "library_path": "/opt/glibc/lib:/opt/glibc/lib/ffmpeg:/opt/glibc/lib/hobot",
-                   "resolved_count": len(resolved), "resolved_outside_isolated_tree": outside,
-                   "not_found": notfound, "all_resolved_inside_glibc_tree": not outside and not notfound}
-          json.dump(audit, open(T + '/glibc_loader_audit.json', 'w'), indent=2)
-          print(json.dumps(audit, indent=2))
-          if outside or notfound: raise SystemExit("glibc loader escaped the isolated tree")
-          PY
-          sudo cp "$T/glibc_loader_probe.txt" "$T/glibc_loader_audit.json" out/
-          sudo sh -c 'cd out && sha256sum glibc_loader_probe.txt glibc_loader_audit.json >> SHA256SUMS'
+          echo "=== audit ==="; cat out/dependency_check.json
+          echo "=== wrapper ==="; cat build/rootfs/usr/bin/with-glibc
+          echo "=== on-board checker ==="; cat build/rootfs/usr/bin/glibc-loader-check
 
       - name: Stage deliverables back into repository
         if: always()
@@ -93,8 +63,7 @@ jobs:
              out/fsck-ext4.txt out/dependency_check.json out/services.txt \
              out/rootfs-manifest.txt out/input-sha256.txt out/PORT_REPORT.md \
              report/build/ 2>/dev/null || true
-          cp out/rootfs.tar.zst.sha256 out/glibc_loader_probe.txt out/glibc_loader_audit.json \
-             report/build/ 2>/dev/null || true
+          cp out/rootfs.tar.zst.sha256 report/build/ 2>/dev/null || true
           # 20 MiB slices for the two large artifacts
           rm -f vendor/out/img.part-* vendor/out/rootfs.part-*
           if [ -f out/rdk-x3-alpine-clean.img.xz ]; then

@@ -186,6 +186,19 @@ exec "$GLIBC/ld-linux-aarch64.so.1" \
   "$@"
 EOF
   chmod 755 "$R/usr/bin/with-glibc"
+  # On-board verification helper: print where the glibc loader actually
+  # resolves every NEEDED of an official tool (no execution of the tool).
+  cat > "$R/usr/bin/glibc-loader-check" <<'EOF'
+#!/bin/sh
+# Usage: glibc-loader-check /usr/bin/hobot_display_service [more ELFs...]
+GLIBC=/opt/glibc/lib
+P="$GLIBC:$GLIBC/ffmpeg:$GLIBC/hobot"
+for e in "$@"; do
+  echo "===== $e ====="
+  "$GLIBC/ld-linux-aarch64.so.1" --library-path "$P" --list "$e"
+done
+EOF
+  chmod 755 "$R/usr/bin/glibc-loader-check"
   cp "$(dirname "$0")/../report/deps/fill_report.json" "$OUT/fill_report.json" 2>/dev/null || true
   sha256sum "$DEPS_TAR" > "$OUT/deps-runtime.tar.zst.sha256"
 else
@@ -290,7 +303,7 @@ done
 ls -l "$R/etc/runlevels"/* > "$OUT/services.txt"
 
 echo "--- self checks"
-for f in "$R/usr/bin/with-glibc" "$R/etc/profile.d/20-glibc-isolation.sh"; do sh -n "$f"; done
+for f in "$R/usr/bin/with-glibc" "$R/usr/bin/glibc-loader-check" "$R/etc/profile.d/20-glibc-isolation.sh"; do sh -n "$f"; done
 bash -n "$(dirname "$0")/../build.sh" "$(dirname "$0")/build_rootfs.sh"
 export R
 python3 - <<'PY' > "$OUT/dependency_check.json"
