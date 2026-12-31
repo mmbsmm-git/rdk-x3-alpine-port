@@ -1,0 +1,27 @@
+{
+  "glibc_elfs": 68,
+  "available_sonames": 251,
+  "missing": {
+    "libhbrt_bernoulli_aarch64.so": [
+      "usr/lib/libtestlib.so"
+    ],
+    "libcnn_intf.so.1": [
+      "usr/lib/libtestlib.so"
+    ],
+    "libavformat.so.58": [
+      "usr/lib/libffmedia.so.1.1.2"
+    ],
+    "libavcodec.so.58": [
+      "usr/lib/libffmedia.so.1.1.2"
+    ],
+    "libavutil.so.56": [
+      "usr/lib/libffmedia.so.1.1.2"
+    ],
+    "libswresample.so.3": [
+      "usr/lib/libffmedia.so.1.1.2"
+    ]
+  },
+  "musl_loader": true,
+  "glibc_loader": true,
+  "lib_glibc_override": false
+}
