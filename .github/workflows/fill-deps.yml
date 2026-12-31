@@ -1,0 +1,39 @@
+name: fill-deps
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fill-deps.yml'
+      - 'tools/fill_deps.py'
+permissions:
+  contents: write
+jobs:
+  fill:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tooling
+        run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq zstd file
+      - name: Restore official BSP unpack for dependency analysis
+        run: |
+          mkdir -p bsp
+          cat vendor/bsp/part-* > bsp/assets.tar.zst
+          mkdir -p bsp/root
+          tar --zstd -xf bsp/assets.tar.zst -C bsp/root
+      - name: Close the 6 missing SONAMEs with official packages
+        run: |
+          python3 tools/fill_deps.py
+          echo "=== BUNDLE ==="
+          ls -lh vendor/deps/
+          echo "=== REPORT ==="
+          python3 -c "
+          import json;d=json.load(open('report/deps/fill_report.json'))
+          print(json.dumps({k:v for k,v in d.items() if k!='provenance'},indent=2))
+          print('sample provenance:',list(d['provenance'].items())[:3])
+          "
+      - name: Commit runtime bundle and report
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add vendor/deps report/deps tools/fill_deps.py .github/workflows/fill-deps.yml
+          git diff --cached --quiet || { git commit -m "deps: close 6 missing SONAMEs via official hobot-dnn + jammy FFmpeg runtime"; git push; }
