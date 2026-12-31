@@ -44,8 +44,10 @@ else
   if [ "$(id -u)" != 0 ]; then
     echo "WARNING: not root; falling back to boot/ + rootfs.tar.zst delivery."
   else
-    bash "$HERE/tools/pack_image.sh" "$BUILD" "$OUT" || \
+    bash "$HERE/tools/pack_image.sh" "$BUILD" "$OUT" || {
+      rm -f "$OUT/rdk-x3-alpine-clean.img"
       echo "WARNING: .img packing unavailable here; boot/ + rootfs.tar.zst + tools/pack_image.sh are the deliverables"
+    }
   fi
 fi
 

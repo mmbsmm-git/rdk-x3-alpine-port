@@ -24,7 +24,11 @@ parted --script "$IMG" unit B mkpart primary ext4 "$ROOT_START" "$((IMG_SIZE-1))
 parted --script "$IMG" set 2 boot on
 fdisk -l "$IMG" | tee "$OUT/partition_table.txt"
 
-LOOP=$(losetup --show --find --partscan "$IMG")
+if ! LOOP=$(losetup --show --find --partscan "$IMG" 2>"$B/losetup.err"); then
+  echo "losetup UNAVAILABLE: $(cat "$B/losetup.err")"
+  rm -f "$IMG"
+  exit 4
+fi
 echo "loop=$LOOP"
 cleanup() {
   sync

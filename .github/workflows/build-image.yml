@@ -48,9 +48,10 @@ jobs:
           cat out/partition_table.txt 2>/dev/null || echo "no img produced (fallback delivery)"
 
       - name: Stage deliverables back into repository
+        if: always()
         run: |
-          set -e
           mkdir -p vendor/out report/build
+          cp out/build.log report/build/build.log 2>/dev/null || true
           cp out/SHA256SUMS out/build.sh out/partition_table.txt out/fsck-vfat.txt \
              out/fsck-ext4.txt out/dependency_check.json out/services.txt \
              out/rootfs-manifest.txt out/input-sha256.txt out/PORT_REPORT.md \
@@ -70,6 +71,7 @@ jobs:
           du -sh report/build/boot
 
       - name: Commit deliverables
+        if: always()
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
