@@ -25,7 +25,7 @@
 0 usr/share/X11/locale/tscii-0/Compose
 10016 lib/modules/4.14.87/kernel/net/ipv4/tcp_bic.ko
 100168 opt/glibc/lib/ffmpeg/libspeex.so.1
-100176 usr/lib/libalog.so
+100176 opt/glibc/lib/hobot/libalog.so
 1002 usr/share/X11/locale/th_TH.UTF-8/XLC_LOCALE
 100224 lib/modules/4.14.87/kernel/fs/hfs/hfs.ko
 10024 lib/modules/4.14.87/kernel/drivers/usb/serial/navman.ko
@@ -42,7 +42,7 @@
 1009 etc/init.d/loopback
 1010 usr/share/zoneinfo/America/Bahia
 1011 usr/share/zoneinfo/Asia/Qyzylorda
-10112 usr/lib/liblt8618.so
+10112 opt/glibc/lib/hobot/liblt8618.so
 10120 lib/modules/4.14.87/kernel/drivers/net/slip/slhc.ko
 10152 usr/bin/devmem
 10168 lib/modules/4.14.87/kernel/drivers/rtc/rtc-pcf85063.ko
@@ -67,7 +67,7 @@
 1034 usr/share/zoneinfo/America/Argentina/Jujuy
 1034 usr/share/zoneinfo/America/Argentina/Salta
 1034 usr/share/zoneinfo/America/Jujuy
-103546 usr/lib/hbmedia/libhbplayer.a
+103546 opt/glibc/lib/hobot/libhbplayer.a
 10376 lib/modules/4.14.87/kernel/drivers/net/usb/lg-vl600.ko
 103864 lib/modules/4.14.87/kernel/drivers/media/platform/hobot/osd/hobot_osd.ko
 104048 lib/modules/4.14.87/kernel/drivers/cdrom/cdrom.ko
@@ -126,7 +126,7 @@
 10824 lib/modules/4.14.87/kernel/fs/nls/nls_cp865.ko
 108616 opt/glibc/lib/ffmpeg/libfribidi.so.0
 10864 lib/modules/4.14.87/kernel/drivers/net/usb/int51x1.ko
-1086720 usr/lib/aarch64-linux-gnu/libbfd-2.31.1.20180818.so
+1086720 opt/glibc/lib/hobot/libbfd-2.31.1.20180818.so
 1088 usr/share/zoneinfo/America/Argentina/San_Luis
 10896 lib/modules/4.14.87/kernel/drivers/usb/serial/safe_serial.ko
 1090 usr/lib/udev/rules.d/60-persistent-v4l.rules
@@ -140,10 +140,10 @@
 11024 lib/modules/4.14.87/kernel/net/sched/act_skbedit.ko
 11088 lib/modules/4.14.87/kernel/drivers/hwmon/shtc1.ko
 111 etc/conf.d/loadkmap
-1110072 usr/lib/hbmedia/libmultimedia.so.1.2.2
+1110072 opt/glibc/lib/hobot/libmultimedia.so.1.2.2
 11128 lib/modules/4.14.87/kernel/fs/nls/nls_cp862.ko
 1114 usr/share/zoneinfo/America/Monterrey
-1116064 usr/lib/hbmedia/libhbmedia.so
+1116064 opt/glibc/lib/hobot/libhbmedia.so
 1118 etc/init.d/runsvdir
 11184 lib/modules/4.14.87/kernel/net/ipv6/netfilter/ip6t_ah.ko
 111959 lib/modules/4.14.87/modules.symbols
@@ -178,7 +178,7 @@
 114 usr/share/zoneinfo/UTC
 114 usr/share/zoneinfo/Universal
 114 usr/share/zoneinfo/Zulu
-114008 usr/lib/hbbpu/liblog.so
+114008 opt/glibc/lib/hobot/liblog.so
 1142 usr/share/dhcpcd/hooks/15-timezone
 11424 lib/modules/4.14.87/kernel/net/psample/psample.ko
 11456 lib/modules/4.14.87/kernel/drivers/net/usb/cx82310_eth.ko
@@ -264,7 +264,7 @@
 1201912 lib/modules/4.14.87/kernel/net/mac80211/mac80211.ko
 1203808 lib/modules/4.14.87/kernel/fs/cifs/cifs.ko
 120440 lib/modules/4.14.87/kernel/net/atm/atm.ko
-120536 usr/lib/libtestlib.so
+120536 opt/glibc/lib/hobot/libtestlib.so
 120680 opt/glibc/lib/ffmpeg/libidn2.so.0
 120680 opt/glibc/lib/ffmpeg/libtwolame.so.0
 1207 usr/share/zoneinfo/Asia/Barnaul
@@ -365,6 +365,7 @@
 1307 usr/share/zoneinfo/Europe/Minsk
 13088 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_mars.ko
 13088 lib/modules/4.14.87/kernel/net/sched/act_tunnel_key.ko
+131 usr/bin/with-glibc
 13120 lib/modules/4.14.87/kernel/net/llc/llc.ko
 13128 lib/modules/4.14.87/kernel/crypto/crypto_engine.ko
 1313232 usr/lib/libSPIRV-Tools.so
@@ -399,7 +400,7 @@
 133208 bin/kmod
 133232 opt/glibc/lib/ffmpeg/libbrotlicommon.so.1
 133304 sbin/mke2fs
-133904 usr/lib/hbmedia/libiar.so
+133904 opt/glibc/lib/hobot/libiar.so
 133952 usr/bin/spirv-as
 13400 lib/modules/4.14.87/kernel/drivers/input/joystick/psxpad-spi.ko
 134176 usr/bin/spirv-cfg
@@ -472,7 +473,7 @@
 1430 usr/share/zoneinfo/America/Indiana/Vevay
 1430 usr/share/zoneinfo/America/Sao_Paulo
 1430 usr/share/zoneinfo/Brazil/East
-14304 usr/lib/libefuse.so
+14304 opt/glibc/lib/hobot/libefuse.so
 14328 lib/modules/4.14.87/kernel/drivers/net/usb/ch9200.ko
 14328 opt/glibc/lib/ffmpeg/libgmodule-2.0.so.0
 1433 usr/share/zoneinfo/Asia/Amman
@@ -488,12 +489,12 @@
 14504 lib/modules/4.14.87/kernel/drivers/hid/hid-roccat-savu.ko
 14504 lib/modules/4.14.87/kernel/drivers/usb/gadget/legacy/g_serial.ko
 1451 usr/lib/udev/rules.d/60-block.rules
-14552 usr/lib/libsyslib.so
-14568 usr/lib/libi2c4_keros.so
+14552 opt/glibc/lib/hobot/libsyslib.so
+14568 opt/glibc/lib/hobot/libi2c4_keros.so
 14616 lib/modules/4.14.87/kernel/drivers/usb/serial/spcp8x5.ko
 14640 lib/modules/4.14.87/kernel/drivers/input/touchscreen/ft5406.ko
 146568 lib/modules/4.14.87/kernel/drivers/usb/gadget/function/usb_f_uvc.ko
-14672 usr/lib/librpmsg.so
+14672 opt/glibc/lib/hobot/librpmsg.so
 1469 etc/init.d/termencoding
 1469 usr/share/zoneinfo/Europe/Simferopol
 14776 lib/modules/4.14.87/kernel/net/sched/sch_gred.ko
@@ -541,9 +542,9 @@
 150 usr/share/zoneinfo/Pacific/Gambier
 15000 lib/modules/4.14.87/kernel/drivers/media/rc/streamzap.ko
 1501 etc/init.d/mount-ro
-15013936 usr/lib/hbbpu/libopencv_world.so
-15013936 usr/lib/hbbpu/libopencv_world.so.3.4
-15013936 usr/lib/hbbpu/libopencv_world.so.3.4.5
+15013936 opt/glibc/lib/hobot/libopencv_world.so
+15013936 opt/glibc/lib/hobot/libopencv_world.so.3.4
+15013936 opt/glibc/lib/hobot/libopencv_world.so.3.4.5
 1502 usr/share/zoneinfo/America/Thule
 150308 boot/hobot/hobot-dtb.gz
 15096 lib/modules/4.14.87/kernel/net/netfilter/nf_synproxy_core.ko
@@ -575,7 +576,7 @@
 152 usr/share/zoneinfo/Pacific/Wallis
 15200 lib/modules/4.14.87/kernel/net/sched/sch_tbf.ko
 15224 lib/modules/4.14.87/kernel/drivers/hid/hid-roccat.ko
-15232 usr/lib/libdiagshm.so
+15232 opt/glibc/lib/hobot/libdiagshm.so
 1524 usr/share/zoneinfo/America/Ojinaga
 15240 lib/modules/4.14.87/kernel/net/netfilter/nf_conntrack_irc.ko
 15248 lib/modules/4.14.87/kernel/net/ipv6/ah6.ko
@@ -604,7 +605,7 @@
 15632 lib/modules/4.14.87/kernel/drivers/leds/led-class.ko
 1564 etc/terminfo/x/xterm-color
 15640 lib/modules/4.14.87/kernel/sound/soc/hobot/hobot-snd-1977.ko
-15736 usr/lib/libdiag.so
+15736 opt/glibc/lib/hobot/libdiag.so
 15784 lib/modules/4.14.87/kernel/net/sched/cls_bpf.ko
 157936 opt/glibc/lib/ffmpeg/liblzma.so.5
 15880 lib/modules/4.14.87/kernel/drivers/usb/gadget/function/usb_f_hbusb.ko
@@ -646,7 +647,7 @@
 16368 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_spca1528.ko
 16368 lib/modules/4.14.87/kernel/drivers/usb/gadget/legacy/g_ether.ko
 16371 boot/hobot/hobot-x3-sdb.dts
-1637600 usr/lib/hbmedia/libisp_algo.so
+1637600 opt/glibc/lib/hobot/libisp_algo.so
 16400 lib/modules/4.14.87/kernel/drivers/net/hamradio/baycom_ser_hdx.ko
 1640200 usr/lib/libSPIRV-Tools-opt.so
 164248 lib/modules/4.14.87/kernel/drivers/usb/serial/option.ko
@@ -708,7 +709,7 @@
 1723 usr/share/X11/Xcms.txt
 17248 lib/modules/4.14.87/kernel/drivers/input/ff-memless.ko
 1727 etc/init.d/mtab
-173072 usr/lib/libhbmem.so.0.2.0
+173072 opt/glibc/lib/hobot/libhbmem.so.0.2.0
 17320 lib/modules/4.14.87/kernel/drivers/spi/spi-gpio.ko
 17328 lib/modules/4.14.87/kernel/drivers/w1/slaves/w1_ds2408.ko
 1738 etc/terminfo/l/linux
@@ -749,7 +750,7 @@
 1800 etc/terminfo/t/terminator
 18032 lib/modules/4.14.87/kernel/drivers/usb/serial/belkin_sa.ko
 18064 lib/modules/4.14.87/kernel/drivers/usb/misc/usbsevseg.ko
-1807958 usr/lib/hbmedia/libmultimedia.a
+1807958 opt/glibc/lib/hobot/libmultimedia.a
 1815 usr/share/zoneinfo/Atlantic/Faeroe
 1815 usr/share/zoneinfo/Atlantic/Faroe
 1819 etc/terminfo/s/screen-256color
@@ -784,7 +785,6 @@
 18528 lib/modules/4.14.87/kernel/net/netfilter/nf_nat_sip.ko
 18568 lib/modules/4.14.87/kernel/net/netfilter/nft_ct.ko
 18576 lib/modules/4.14.87/kernel/drivers/net/usb/net1080.ko
-186 usr/bin/with-glibc
 186 usr/share/zoneinfo/Pacific/Fakaofo
 18600 lib/modules/4.14.87/kernel/drivers/rtc/rtc-fm3130.ko
 18608 lib/modules/4.14.87/kernel/net/sched/sch_netem.ko
@@ -819,7 +819,7 @@
 1900 usr/share/zoneinfo/Europe/Mariehamn
 19016 lib/modules/4.14.87/kernel/drivers/media/rc/iguanair.ko
 1902 usr/share/zoneinfo/America/Punta_Arenas
-19032 usr/lib/libplatform_hbm.so
+19032 opt/glibc/lib/hobot/libplatform_hbm.so
 19072 lib/modules/4.14.87/kernel/drivers/net/dummy.ko
 190784 opt/glibc/lib/ffmpeg/libva.so.2
 19088 lib/modules/4.14.87/kernel/net/netfilter/xt_TPROXY.ko
@@ -850,7 +850,7 @@
 194 usr/share/zoneinfo/Africa/Bissau
 194 usr/share/zoneinfo/Asia/Kabul
 19400 lib/modules/4.14.87/kernel/drivers/net/usb/cdc_mbim.ko
-19400 usr/lib/libhbusb_gadget.so
+19400 opt/glibc/lib/hobot/libhbusb_gadget.so
 19464 lib/modules/4.14.87/kernel/drivers/scsi/iscsi_boot_sysfs.ko
 19488 lib/modules/4.14.87/kernel/drivers/usb/misc/yurex.ko
 195 etc/profile.d/20-glibc-isolation.sh
@@ -1015,7 +1015,7 @@
 2244 etc/terminfo/x/xterm-xfree86
 22448 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_spca501.ko
 22448 lib/modules/4.14.87/kernel/net/l2tp/l2tp_ip.ko
-2245588 usr/lib/hbmedia/libhbmedia.a
+2245588 opt/glibc/lib/hobot/libhbmedia.a
 2247 etc/modprobe.d/blacklist.conf
 22472 opt/glibc/lib/ffmpeg/libXdmcp.so.6
 2248 usr/share/zoneinfo/CST6CDT
@@ -1106,8 +1106,8 @@
 238 usr/share/zoneinfo/Pacific/Nauru
 23800 lib/modules/4.14.87/kernel/crypto/ecdh_generic.ko
 238040 lib/modules/4.14.87/kernel/drivers/media/platform/vivid/vivid.ko
+23864 opt/glibc/lib/hobot/libhbaudio.so
 23864 usr/bin/hrut_somid
-23864 usr/lib/libhbaudio.so
 2388 opt/glibc/lib/libstdc++.so.6.0.30-gdb.py
 2388 usr/share/zoneinfo/America/Havana
 2388 usr/share/zoneinfo/Asia/Jerusalem
@@ -1115,7 +1115,7 @@
 2388 usr/share/zoneinfo/Cuba
 2388 usr/share/zoneinfo/Israel
 23880 usr/bin/hrut_mac
-23904 usr/lib/libdiaglib.so
+23904 opt/glibc/lib/hobot/libdiaglib.so
 23936 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_conex.ko
 2396 usr/share/zoneinfo/America/North_Dakota/Beulah
 2396 usr/share/zoneinfo/America/North_Dakota/Center
@@ -1147,7 +1147,7 @@
 2444 usr/share/zoneinfo/America/Knox_IN
 2444 usr/share/zoneinfo/US/Indiana-Starke
 2450 etc/terminfo/t/terminology-0.6.1
-24552 usr/lib/libion.so
+24552 opt/glibc/lib/hobot/libion.so
 24568 lib/modules/4.14.87/kernel/drivers/usb/storage/ums-eneub6250.ko
 245872 lib/modules/4.14.87/kernel/net/netfilter/nf_conntrack.ko
 2459888 lib/modules/4.14.87/kernel/drivers/net/wireless/bcmdhd/bcmdhd.ko
@@ -1297,7 +1297,7 @@
 2742648 opt/glibc/lib/ffmpeg/libx265.so.199
 2746 etc/terminfo/p/putty-256color
 2748 etc/init.d/local
-274928 usr/lib/libgdcbin.so
+274928 opt/glibc/lib/hobot/libgdcbin.so
 27552 lib/modules/4.14.87/kernel/net/ipv4/netfilter/nf_conntrack_ipv4.ko
 27592 lib/modules/4.14.87/kernel/drivers/input/misc/ad714x.ko
 27592 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_nw80x.ko
@@ -1308,7 +1308,7 @@
 27848 lib/modules/4.14.87/kernel/net/ipv6/netfilter/nf_conntrack_ipv6.ko
 2788 usr/share/zoneinfo/America/Kentucky/Louisville
 2788 usr/share/zoneinfo/America/Louisville
-278810 usr/lib/hbmedia/libiar.a
+278810 opt/glibc/lib/hobot/libiar.a
 27888 lib/modules/4.14.87/kernel/drivers/input/touchscreen/hobot_goodix.ko
 279 etc/conf.d/udev
 2792 etc/terminfo/s/st-direct
@@ -1367,9 +1367,9 @@
 293800 opt/glibc/lib/ffmpeg/libfontconfig.so.1
 2940 usr/share/dhcpcd/hooks/10-wpa_supplicant
 29408 usr/bin/hrut_ddr
-294360 usr/lib/hbbpu/libcnn_intf.so
-294360 usr/lib/hbbpu/libcnn_intf.so.1
-294360 usr/lib/hbbpu/libcnn_intf.so.1.3.3
+294360 opt/glibc/lib/hobot/libcnn_intf.so
+294360 opt/glibc/lib/hobot/libcnn_intf.so.1
+294360 opt/glibc/lib/hobot/libcnn_intf.so.1.3.3
 29472384 opt/glibc/lib/ffmpeg/libicudata.so.70
 29520 lib/modules/4.14.87/kernel/net/netfilter/nfnetlink_queue.ko
 29520 usr/bin/hobot_display_service
@@ -1431,7 +1431,7 @@
 30896 lib/modules/4.14.87/kernel/drivers/usb/serial/f81534.ko
 309 usr/share/zoneinfo/Asia/Tokyo
 309 usr/share/zoneinfo/Japan
-309224 usr/lib/hbmedia/libisp.so.1.0.1
+309224 opt/glibc/lib/hobot/libisp.so.1.0.1
 3094 etc/init.d/binfmt
 309568 opt/glibc/lib/ffmpeg/libwebp.so.7
 310 usr/libexec/ifupdown-ng/ipv6-tempaddr
@@ -1464,7 +1464,7 @@
 323 usr/share/zoneinfo/Asia/Dacca
 323 usr/share/zoneinfo/Asia/Dhaka
 32320 lib/modules/4.14.87/kernel/drivers/media/usb/usbtv/usbtv.ko
-3248182 usr/lib/hbmedia/libisp_algo.a
+3248182 opt/glibc/lib/hobot/libisp_algo.a
 325 usr/share/zoneinfo/Australia/Darwin
 325 usr/share/zoneinfo/Australia/North
 326400 opt/glibc/lib/ffmpeg/libbluray.so.2
@@ -1517,9 +1517,9 @@
 341 usr/share/X11/locale/mulelao-1/XI18N_OBJS
 341 usr/share/X11/locale/nokhchi-1/XI18N_OBJS
 341 usr/share/X11/locale/tatar-cyr/XI18N_OBJS
-3416168 usr/lib/hbbpu/libhlog.so
-3416168 usr/lib/hbbpu/libhlog.so.1
-3416168 usr/lib/hbbpu/libhlog.so.1.6.1
+3416168 opt/glibc/lib/hobot/libhlog.so
+3416168 opt/glibc/lib/hobot/libhlog.so.1
+3416168 opt/glibc/lib/hobot/libhlog.so.1.6.1
 342 usr/share/X11/locale/ibm-cp1133/XI18N_OBJS
 342 usr/share/X11/locale/isiri-3342/XI18N_OBJS
 342 usr/share/X11/locale/iso8859-10/XI18N_OBJS
@@ -1576,7 +1576,7 @@
 35032 lib/modules/4.14.87/kernel/drivers/net/vrf.ko
 350944 usr/lib/libreadline.so.8.3
 35112 lib/modules/4.14.87/kernel/mm/zsmalloc.ko
-35168 usr/lib/libkeros.so
+35168 opt/glibc/lib/hobot/libkeros.so
 352 lib/modules/4.14.87/modules.softdep
 3527 usr/share/zoneinfo/Europe/Lisbon
 3527 usr/share/zoneinfo/Portugal
@@ -1737,7 +1737,7 @@
 42432 lib/modules/4.14.87/kernel/net/6lowpan/6lowpan.ko
 4250 etc/terminfo/x/xterm-256color
 42896 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_vc032x.ko
-42960 usr/lib/libsys_notify.so
+42960 opt/glibc/lib/hobot/libsys_notify.so
 43 etc/logrotate.d/openrc
 430 usr/share/zoneinfo/America/Managua
 43088 opt/glibc/lib/ffmpeg/libbrotlidec.so.1
@@ -1754,7 +1754,7 @@
 441 boot/README-boot.txt
 44216 lib/modules/4.14.87/kernel/drivers/hid/hid-sony.ko
 4424 lib/modules/4.14.87/kernel/drivers/w1/slaves/w1_smem.ko
-4440032 usr/lib/hbmedia/libvio.so.2
+4440032 opt/glibc/lib/hobot/libvio.so.2
 44584 lib/modules/4.14.87/kernel/drivers/hid/hid-picolcd.ko
 446 usr/share/zoneinfo/Australia/Perth
 446 usr/share/zoneinfo/Australia/West
@@ -1977,7 +1977,7 @@
 58496 lib/modules/4.14.87/kernel/drivers/usb/atm/cxacru.ko
 58624 lib/modules/4.14.87/kernel/fs/isofs/isofs.ko
 5864 lib/modules/4.14.87/kernel/net/netfilter/xt_CHECKSUM.ko
-587132 usr/lib/hbmedia/libisp.a
+587132 opt/glibc/lib/hobot/libisp.a
 5872 lib/modules/4.14.87/kernel/net/sched/act_meta_mark.ko
 588 usr/share/zoneinfo/America/Santarem
 58800 lib/firmware/rtlbt/rtl8723d_fw
@@ -2003,7 +2003,7 @@
 5992 lib/modules/4.14.87/kernel/drivers/hid/hid-ezkey.ko
 6000 lib/modules/4.14.87/kernel/drivers/leds/trigger/ledtrig-camera.ko
 60000 lib/modules/4.14.87/kernel/drivers/net/usb/smsc95xx.ko
-60048 usr/lib/libhbpkg.so
+60048 opt/glibc/lib/hobot/libhbpkg.so
 6008 lib/modules/4.14.87/kernel/net/bridge/netfilter/ebt_ip6.ko
 60104 opt/glibc/lib/libresolv.so.2
 6016 lib/modules/4.14.87/kernel/lib/ts_bm.ko
@@ -2016,7 +2016,7 @@
 605 usr/share/zoneinfo/Asia/Ashkhabad
 6056 lib/modules/4.14.87/kernel/net/netfilter/nft_fib_netdev.ko
 60624 lib/modules/4.14.87/kernel/fs/nfs/flexfilelayout/nfs_layout_flexfiles.ko
-607040 usr/lib/hbbpu/libeasy_dnn.so
+607040 opt/glibc/lib/hobot/libeasy_dnn.so
 60840 lib/modules/4.14.87/kernel/drivers/net/can/usb/peak_usb/peak_usb.ko
 60856 opt/glibc/lib/ffmpeg/libOpenCL.so.1
 609392 usr/lib/libnl-route-3.so.200.26.0
@@ -2083,7 +2083,7 @@
 6480 lib/modules/4.14.87/kernel/net/ipv4/netfilter/nft_dup_ipv4.ko
 6480 lib/modules/4.14.87/kernel/net/ipv6/netfilter/nft_dup_ipv6.ko
 6504 lib/modules/4.14.87/kernel/net/netfilter/ipvs/ip_vs_dh.ko
-6519056 usr/lib/hbbpu/libdnn.so
+6519056 opt/glibc/lib/hobot/libdnn.so
 652 etc/local.d/README
 6520 lib/modules/4.14.87/kernel/net/bridge/netfilter/nf_log_bridge.ko
 6520 lib/modules/4.14.87/kernel/net/netfilter/nf_log_netdev.ko
@@ -2333,7 +2333,7 @@
 6888 lib/modules/4.14.87/kernel/drivers/usb/serial/qcaux.ko
 689 usr/share/zoneinfo/Africa/Tunis
 6896 lib/modules/4.14.87/kernel/net/ipv6/netfilter/ip6t_mh.ko
-689776 usr/lib/hbbpu/libhbrt_bernoulli_aarch64.so
+689776 opt/glibc/lib/hobot/libhbrt_bernoulli_aarch64.so
 69136 usr/lib/bash/fltexpr
 69136 usr/lib/libe2p.so.2.3
 6920 lib/modules/4.14.87/kernel/net/bridge/netfilter/ebt_mark.ko
@@ -2373,7 +2373,7 @@
 713 usr/share/X11/locale/iso8859-1/XLC_LOCALE
 713 usr/share/drirc.d/00-vmwgfx-defaults.conf
 7136 lib/modules/4.14.87/kernel/net/openvswitch/vport-vxlan.ko
-71728 usr/lib/hbmedia/libhbplayer.so
+71728 opt/glibc/lib/hobot/libhbplayer.so
 7200 lib/modules/4.14.87/kernel/net/netfilter/nf_tables_inet.ko
 72040 lib/modules/4.14.87/kernel/drivers/md/dm-snapshot.ko
 7232 lib/modules/4.14.87/kernel/net/ipv4/tcp_westwood.ko
@@ -2446,18 +2446,18 @@
 770048 boot/hobot/hobot-dtb.img
 7704 lib/modules/4.14.87/kernel/drivers/media/v4l2-core/videobuf2-memops.ko
 7704 lib/modules/4.14.87/kernel/drivers/w1/slaves/w1_ds2406.ko
-77080 usr/lib/aarch64-linux-gnu/libtinyalsa.so.2.0.0
+77080 opt/glibc/lib/hobot/libtinyalsa.so.2.0.0
 771 etc/udev/rules.d/60-persistent-v4l.rules
 771072 boot/hobot/hobot-xj3-dtb.img
 77248 opt/glibc/lib/ffmpeg/libXext.so.6
 7728 lib/modules/4.14.87/kernel/drivers/media/rc/ir-sanyo-decoder.ko
 77432 lib/modules/4.14.87/kernel/drivers/remoteproc/remoteproc.ko
 7760 lib/modules/4.14.87/kernel/net/netfilter/xt_LOG.ko
-77616 usr/lib/libsfmu.so
+77616 opt/glibc/lib/hobot/libsfmu.so
 77688 lib/modules/4.14.87/kernel/lib/zstd/zstd_decompress.ko
 778 etc/group
 7792 lib/modules/4.14.87/kernel/drivers/hid/hid-chicony.ko
-77928 usr/lib/libffmedia.so.1.1.2
+77928 opt/glibc/lib/hobot/libffmedia.so.1.1.2
 7824 lib/modules/4.14.87/kernel/net/netfilter/xt_TEE.ko
 783 etc/init.d/wpa_cli
 783 usr/share/X11/locale/ko/XLC_LOCALE
@@ -2574,7 +2574,7 @@
 88072 lib/modules/4.14.87/kernel/drivers/net/usb/lan78xx.ko
 88144 opt/glibc/lib/ffmpeg/libtheoradec.so.1
 8824 lib/modules/4.14.87/kernel/drivers/usb/storage/ums-cypress.ko
-882920 usr/lib/libcam.so
+882920 opt/glibc/lib/hobot/libcam.so
 8832 lib/modules/4.14.87/kernel/net/netfilter/nf_nat_ftp.ko
 8840 lib/modules/4.14.87/kernel/net/netfilter/xt_multiport.ko
 8856 lib/modules/4.14.87/kernel/net/netfilter/nft_quota.ko
@@ -2600,7 +2600,7 @@
 9032 lib/modules/4.14.87/kernel/crypto/cmac.ko
 90344 lib/modules/4.14.87/kernel/drivers/scsi/st.ko
 9056 lib/modules/4.14.87/kernel/drivers/usb/misc/trancevibrator.ko
-9066630 usr/lib/hbmedia/libvio.a
+9066630 opt/glibc/lib/hobot/libvio.a
 908 usr/share/X11/locale/isiri-3342/XLC_LOCALE
 9080 lib/modules/4.14.87/kernel/fs/quota/quota_v1.ko
 909 usr/share/X11/locale/ibm-cp1133/XLC_LOCALE
