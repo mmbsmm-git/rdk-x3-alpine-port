@@ -55,7 +55,7 @@ jobs:
           R="$PWD/build/rootfs"
           L="$R/opt/glibc/lib/ld-linux-aarch64.so.1"
           P="/opt/glibc/lib:/opt/glibc/lib/ffmpeg:/opt/glibc/lib/hobot"
-          T="$RUNNER_TEMP/glibc-audit"; mkdir -p "$T"
+          T="report/build"
           : > "$T/glibc_loader_probe.txt"
           for e in /usr/bin/hobot_display_service /usr/bin/x3dispinit /usr/bin/hrut_bpu \
                    /opt/glibc/lib/hobot/libffmedia.so.1.1.2 \
