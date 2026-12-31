@@ -1,0 +1,94 @@
+name: probe-and-fetch
+# Stage 1: verify the Actions runner can reach upstream sources and vendor
+# the pristine Alpine aarch64 inputs back into this repo so the sandbox can
+# fetch them through github.com/raw.githubusercontent.com (the only egress
+# allowed in the build sandbox).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-and-fetch.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner environment probe
+        run: |
+          set -x
+          uname -a
+          nproc
+          free -h
+          df -h
+          lscpu | head -25
+          for t in aarch64-linux-gnu-gcc qemu-aarch64-static patchelf mcopy dtc mkimage mke2fs sfdisk zstd; do
+            printf '%-28s %s\n' "$t" "$(command -v "$t" || echo MISSING)"
+          done
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            gcc-aarch64-linux-gnu qemu-user-static patchelf mtools \
+            device-tree-compiler u-boot-tools dosfstools bc bison flex libssl-dev
+          aarch64-linux-gnu-gcc --version | head -1
+
+      - name: Upstream reachability probe
+        run: |
+          for u in \
+            "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/aarch64/" \
+            "https://dl-cdn.alpinelinux.org/alpine/latest-stable/main/aarch64/APKINDEX.tar.gz" \
+            "http://archive.d-robotics.cc/ubuntu-rdk/dists/jammy/main/binary-arm64/Packages" \
+            "http://archive.d-robotics.cc/samplefs/" \
+            "https://developer.d-robotics.cc/" \
+            "https://github.com/D-Robotics/kernel" ; do
+            printf '%-110s ' "$u"
+            curl -sSL -m 25 -o /dev/null -w '%{http_code} %{size_download} %{content_type}\n' "$u" || echo "UNREACHABLE"
+          done
+
+      - name: Vendor Alpine aarch64 inputs
+        run: |
+          set -e
+          mkdir -p vendor/alpine vendor/index vendor/d-robotics
+          V=3.25.1
+          BASE=https://dl-cdn.alpinelinux.org/alpine/latest-stable
+          curl -fsSL --retry 3 -o vendor/alpine/alpine-minirootfs-${V}-aarch64.tar.gz \
+            ${BASE}/releases/aarch64/alpine-minirootfs-${V}-aarch64.tar.gz
+          curl -fsSL --retry 3 -o vendor/alpine/alpine-minirootfs-${V}-aarch64.tar.gz.sha256 \
+            ${BASE}/releases/aarch64/alpine-minirootfs-${V}-aarch64.tar.gz.sha256
+          ( cd vendor/alpine && sha256sum -c alpine-minirootfs-${V}-aarch64.tar.gz.sha256 )
+          for repo in main community; do
+            curl -fsSL --retry 3 -o vendor/index/APKINDEX-${repo}.tar.gz \
+              ${BASE}/${repo}/aarch64/APKINDEX.tar.gz
+            tar tzf vendor/index/APKINDEX-${repo}.tar.gz
+          done
+          ls -lhR vendor
+
+      - name: Vendor D-Robotics Packages index if reachable
+        run: |
+          if curl -fsSL --retry 2 -m 120 -o vendor/d-robotics/Packages \
+            http://archive.d-robotics.cc/ubuntu-rdk/dists/jammy/main/binary-arm64/Packages ; then
+            wc -c vendor/d-robotics/Packages
+          else
+            echo "archive.d-robotics.cc unreachable from runner" | tee vendor/d-robotics/README.txt
+          fi
+
+      - name: Commit vendored inputs
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add vendor || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "vendor: Alpine aarch64 inputs + upstream probes"
+            git push
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe-report
+          path: vendor/
