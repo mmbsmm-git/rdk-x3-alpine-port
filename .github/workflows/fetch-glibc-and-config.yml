@@ -30,6 +30,14 @@ jobs:
             curl -sS -m 30 -o /dev/null -w '%{http_code} %{size_download}\n' "$u" || echo FAIL
           done
 
+      - name: Restore official BSP assets for dependency closure check
+        run: |
+          mkdir -p bsp
+          cat vendor/bsp/part-* > bsp/assets.tar.zst
+          mkdir -p bsp/root
+          tar --zstd -xf bsp/assets.tar.zst -C bsp/root
+          echo "restored $(find bsp/root -type f | wc -l) files"
+
       - name: Fetch Ubuntu jammy arm64 glibc runtime packages
         run: |
           python3 tools/fetch_glibc.py
@@ -46,7 +54,9 @@ jobs:
           for n in libc.so.6 libm.so.6 libpthread.so.0 libdl.so.2 librt.so.1 \
                    libresolv.so.2 libnss_dns.so.2 libnss_files.so.2 libutil.so.1 \
                    libgcc_s.so.1 libstdc++.so.6 libcjson.so.1 libjsoncpp.so.25 libz.so.1 ; do
-            find bsp/glibc/root -name "$n" -exec cp -a {} out/opt/glibc/lib/ \;
+            # -L dereferences symlinks so SONAME files are real ELF objects.
+            find bsp/glibc/root \( -name "$n" -o -name "$n.*" \) -print0 |
+              xargs -0 -r -I{} cp -aL {} out/opt/glibc/lib/
           done
           ls -lh out/opt/glibc/lib/
           echo "=== loader version check ==="
@@ -73,6 +83,32 @@ jobs:
           tar -C out --zstd -cf vendor/glibc/glibc-runtime.tar.zst opt usr etc
           sha256sum vendor/glibc/glibc-runtime.tar.zst > report/glibc-runtime.sha256
           ls -lh vendor/glibc/
+          mkdir -p report/glibc
+          { echo "# Isolated glibc runtime (facts)"; echo;
+            echo "## Packages (Ubuntu jammy-updates arm64)"; echo;
+            cat bsp/glibc/manifest.json; echo;
+            echo "## libc version banner"; echo '```';
+            strings out/opt/glibc/lib/libc.so.6 | grep -m3 'GNU C Library'; echo '```';
+            echo; echo "## Files"; echo '```'; ls -l out/opt/glibc/lib/; echo '```';
+            echo; echo "## Unresolved NEEDED of official libraries against runtime"; echo '```';
+            python3 - <<'PY'
+          import json, os, subprocess, re
+          libs = set(os.listdir('out/opt/glibc/lib'))
+          bsp = set()
+          for root, _, fs in os.walk('bsp/root'):
+              for f in fs:
+                  if '.so' in f: bsp.add(f)
+          ana = json.load(open('report/elf_analysis.json'))
+          miss = {}
+          for k, v in ana.items():
+              if k.endswith('.ko') or not v['glibc_versions']: continue
+              for n in v['needed']:
+                  if n not in libs and n not in bsp and n != 'ld-linux-aarch64.so.1':
+                      miss.setdefault(n, []).append(k)
+          print(json.dumps(miss, indent=2))
+          PY
+            echo '```'; } > report/glibc/runtime_report.md
+          cat report/glibc/runtime_report.md
 
       - name: Fetch official kernel defconfig and audit CONFIG_*
         env:
