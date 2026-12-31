@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Pack the TF-card image using the OFFICIAL D-Robotics rdk-gen/pack_image.sh
+# partition layout (msdos, 4 MiB align, p1=CONFIG fat32 256 MiB, p2=rootfs
+# ext4 with boot flag).  Requires root (losetup + mount).  No eMMC/U-Boot writes.
+set -euo pipefail
+B="$1"; OUT="$2"; HERE="$(cd "$(dirname "$0")/.." && pwd)"
+R="$B/rootfs"; MNT="$B/img_mnt"
+IMG="$OUT/rdk-x3-alpine-clean.img"
+
+CONFIG_SIZE=$((256*1024*1024))
+ALIGN=$((4*1024*1024))
+ROOT_SIZE=$(du --apparent-size -s --exclude boot/config --block-size=1 "$R" | cut -f1)
+ROOT_MARGIN=$(( (ROOT_SIZE/5) + 200*1024*1024 ))
+CONFIG_START=$ALIGN
+CONFIG_END=$((CONFIG_START+CONFIG_SIZE))
+ROOT_START=$CONFIG_END
+ROOT_END=$((ROOT_START + ( (ROOT_SIZE+ROOT_MARGIN+ALIGN-1)/ALIGN )*ALIGN ))
+IMG_SIZE=$ROOT_END
+echo "layout: p1 [$CONFIG_START,$CONFIG_END) fat32 CONFIG; p2 [$ROOT_START,$IMG_SIZE) ext4 rootfs; boot flag on p2"
+truncate -s "$IMG_SIZE" "$IMG"
+parted --script "$IMG" mklabel msdos
+parted --script "$IMG" unit B mkpart primary fat32 "$CONFIG_START" "$((CONFIG_END-1))"
+parted --script "$IMG" unit B mkpart primary ext4 "$ROOT_START" "$((IMG_SIZE-1))"
+parted --script "$IMG" set 2 boot on
+fdisk -l "$IMG" | tee "$OUT/partition_table.txt"
+
+LOOP=$(losetup --show --find --partscan "$IMG")
+echo "loop=$LOOP"
+cleanup() {
+  sync
+  for t in "$MNT/boot/config" "$MNT"; do mountpoint -q "$t" 2>/dev/null && umount "$t" || true; done
+  losetup -d "$LOOP" 2>/dev/null || true
+}
+trap cleanup EXIT
+mkfs.vfat -n CONFIG -F 32 -s 4 "${LOOP}p1"
+mkfs.ext4 -q -F -L rootfs -O '^64bit,^huge_file' "${LOOP}p2"
+mkdir -p "$MNT/boot/config"
+mount "${LOOP}p2" "$MNT" -t ext4
+mount "${LOOP}p1" "$MNT/boot/config" -t vfat
+rsync -aHAXx --exclude /boot/config "$R/" "$MNT/"
+if [ -d "$HERE/config" ]; then rsync -rtx "$HERE/config/" "$MNT/boot/config/"; fi
+# empty dtoverlay template on the CONFIG partition as well (official boot.cmd uses ${prefix}config.txt)
+[ -e "$MNT/boot/config/config.txt" ] || printf '' > "$MNT/boot/config/config.txt"
+sync
+cleanup
+trap - EXIT
+
+echo "--- verify filesystems"
+dd if="$IMG" of="$B/p1.vfat" bs=512 skip=$((CONFIG_START/512)) count=$((CONFIG_SIZE/512)) status=none
+dd if="$IMG" of="$B/p2.ext4" bs=512 skip=$((ROOT_START/512)) status=none
+fsck.vfat -n "$B/p1.vfat" 2>&1 | tee "$OUT/fsck-vfat.txt" || true
+e2fsck -fn "$B/p2.ext4" 2>&1 | tee "$OUT/fsck-ext4.txt" || true
+rm -f "$B/p1.vfat" "$B/p2.ext4"
+
+echo "--- compress"
+xz -T0 -9 -f "$IMG"
+ls -lh "$OUT/rdk-x3-alpine-clean.img.xz"

@@ -1,0 +1,105 @@
+name: build-image
+# Stage 4: reproducible full build. Runs build.sh (the same script shipped to
+# the user) on the runner, then stages every deliverable back into the repo in
+# 20 MiB slices so the sandbox can pull them via codeload/github API.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-image.yml'
+      - 'build.sh'
+      - 'tools/build_rootfs.sh'
+      - 'tools/pack_image.sh'
+      - 'config/**'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tooling for image packing
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            rsync zstd xz-utils dosfstools e2fsprogs parted fdisk \
+            openssl file bc qemu-user-static
+          echo "=== sandbox-equivalent capability probe ==="
+          truncate -s 8M /tmp/probe.img
+          losetup -f --show /tmp/probe.img || echo "losetup UNAVAILABLE"
+          id
+
+      - name: Full reproducible build (build.sh --ci)
+        run: |
+          chmod +x build.sh
+          sudo ./build.sh --ci
+          echo "=== OUT ==="
+          ls -lhR out | head -80
+          echo "=== dependency check ==="
+          cat out/dependency_check.json
+          echo "=== services ==="
+          cat out/services.txt
+          echo "=== partition table ==="
+          cat out/partition_table.txt 2>/dev/null || echo "no img produced (fallback delivery)"
+
+      - name: Stage deliverables back into repository
+        run: |
+          set -e
+          mkdir -p vendor/out report/build
+          cp out/SHA256SUMS out/build.sh out/partition_table.txt out/fsck-vfat.txt \
+             out/fsck-ext4.txt out/dependency_check.json out/services.txt \
+             out/rootfs-manifest.txt out/input-sha256.txt out/PORT_REPORT.md \
+             report/build/ 2>/dev/null || true
+          cp out/rootfs.tar.zst.sha256 report/build/ 2>/dev/null || true
+          # 20 MiB slices for the two large artifacts
+          rm -f vendor/out/img.part-* vendor/out/rootfs.part-*
+          if [ -f out/rdk-x3-alpine-clean.img.xz ]; then
+            split -b 20m -d -a 3 out/rdk-x3-alpine-clean.img.xz vendor/out/img.part-
+          fi
+          if [ -f out/rootfs.tar.zst ]; then
+            split -b 20m -d -a 3 out/rootfs.tar.zst vendor/out/rootfs.part-
+          fi
+          ls -lh vendor/out/
+          # small boot files are delivered verbatim for the sd-card case
+          rm -rf report/build/boot && cp -a out/boot report/build/boot
+          du -sh report/build/boot
+
+      - name: Commit deliverables
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add vendor/out report/build build.sh tools config .github/workflows/build-image.yml || true
+          if git diff --cached --quiet; then echo "nothing to commit"; else
+            git commit -m "build: clean Alpine aarch64 rootfs + TF-card image + reproducible scripts"
+            git push
+          fi
+
+      - name: Publish build result as issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          p = 'out/dependency_check.json'
+          dep = json.load(open(p)) if os.path.exists(p) else {}
+          body = "# Build result\n\n```json\n" + json.dumps(dep, indent=2) + "\n```\n\n"
+          body += "Deliverables staged under `vendor/out/` (img.xz + rootfs.tar.zst slices), `report/build/` (checksums, partition table, fsck, service list, boot/).\n"
+          data = json.dumps({"title": "[BUILD] clean Alpine aarch64 for RDK X3", "body": body,
+                             "labels": ["build"]}).encode()
+          req = urllib.request.Request("https://api.github.com/repos/" + os.environ['GITHUB_REPOSITORY'] + "/issues",
+              data=data, headers={"Authorization": "Bearer " + os.environ['GH_TOKEN'],
+                                  "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
+          try: print(urllib.request.urlopen(req, timeout=30).status)
+          except Exception as e: print("issue:", e)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rdk-x3-alpine-deliverables
+          path: out/
+          if-no-files-found: warn
