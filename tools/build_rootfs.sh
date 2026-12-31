@@ -8,6 +8,8 @@ R="$B/rootfs"
 ALPINE_REPO="${ALPINE_REPO:-v3.25}"
 APK_TOOLS_STATIC="${APK_TOOLS_STATIC:-apk-tools-static-3.0.15-r0.apk}"
 CDN="https://dl-cdn.alpinelinux.org/alpine/$ALPINE_REPO"
+# Start from a pristine tree so repeated builds are byte-identical.
+rm -rf "$R"
 mkdir -p "$R" "$B/bsp" "$OUT"
 
 echo "--- extract official Alpine minirootfs"
@@ -193,7 +195,9 @@ if [ -d "$(dirname "$0")/../vendor/deps" ]; then
   # Compatibility symlinks only: any official tool hard-coding these paths
   # still resolves to glibc libraries; --library-path deliberately excludes them.
   for d in hbmedia hbbpu aarch64-linux-gnu; do
-    [ -e "$R/usr/lib/$d" ] || ln -s /opt/glibc/lib/hobot "$R/usr/lib/$d"
+    if [ ! -e "$R/usr/lib/$d" ] && [ ! -L "$R/usr/lib/$d" ]; then
+      ln -s /opt/glibc/lib/hobot "$R/usr/lib/$d"
+    fi
   done
   # Search ONLY the isolated glibc tree.  No /usr/lib, no /lib, no global
   # LD_LIBRARY_PATH: musl libraries can never be picked up by this loader.

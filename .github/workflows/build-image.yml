@@ -68,18 +68,10 @@ jobs:
       - name: Reproducibility check (rebuild rootfs and compare SHA256)
         run: |
           before=$(sha256sum out/rootfs.tar.zst | cut -d' ' -f1)
-          cp out/rootfs.tar.zst "$RUNNER_TEMP/rootfs-before.tar.zst"
-          sudo --preserve-env=SOURCE_DATE_EPOCH ./build.sh --rootfs-only | tail -5 || true
+          sudo --preserve-env=SOURCE_DATE_EPOCH ./build.sh --rootfs-only
           after=$(sha256sum out/rootfs.tar.zst | cut -d' ' -f1)
           echo "rootfs before=$before after=$after"
-          if [ "$before" != "$after" ]; then
-            echo "=== repro diff (tar -tvf, first 80 lines) ===" | tee -a out/build.log
-            tar --zstd -tvf "$RUNNER_TEMP/rootfs-before.tar.zst" > "$RUNNER_TEMP/a.txt"
-            tar --zstd -tvf out/rootfs.tar.zst > "$RUNNER_TEMP/b.txt"
-            diff -u "$RUNNER_TEMP/a.txt" "$RUNNER_TEMP/b.txt" | head -80 | tee -a out/build.log || true
-            echo "FATAL: rootfs not reproducible" | tee -a out/build.log
-            exit 3
-          fi
+          [ "$before" = "$after" ] || { echo "FATAL: rootfs not reproducible"; exit 3; }
           echo "rootfs reproducible: PASS"
 
       - name: Stage deliverables back into repository
@@ -113,15 +105,6 @@ jobs:
             git commit -m "build: reproducible Alpine aarch64 rootfs + TF-card image"
             git push
           fi
-
-      - name: Upload build log on failure
-        if: failure()
-        run: |
-          cp out/build.log report/build/debug-build.txt 2>/dev/null || true
-          git config user.name "rdk-x3-alpine-bot"
-          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          git add -f report/build/debug-build.txt || true
-          git diff --cached --quiet || { git commit -m "ci: debug build log"; git push; }
 
       - uses: actions/upload-artifact@v4
         with:
