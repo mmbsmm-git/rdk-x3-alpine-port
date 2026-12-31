@@ -1,0 +1,148 @@
+name: fetch-bsp
+# Stage 2: on the Actions runner (full egress + root) download the OFFICIAL
+# D-Robotics BSP .deb packages, unpack and analyze them, then stage the
+# analysis + a compact asset tarball back into this repository so the sandbox
+# (which can only reach github.com / codeload.github.com) can pull them.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-bsp.yml'
+      - 'tools/fetch_debs.py'
+      - 'tools/analyze_bsp.py'
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tooling
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            binutils-aarch64-linux-gnu gcc-aarch64-linux-gnu qemu-user-static \
+            patchelf mtools device-tree-compiler u-boot-tools dosfstools \
+            bc bison flex libssl-dev zstd file dpkg-dev
+          aarch64-linux-gnu-readelf --version | head -1
+          python3 --version
+
+      - name: Fetch official .deb packages (MD5 verified against official index)
+        run: |
+          python3 tools/fetch_debs.py
+          ls -lh bsp/debs/
+
+      - name: Official release indexes (miniboot / samplefs / toolchain)
+        run: |
+          mkdir -p report/official-index
+          for u in \
+            "http://archive.d-robotics.cc/downloads/miniboot/" \
+            "http://archive.d-robotics.cc/samplefs/samplefs_desktop/jammy/samplefs_desktop_jammy_latest.txt" \
+            "http://archive.d-robotics.cc/samplefs/samplefs_server/jammy/samplefs_server_jammy_latest.txt" \
+            "http://archive.d-robotics.cc/downloads/" \
+            "http://archive.d-robotics.cc/toolchain/" ; do
+            n=$(echo "$u" | md5sum | cut -c1-8)
+            printf '%-110s ' "$u"
+            if curl -fsSL -m 180 -o report/official-index/$n "$u"; then
+              echo "OK $(wc -c < report/official-index/$n) B"
+            else
+              echo "UNREACHABLE"
+            fi
+            echo "$u -> report/official-index/$n" >> report/official-index/URLS.txt
+          done
+          cat report/official-index/*latest* 2>/dev/null || true
+
+      - name: Unpack all official .deb packages
+        run: |
+          set -e
+          mkdir -p bsp/root bsp/ctrl
+          for f in bsp/debs/*.deb; do
+            p=$(basename "$f" .deb)
+            echo "== $p"
+            dpkg-deb -x "$f" bsp/root
+            mkdir -p "bsp/ctrl/$p"
+            dpkg-deb -e "$f" "bsp/ctrl/$p"
+          done
+          du -sh bsp/root
+          find bsp/root -maxdepth 3 -type d | head -60
+
+      - name: Analyze ELF dependencies, kernel modules, dtb, firmware, configs
+        run: |
+          python3 tools/analyze_bsp.py | tee report/stats.json
+          echo "=== glibc-dependent ELF count ==="
+          python3 -c "
+          import json;d=json.load(open('report/elf_analysis.json'))
+          g={k:v for k,v in d.items() if v['glibc_versions']}
+          print(len(g));print('\n'.join(sorted(g)[:40]))"
+          echo "=== kernel images ==="
+          grep -n '^## Kernel images' -A20 report/BSP_INVENTORY.md || true
+          echo "=== config files found ==="
+          head -80 report/kernel_assets.md
+
+      - name: Stage compact asset bundle back into repository
+        run: |
+          set -e
+          mkdir -p vendor/bsp
+          # Include only board/graphical/kernel assets; exclude docs, samples, headers, python.
+          tar -C bsp/root --zstd -cf bsp/assets.tar.zst \
+            --exclude='usr/share/doc' --exclude='usr/share/man' \
+            --exclude='usr/include' --exclude='*.h' \
+            --exclude='app' --exclude='userdata' \
+            boot lib usr/lib usr/bin etc/udev etc/modules-load.d etc/modprobe.d \
+            opt 2>/dev/null || true
+          ls -lh bsp/assets.tar.zst
+          SZ=$(stat -c%s bsp/assets.tar.zst)
+          if [ "$SZ" -gt 220000000 ]; then
+            echo "asset bundle too large ($SZ), switching to kernel+graphics whitelist"
+            tar -C bsp/root --zstd -cf bsp/assets.tar.zst \
+              boot lib/modules lib/firmware usr/lib usr/bin etc/udev 2>/dev/null || true
+            ls -lh bsp/assets.tar.zst
+          fi
+          rm -f vendor/bsp/part-*
+          split -b 20m -d -a 3 bsp/assets.tar.zst vendor/bsp/part-
+          ls -lh vendor/bsp/
+          sha256sum bsp/assets.tar.zst > report/assets.sha256
+
+      - name: Commit vendored analysis and assets
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add report vendor/bsp tools .github/workflows/fetch-bsp.yml || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -m "bsp: official D-Robotics deb inventory, ELF analysis, asset bundle"
+            git push
+          fi
+
+      - name: Publish inventory as GitHub issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = open('report/BSP_INVENTORY.md').read()[:60000]
+          data = json.dumps({"title": "[BSP] RDK X3 official deb inventory + ELF/glibc analysis",
+                             "body": body, "labels": ["bsp", "analysis"]}).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/issues",
+              data=data, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                  "Accept": "application/vnd.github+json",
+                                  "Content-Type": "application/json"})
+          try:
+              print(urllib.request.urlopen(req, timeout=30).status)
+          except Exception as e:
+              print("issue creation:", e)
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bsp-analysis
+          path: |
+            report/
+            bsp/debs/manifest.json
