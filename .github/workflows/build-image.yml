@@ -106,6 +106,15 @@ jobs:
             git push
           fi
 
+      - name: Upload build log on failure
+        if: failure()
+        run: |
+          cp out/build.log report/build/debug-build.log 2>/dev/null || true
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add report/build/debug-build.log || true
+          git diff --cached --quiet || { git commit -m "ci: debug build log"; git push; }
+
       - uses: actions/upload-artifact@v4
         with:
           name: rdk-x3-alpine-deliverables
