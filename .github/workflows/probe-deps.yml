@@ -1,0 +1,36 @@
+name: probe-deps
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/probe-deps.yml'
+      - 'tools/probe_deps.py'
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe official D-Robotics packages and Ubuntu FFmpeg closure
+        run: |
+          python3 tools/probe_deps.py
+          echo "=== PROVIDERS ==="
+          python3 -c "
+          import json;d=json.load(open('report/deps/provider_probe.json'))
+          print('found:',{k:v['provider'] for k,v in d['found'].items()})
+          print('not_found:',d['not_found'])
+          for i in d['inspected']: print(i['package'],i['so_files'],'so files')
+          "
+          echo "=== FFMPEG CLOSURE ==="
+          python3 -c "
+          import json;d=json.load(open('report/deps/ffmpeg_closure.json'))
+          print('packages',d['count'],'deb bytes',d['total_deb_bytes'])
+          print([p['package'] for p in d['packages']])
+          "
+      - name: Commit probe reports
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add report/deps tools/probe_deps.py .github/workflows/probe-deps.yml
+          git diff --cached --quiet || { git commit -m "deps: locate providers for the 6 missing SONAMEs"; git push; }
