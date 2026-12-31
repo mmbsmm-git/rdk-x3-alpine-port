@@ -62,8 +62,8 @@ jobs:
                    /opt/glibc/lib/hobot/libtestlib.so \
                    /opt/glibc/lib/hobot/libhbmedia.so; do
             echo "===== $e =====" >> "$T/glibc_loader_probe.txt"
-            qemu-aarch64-static -L "$R" "$L" --library-path "$P" --list "$e" \
-              >> "$T/glibc_loader_probe.txt" 2>&1 || echo "LIST EXIT NONZERO: $e" >> "$T/glibc_loader_probe.txt"
+            timeout 25 qemu-aarch64-static -L "$R" "$L" --library-path "$P" --list "$e" \
+              >> "$T/glibc_loader_probe.txt" 2>&1 || echo "LIST FAILED/TIMEOUT: $e" >> "$T/glibc_loader_probe.txt"
           done
           cat "$T/glibc_loader_probe.txt"
           python3 - "$T" <<'PY'
