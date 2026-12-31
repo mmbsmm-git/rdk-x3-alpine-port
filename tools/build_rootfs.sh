@@ -152,6 +152,30 @@ for pkg, dist in targets.items():
 PY
 ls -1 "$R/opt/glibc/lib" | sort
 
+echo "--- integrate the dependency-closure runtime (official hobot-dnn + jammy FFmpeg)"
+DEPS_TAR="$B/deps-runtime.tar.zst"
+if [ -d "$(dirname "$0")/../vendor/deps" ]; then
+  cat "$(dirname "$0")"/../vendor/deps/part-* > "$DEPS_TAR"
+  tar --zstd -xf "$DEPS_TAR" -C "$R" 2>/dev/null || tar --zstd -xf "$DEPS_TAR" -C "$R"
+  [ -f "$R/usr/lib/hbbpu/libcnn_intf.so.1" ] || { echo "FATAL: hobot-dnn runtime missing"; exit 3; }
+  [ -f "$R/opt/glibc/lib/ffmpeg/libavcodec.so.58" ] || { echo "FATAL: FFmpeg runtime missing"; exit 3; }
+  # Extend the wrapper's library path ONLY (no global LD_LIBRARY_PATH, no /lib changes).
+  cat > "$R/usr/bin/with-glibc" <<'EOF'
+#!/bin/sh
+GLIBC=/opt/glibc/lib
+exec "$GLIBC/ld-linux-aarch64.so.1" \
+  --library-path "$GLIBC:$GLIBC/ffmpeg:/usr/lib/hbmedia:/usr/lib/hbbpu:/usr/lib:/usr/lib/aarch64-linux-gnu" \
+  "$@"
+EOF
+  chmod 755 "$R/usr/bin/with-glibc"
+  cp "$(dirname "$0")/../report/deps/fill_report.json" "$OUT/fill_report.json" 2>/dev/null || true
+  sha256sum "$DEPS_TAR" > "$OUT/deps-runtime.tar.zst.sha256"
+else
+  echo "WARNING: vendor/deps missing; 6 non-core deps stay unresolved"
+fi
+ls -1 "$R/opt/glibc/lib/ffmpeg" 2>/dev/null | wc -l | xargs echo "ffmpeg libs:"
+ls -1 "$R/usr/lib/hbbpu" 2>/dev/null | wc -l | xargs echo "hbbpu libs:"
+
 echo "--- OpenRC / system configuration"
 cat >> "$R/etc/fstab" <<'EOF'
 LABEL=CONFIG /boot/config vfat defaults,noatime 0 2
@@ -254,7 +278,8 @@ export R
 python3 - <<'PY' > "$OUT/dependency_check.json"
 import json, os, subprocess, re
 R = os.path.abspath(os.environ['R'])
-search = ["opt/glibc/lib", "usr/lib", "usr/lib/hbmedia", "usr/lib/aarch64-linux-gnu", "lib"]
+search = ["opt/glibc/lib", "opt/glibc/lib/ffmpeg", "usr/lib", "usr/lib/hbmedia",
+          "usr/lib/hbbpu", "usr/lib/aarch64-linux-gnu", "lib"]
 avail = set()
 for d in search:
     p = os.path.join(R, d)
