@@ -1,85 +1,121 @@
-=== RDK X3 Alpine clean build 2026-12-31T15:19:56Z mode=--ci ===
-ec3045bc27d4fdb0a6f4405f7f8a71058477832225c03f853f062e949d442964  /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/alpine/alpine-minirootfs-3.25.1-aarch64.tar.gz
-1c4d867bfc48d7da777e363c5e1c5643a275a2c654020cd8ba4831294edda7b3  /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/glibc/glibc-runtime.tar.zst
-6d19189cf00a417ae4342cd1b84fd75edf3443303e7f2535196e67b4ca871db4  /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/assets.tar.zst
+=== RDK X3 Alpine clean build (SOURCE_DATE_EPOCH=1798675200) mode=--ci ===
+--- verify vendored inputs against versions.lock
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/alpine/alpine-minirootfs-3.25.1-aarch64.tar.gz: OK
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/glibc/glibc-runtime.tar.zst: OK
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/assets.tar.zst: OK
+alpine-minirootfs-3.25.1-aarch64.tar.gz: OK
 --- extract official Alpine minirootfs
 --- extract official BSP assets
 --- obtain static apk (x86_64 host binary, installs aarch64 packages)
-apk-tools-static: apk-tools-static-3.0.15-r0.apk
+apk-tools-static (pinned): apk-tools-static-3.0.15-r0.apk
 apk-tools 3.0.15-r0, compiled for x86_64.
 --- verify package names against vendored official APKINDEX
 skip (not in index): ifupdown-ng-openrc
 skip (not in index): kmod-openrc
-installing: alpine-baselayout alpine-keys apk-tools busybox musl openrc busybox-openrc eudev eudev-openrc udev-init-scripts-openrc doas openssh openssh-server-common-openrc libdrm libdrm-tests mesa-gbm tzdata wpa_supplicant wpa_supplicant-openrc dhcpcd dhcpcd-openrc ifupdown-ng kmod e2fsprogs dosfstools file zstd bash
+pinned packages: 28
+alpine-baselayout=3.8.0-r0
+alpine-keys=2.6-r0
+apk-tools=3.0.15-r0
+busybox=1.38.0-r13
+musl=1.2.6-r9
+openrc=0.64.3-r1
+busybox-openrc=1.38.0-r13
+eudev=3.2.15-r1
+eudev-openrc=3.2.15-r1
+udev-init-scripts-openrc=35-r1
+doas=6.8.2-r8
+openssh=10.6_p2-r0
+openssh-server-common-openrc=10.6_p2-r0
+libdrm=2.4.134-r0
+libdrm-tests=2.4.134-r0
+mesa-gbm=26.3.2-r0
+tzdata=2026f-r0
+wpa_supplicant=2.12.2-r0
+wpa_supplicant-openrc=2.12.2-r0
+dhcpcd=10.5.2-r1
+dhcpcd-openrc=10.5.2-r1
+ifupdown-ng=0.13.0-r0
+kmod=34.4-r0
+e2fsprogs=1.47.4-r0
+dosfstools=4.2-r2
+file=5.48-r0
+zstd=1.6.0-r1
+bash=5.3.9-r2
 --- apk --root install (no scripts, no chroot needed)
-( 1/68) Installing ncurses-terminfo-base (6.6_p20261114-r0)
-( 2/68) Installing libncursesw (6.6_p20261114-r0)
-( 3/68) Installing readline (8.3.3-r1)
-( 4/68) Installing bash (5.3.9-r2)
-( 5/68) Installing bridge (1.5-r5)
-( 6/68) Installing ifupdown-ng (0.13.0-r0)
-( 7/68) Installing openrc-user (0.64.3-r1)
-( 8/68) Installing libcap2 (2.78-r1)
-( 9/68) Installing openrc (0.64.3-r1)
-(10/68) Installing busybox-openrc (1.38.0-r13)
-(11/68) Installing dhcpcd (10.5.2-r1)
-(12/68) Installing dhcpcd-openrc (10.5.2-r1)
-(13/68) Installing doas (6.8.2-r8)
-(14/68) Installing dosfstools (4.2-r2)
-(15/68) Installing libeconf (0.8.8-r0)
-(16/68) Installing libblkid (2.42.4-r3)
-(17/68) Installing libcom_err (1.47.4-r0)
-(18/68) Installing e2fsprogs-libs (1.47.4-r0)
-(19/68) Installing libuuid (2.42.4-r3)
-(20/68) Installing e2fsprogs (1.47.4-r0)
-(21/68) Installing udev-init-scripts (35-r1)
-(22/68) Installing udev-init-scripts-openrc (35-r1)
-(23/68) Installing xz-libs (5.8.5-r0)
-(24/68) Installing zstd-libs (1.6.0-r1)
-(25/68) Installing kmod-libs (34.4-r0)
-(26/68) Installing eudev (3.2.15-r1)
-(27/68) Installing eudev-openrc (3.2.15-r1)
-(28/68) Installing libmagic (5.48-r0)
-(29/68) Installing file (5.48-r0)
-(30/68) Installing kmod (34.4-r0)
-(31/68) Installing hwdata-pci (0.413-r0)
-(32/68) Installing libpciaccess (0.19-r0)
-(33/68) Installing libdrm (2.4.134-r0)
-(34/68) Installing libdrm-tests (2.4.134-r0)
-(35/68) Installing libffi (3.8.3-r0)
-(36/68) Installing libgcc (15.2.0-r9)
-(37/68) Installing libstdc++ (15.2.0-r9)
-(38/68) Installing libxml2 (2.13.9-r5)
-(39/68) Installing llvm23-libs (23.1.6-r0)
-(40/68) Installing spirv-tools (1.4.357.0-r0)
-(41/68) Installing libxau (1.0.12-r0)
-(42/68) Installing libmd (1.3.0-r0)
-(43/68) Installing libbsd (0.12.2-r0)
-(44/68) Installing libxdmcp (1.1.5-r1)
-(45/68) Installing libxcb (1.17.0-r2)
-(46/68) Installing libx11 (1.8.14-r0)
-(47/68) Installing libelf (0.195-r0)
-(48/68) Installing libexpat (2.11.0-r0)
-(49/68) Installing libxshmfence (1.3.3-r0)
-(50/68) Installing mesa (26.3.2-r0)
-(51/68) Installing mesa-gbm (26.3.2-r0)
-(52/68) Installing openssh-keygen (10.6_p2-r0)
-(53/68) Installing libedit (20260512.3.1-r0)
-(54/68) Installing openssh-client-common (10.6_p2-r0)
-(55/68) Installing openssh-client-default (10.6_p2-r0)
-(56/68) Installing openssh-sftp-server (10.6_p2-r0)
-(57/68) Installing openssh-server-common (10.6_p2-r0)
-(58/68) Installing openssh-server-common-openrc (10.6_p2-r0)
-(59/68) Installing openssh-server (10.6_p2-r0)
-(60/68) Installing openssh (10.6_p2-r0)
-(61/68) Installing tzdata (2026f-r0)
-(62/68) Installing dbus-libs (1.16.6-r0)
-(63/68) Installing libnl3 (3.12.0-r0)
-(64/68) Installing pcsc-lite-libs (2.5.2-r0)
-(65/68) Installing wpa_supplicant (2.12.2-r0)
-(66/68) Installing wpa_supplicant-openrc (2.12.2-r0)
-(67/68) Installing ifupdown-ng-wifi (0.13.0-r0)
-(68/68) Installing zstd (1.6.0-r1)
+( 1/74) Upgrading musl (1.2.6-r7 -> 1.2.6-r9)
+( 2/74) Upgrading busybox (1.38.0-r9 -> 1.38.0-r13)
+( 3/74) Upgrading busybox-binsh (1.38.0-r9 -> 1.38.0-r13)
+( 4/74) Upgrading ssl_client (1.38.0-r9 -> 1.38.0-r13)
+( 5/74) Upgrading libapk (3.0.12-r0 -> 3.0.15-r0)
+( 6/74) Upgrading apk-tools (3.0.12-r0 -> 3.0.15-r0)
+( 7/74) Installing ncurses-terminfo-base (6.6_p20261114-r0)
+( 8/74) Installing libncursesw (6.6_p20261114-r0)
+( 9/74) Installing readline (8.3.3-r1)
+(10/74) Installing bash (5.3.9-r2)
+(11/74) Installing bridge (1.5-r5)
+(12/74) Installing ifupdown-ng (0.13.0-r0)
+(13/74) Installing openrc-user (0.64.3-r1)
+(14/74) Installing libcap2 (2.78-r1)
+(15/74) Installing openrc (0.64.3-r1)
+(16/74) Installing busybox-openrc (1.38.0-r13)
+(17/74) Installing dhcpcd (10.5.2-r1)
+(18/74) Installing dhcpcd-openrc (10.5.2-r1)
+(19/74) Installing doas (6.8.2-r8)
+(20/74) Installing dosfstools (4.2-r2)
+(21/74) Installing libeconf (0.8.8-r0)
+(22/74) Installing libblkid (2.42.4-r3)
+(23/74) Installing libcom_err (1.47.4-r0)
+(24/74) Installing e2fsprogs-libs (1.47.4-r0)
+(25/74) Installing libuuid (2.42.4-r3)
+(26/74) Installing e2fsprogs (1.47.4-r0)
+(27/74) Installing udev-init-scripts (35-r1)
+(28/74) Installing udev-init-scripts-openrc (35-r1)
+(29/74) Installing xz-libs (5.8.5-r0)
+(30/74) Installing zstd-libs (1.6.0-r1)
+(31/74) Installing kmod-libs (34.4-r0)
+(32/74) Installing eudev (3.2.15-r1)
+(33/74) Installing eudev-openrc (3.2.15-r1)
+(34/74) Installing libmagic (5.48-r0)
+(35/74) Installing file (5.48-r0)
+(36/74) Installing kmod (34.4-r0)
+(37/74) Installing hwdata-pci (0.413-r0)
+(38/74) Installing libpciaccess (0.19-r0)
+(39/74) Installing libdrm (2.4.134-r0)
+(40/74) Installing libdrm-tests (2.4.134-r0)
+(41/74) Installing libffi (3.8.3-r0)
+(42/74) Installing libgcc (15.2.0-r9)
+(43/74) Installing libstdc++ (15.2.0-r9)
+(44/74) Installing libxml2 (2.13.9-r5)
+(45/74) Installing llvm23-libs (23.1.6-r0)
+(46/74) Installing spirv-tools (1.4.357.0-r0)
+(47/74) Installing libxau (1.0.12-r0)
+(48/74) Installing libmd (1.3.0-r0)
+(49/74) Installing libbsd (0.12.2-r0)
+(50/74) Installing libxdmcp (1.1.5-r1)
+(51/74) Installing libxcb (1.17.0-r2)
+(52/74) Installing libx11 (1.8.14-r0)
+(53/74) Installing libelf (0.195-r0)
+(54/74) Installing libexpat (2.11.0-r0)
+(55/74) Installing libxshmfence (1.3.3-r0)
+(56/74) Installing mesa (26.3.2-r0)
+(57/74) Installing mesa-gbm (26.3.2-r0)
+(58/74) Installing openssh-keygen (10.6_p2-r0)
+(59/74) Installing libedit (20260512.3.1-r0)
+(60/74) Installing openssh-client-common (10.6_p2-r0)
+(61/74) Installing openssh-client-default (10.6_p2-r0)
+(62/74) Installing openssh-sftp-server (10.6_p2-r0)
+(63/74) Installing openssh-server-common (10.6_p2-r0)
+(64/74) Installing openssh-server-common-openrc (10.6_p2-r0)
+(65/74) Installing openssh-server (10.6_p2-r0)
+(66/74) Installing openssh (10.6_p2-r0)
+(67/74) Installing tzdata (2026f-r0)
+(68/74) Installing dbus-libs (1.16.6-r0)
+(69/74) Installing libnl3 (3.12.0-r0)
+(70/74) Installing pcsc-lite-libs (2.5.2-r0)
+(71/74) Installing wpa_supplicant (2.12.2-r0)
+(72/74) Installing wpa_supplicant-openrc (2.12.2-r0)
+(73/74) Installing ifupdown-ng-wifi (0.13.0-r0)
+(74/74) Installing zstd (1.6.0-r1)
 OK: 269.9 MiB in 84 packages
 --- /etc/apk/repositories
 --- integrate official kernel / dtb / modules / firmware (excluding eMMC/NAND miniboot flash images)
@@ -135,25 +171,65 @@ groups configured: 17 user sunrise in 17
   "glibc_loader": true,
   "lib_glibc_override": false
 }
+--- quality gate: dependency closure + loader isolation
+quality gate: PASS
+--- quality gate: official boot chain
+{
+  "root": "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/rootfs",
+  "checks": {
+    "kernel_image_present": true,
+    "dtb_count": 8,
+    "dtbs": [
+      "hobot-j3-dvb.dtb",
+      "hobot-x3-cm.dtb",
+      "hobot-x3-dvb.dtb",
+      "hobot-x3-pi.dtb",
+      "hobot-x3-pi_v2_1.dtb",
+      "hobot-x3-sdb.dtb",
+      "hobot-x3-sdb_v4.dtb",
+      "hobot-xj3-cvb.dtb"
+    ],
+    "fdtfile_is_uboot_variable": true,
+    "console_baud": "921600",
+    "rootfstype_ext4": true,
+    "video_hobot_x3sdb_hdmi": true,
+    "serial_console": true,
+    "flashing_payloads": []
+  },
+  "warnings": [
+    "fdtfile comes from U-Boot environment (prefix/fdtfile/devnum/devplist); confirm on board",
+    "bootargs contains mtdparts=hr_nand.0:... (kernel cmdline only, no flashing); confirm effect on on-board NAND",
+    "bootargs uses U-Boot variables (rootfs_args/flash_partitions); resolve from board environment"
+  ],
+  "errors": [],
+  "boot_cmd_bytes": 1005,
+  "official_boot_facts": {
+    "imagefile": "Image",
+    "fdtfile": null,
+    "bootargs": "console=tty1 console=ttyS0,921600 video=hobot:x3sdb-hdmi ${rootfs_args} ${flash_partitions}"
+  }
+}
 --- deliver boot/ + rootfs.tar.zst
-total 201M
-drwxrwxr-x 5 runner runner 4.0K Dec 31 15:20 boot
--rw-r--r-- 1 root   root   5.6K Dec 31 15:20 build.log
--rw-r--r-- 1 root   root    328 Dec 31 15:20 dependency_check.json
--rw-r--r-- 1 root   root    149 Dec 31 15:20 deps-runtime.tar.zst.sha256
--rw-r--r-- 1 root   root    47K Dec 31 15:20 fill_report.json
--rw-r--r-- 1 root   root    476 Dec 31 15:19 input-sha256.txt
--rw-r--r-- 1 root   root   125K Dec 31 15:20 rootfs-manifest.txt
--rw-r--r-- 1 root   root   200M Dec 31 15:20 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Dec 31 15:20 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Dec 31 15:20 services.txt
+total 200M
+-rw-r--r-- 1 root   root    574 Dec 31 16:21 apk-versions.lock
+drwxrwxr-x 5 runner runner 4.0K Dec 31 16:21 boot
+-rw-r--r-- 1 root   root   1.2K Dec 31 16:21 bootchain_check.json
+-rw-r--r-- 1 root   root   7.4K Dec 31 16:21 build.log
+-rw-r--r-- 1 root   root    328 Dec 31 16:21 dependency_check.json
+-rw-r--r-- 1 root   root    149 Dec 31 16:21 deps-runtime.tar.zst.sha256
+-rw-r--r-- 1 root   root    47K Dec 31 16:21 fill_report.json
+-rw-r--r-- 1 root   root    476 Dec 31 16:21 input-sha256.txt
+-rw-r--r-- 1 root   root   125K Dec 31 16:21 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   200M Dec 31 16:21 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Dec 31 16:21 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Dec 31 16:21 services.txt
 layout: p1 [4194304,272629760) fat32 CONFIG; p2 [272629760,1207959552) ext4 rootfs; boot flag on p2
 Disk /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img: 1.13 GiB, 1207959552 bytes, 2359296 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disklabel type: dos
-Disk identifier: 0x63e9f64d
+Disk identifier: 0x1cdf0800
 
 Device                                                                               Boot  Start     End Sectors  Size Id Type
 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img1        8192  532479  524288  256M  c W95 FAT32 (LBA)
@@ -169,25 +245,180 @@ Pass 2: Checking directory structure
 Pass 3: Checking directory connectivity
 Pass 4: Checking reference counts
 Pass 5: Checking group summary information
-rootfs: 3446/57120 files (0.3% non-contiguous), 156140/228352 blocks
+rootfs: 3446/57120 files (0.3% non-contiguous), 156142/228352 blocks
 --- compress
--rw-r--r-- 1 root root 127M Dec 31 15:20 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root root 126M Dec 31 16:21 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img.xz
 === DONE ===
-total 327M
--rw-r--r-- 1 root   root   7.1K Dec 31 15:22 PORT_REPORT.md
--rw-r--r-- 1 root   root   1021 Dec 31 15:22 SHA256SUMS
-drwxrwxr-x 5 runner runner 4.0K Dec 31 15:20 boot
--rw-r--r-- 1 root   root   7.7K Dec 31 15:22 build.log
--rwxr-xr-x 1 root   root   2.7K Dec 31 15:22 build.sh
--rw-r--r-- 1 root   root    328 Dec 31 15:20 dependency_check.json
--rw-r--r-- 1 root   root    149 Dec 31 15:20 deps-runtime.tar.zst.sha256
--rw-r--r-- 1 root   root    47K Dec 31 15:20 fill_report.json
--rw-r--r-- 1 root   root    294 Dec 31 15:20 fsck-ext4.txt
--rw-r--r-- 1 root   root    124 Dec 31 15:20 fsck-vfat.txt
--rw-r--r-- 1 root   root    476 Dec 31 15:19 input-sha256.txt
--rw-r--r-- 1 root   root    718 Dec 31 15:20 partition_table.txt
--rw-r--r-- 1 root   root   127M Dec 31 15:20 rdk-x3-alpine-clean.img.xz
--rw-r--r-- 1 root   root   125K Dec 31 15:20 rootfs-manifest.txt
--rw-r--r-- 1 root   root   200M Dec 31 15:20 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Dec 31 15:20 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Dec 31 15:20 services.txt
+total 325M
+-rw-r--r-- 1 root   root   9.0K Dec 31 16:23 PORT_REPORT.md
+-rw-r--r-- 1 root   root   1.2K Dec 31 16:23 SHA256SUMS
+-rw-r--r-- 1 root   root    574 Dec 31 16:21 apk-versions.lock
+drwxrwxr-x 5 runner runner 4.0K Dec 31 16:21 boot
+-rw-r--r-- 1 root   root   1.2K Dec 31 16:21 bootchain_check.json
+-rw-r--r-- 1 root   root   9.5K Dec 31 16:23 build.log
+-rwxr-xr-x 1 root   root   3.3K Dec 31 16:23 build.sh
+-rw-r--r-- 1 root   root    328 Dec 31 16:21 dependency_check.json
+-rw-r--r-- 1 root   root    149 Dec 31 16:21 deps-runtime.tar.zst.sha256
+-rw-r--r-- 1 root   root    47K Dec 31 16:21 fill_report.json
+-rw-r--r-- 1 root   root    294 Dec 31 16:21 fsck-ext4.txt
+-rw-r--r-- 1 root   root    124 Dec 31 16:21 fsck-vfat.txt
+-rw-r--r-- 1 root   root    476 Dec 31 16:21 input-sha256.txt
+-rw-r--r-- 1 root   root    718 Dec 31 16:21 partition_table.txt
+-rw-r--r-- 1 root   root   126M Dec 31 16:21 rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root   root   125K Dec 31 16:21 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   200M Dec 31 16:21 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Dec 31 16:21 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Dec 31 16:21 services.txt
+=== RDK X3 Alpine clean build (SOURCE_DATE_EPOCH=1798675200) mode=--rootfs-only ===
+--- verify vendored inputs against versions.lock
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/alpine/alpine-minirootfs-3.25.1-aarch64.tar.gz: OK
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/glibc/glibc-runtime.tar.zst: OK
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/assets.tar.zst: OK
+alpine-minirootfs-3.25.1-aarch64.tar.gz: OK
+--- extract official Alpine minirootfs
+--- extract official BSP assets
+--- obtain static apk (x86_64 host binary, installs aarch64 packages)
+apk-tools 3.0.15-r0, compiled for x86_64.
+--- verify package names against vendored official APKINDEX
+skip (not in index): ifupdown-ng-openrc
+skip (not in index): kmod-openrc
+pinned packages: 28
+alpine-baselayout=3.8.0-r0
+alpine-keys=2.6-r0
+apk-tools=3.0.15-r0
+busybox=1.38.0-r13
+musl=1.2.6-r9
+openrc=0.64.3-r1
+busybox-openrc=1.38.0-r13
+eudev=3.2.15-r1
+eudev-openrc=3.2.15-r1
+udev-init-scripts-openrc=35-r1
+doas=6.8.2-r8
+openssh=10.6_p2-r0
+openssh-server-common-openrc=10.6_p2-r0
+libdrm=2.4.134-r0
+libdrm-tests=2.4.134-r0
+mesa-gbm=26.3.2-r0
+tzdata=2026f-r0
+wpa_supplicant=2.12.2-r0
+wpa_supplicant-openrc=2.12.2-r0
+dhcpcd=10.5.2-r1
+dhcpcd-openrc=10.5.2-r1
+ifupdown-ng=0.13.0-r0
+kmod=34.4-r0
+e2fsprogs=1.47.4-r0
+dosfstools=4.2-r2
+file=5.48-r0
+zstd=1.6.0-r1
+bash=5.3.9-r2
+--- apk --root install (no scripts, no chroot needed)
+( 1/74) Upgrading musl (1.2.6-r7 -> 1.2.6-r9)
+( 2/74) Upgrading busybox (1.38.0-r9 -> 1.38.0-r13)
+( 3/74) Upgrading busybox-binsh (1.38.0-r9 -> 1.38.0-r13)
+( 4/74) Upgrading ssl_client (1.38.0-r9 -> 1.38.0-r13)
+( 5/74) Upgrading libapk (3.0.12-r0 -> 3.0.15-r0)
+( 6/74) Upgrading apk-tools (3.0.12-r0 -> 3.0.15-r0)
+( 7/74) Installing ncurses-terminfo-base (6.6_p20261114-r0)
+( 8/74) Installing libncursesw (6.6_p20261114-r0)
+( 9/74) Installing readline (8.3.3-r1)
+(10/74) Installing bash (5.3.9-r2)
+(11/74) Installing bridge (1.5-r5)
+(12/74) Installing ifupdown-ng (0.13.0-r0)
+(13/74) Installing openrc-user (0.64.3-r1)
+(14/74) Installing libcap2 (2.78-r1)
+(15/74) Installing openrc (0.64.3-r1)
+  Installing file to etc/rc.conf.apk-new
+(16/74) Installing busybox-openrc (1.38.0-r13)
+(17/74) Installing dhcpcd (10.5.2-r1)
+(18/74) Installing dhcpcd-openrc (10.5.2-r1)
+(19/74) Installing doas (6.8.2-r8)
+(20/74) Installing dosfstools (4.2-r2)
+(21/74) Installing libeconf (0.8.8-r0)
+(22/74) Installing libblkid (2.42.4-r3)
+(23/74) Installing libcom_err (1.47.4-r0)
+(24/74) Installing e2fsprogs-libs (1.47.4-r0)
+(25/74) Installing libuuid (2.42.4-r3)
+(26/74) Installing e2fsprogs (1.47.4-r0)
+(27/74) Installing udev-init-scripts (35-r1)
+(28/74) Installing udev-init-scripts-openrc (35-r1)
+(29/74) Installing xz-libs (5.8.5-r0)
+(30/74) Installing zstd-libs (1.6.0-r1)
+(31/74) Installing kmod-libs (34.4-r0)
+(32/74) Installing eudev (3.2.15-r1)
+(33/74) Installing eudev-openrc (3.2.15-r1)
+(34/74) Installing libmagic (5.48-r0)
+(35/74) Installing file (5.48-r0)
+(36/74) Installing kmod (34.4-r0)
+(37/74) Installing hwdata-pci (0.413-r0)
+(38/74) Installing libpciaccess (0.19-r0)
+(39/74) Installing libdrm (2.4.134-r0)
+(40/74) Installing libdrm-tests (2.4.134-r0)
+(41/74) Installing libffi (3.8.3-r0)
+(42/74) Installing libgcc (15.2.0-r9)
+(43/74) Installing libstdc++ (15.2.0-r9)
+(44/74) Installing libxml2 (2.13.9-r5)
+(45/74) Installing llvm23-libs (23.1.6-r0)
+(46/74) Installing spirv-tools (1.4.357.0-r0)
+(47/74) Installing libxau (1.0.12-r0)
+(48/74) Installing libmd (1.3.0-r0)
+(49/74) Installing libbsd (0.12.2-r0)
+(50/74) Installing libxdmcp (1.1.5-r1)
+(51/74) Installing libxcb (1.17.0-r2)
+(52/74) Installing libx11 (1.8.14-r0)
+(53/74) Installing libelf (0.195-r0)
+(54/74) Installing libexpat (2.11.0-r0)
+(55/74) Installing libxshmfence (1.3.3-r0)
+(56/74) Installing mesa (26.3.2-r0)
+(57/74) Installing mesa-gbm (26.3.2-r0)
+(58/74) Installing openssh-keygen (10.6_p2-r0)
+(59/74) Installing libedit (20260512.3.1-r0)
+(60/74) Installing openssh-client-common (10.6_p2-r0)
+(61/74) Installing openssh-client-default (10.6_p2-r0)
+(62/74) Installing openssh-sftp-server (10.6_p2-r0)
+(63/74) Installing openssh-server-common (10.6_p2-r0)
+  Installing file to etc/ssh/sshd_config.apk-new
+(64/74) Installing openssh-server-common-openrc (10.6_p2-r0)
+(65/74) Installing openssh-server (10.6_p2-r0)
+(66/74) Installing openssh (10.6_p2-r0)
+(67/74) Installing tzdata (2026f-r0)
+(68/74) Installing dbus-libs (1.16.6-r0)
+(69/74) Installing libnl3 (3.12.0-r0)
+(70/74) Installing pcsc-lite-libs (2.5.2-r0)
+(71/74) Installing wpa_supplicant (2.12.2-r0)
+(72/74) Installing wpa_supplicant-openrc (2.12.2-r0)
+(73/74) Installing ifupdown-ng-wifi (0.13.0-r0)
+(74/74) Installing zstd (1.6.0-r1)
+OK: 269.9 MiB in 84 packages
+--- /etc/apk/repositories
+--- integrate official kernel / dtb / modules / firmware (excluding eMMC/NAND miniboot flash images)
+--- integrate official display/media userspace libraries into ONE isolated glibc dir
+--- official udev rules (bash -> sh interpreter adaptation only)
+--- official modules-load lists -> /etc/modules + /etc/modules-load.d
+--- isolated glibc runtime (never touches /lib musl)
+--- complete the two JSON libraries required by official glibc ELFs
+added libcjson1 1.7.15-1 2 files
+added libjsoncpp25 1.9.5-3 2 files
+ffmpeg
+hobot
+ld-linux-aarch64.so.1
+libc.so.6
+libcjson.so.1
+libcjson.so.1.7.15
+libdl.so.2
+libgcc_s.so.1
+libjsoncpp.so.1.9.5
+libjsoncpp.so.25
+libm.so.6
+libnss_dns.so.2
+libnss_files.so.2
+libpthread.so.0
+libresolv.so.2
+librt.so.1
+libstdc++.so.6
+libstdc++.so.6.0.30
+libstdc++.so.6.0.30-gdb.py
+libutil.so.1
+libz.so.1
+libz.so.1.2.11
+--- integrate the dependency-closure runtime (official hobot-dnn + jammy FFmpeg)
+ln: failed to create symbolic link '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/build/rootfs/usr/lib/hbmedia': File exists

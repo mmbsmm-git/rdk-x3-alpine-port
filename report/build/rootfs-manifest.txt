@@ -243,7 +243,7 @@
 11864 lib/modules/4.14.87/kernel/drivers/hid/hid-elo.ko
 1188 usr/share/zoneinfo/Asia/Sakhalin
 11880 lib/modules/4.14.87/kernel/drivers/rtc/rtc-m41t93.ko
-118871 lib/apk/db/installed
+118879 lib/apk/db/installed
 11888 lib/modules/4.14.87/kernel/net/wireless/lib80211.ko
 11904 lib/modules/4.14.87/kernel/drivers/usb/storage/ums-onetouch.ko
 11912 lib/modules/4.14.87/kernel/net/bridge/netfilter/nft_reject_bridge.ko
@@ -1054,7 +1054,6 @@
 2303000 lib/modules/4.14.87/kernel/fs/xfs/xfs.ko
 2305 usr/share/zoneinfo/America/Yakutat
 23072 lib/modules/4.14.87/kernel/drivers/rtc/rtc-m41t80.ko
-231 etc/wpa_supplicant/wpa_supplicant.conf
 23128 lib/modules/4.14.87/kernel/drivers/hid/hid-roccat-koneplus.ko
 23144 lib/modules/4.14.87/kernel/net/sched/cls_u32.ko
 23144 lib/modules/4.14.87/kernel/net/sched/sch_dsmark.ko
@@ -1194,6 +1193,7 @@
 248 usr/share/zoneinfo/America/Paramaribo
 249 etc/profile.d/README
 25 lib/firmware/mp_rtl8723ds_config
+250 etc/apk/repositories
 250 etc/udev/udev.conf
 250 usr/share/zoneinfo/America/Caracas
 25032 lib/modules/4.14.87/kernel/drivers/usb/image/mdc800.ko
@@ -1353,7 +1353,6 @@
 2906 usr/share/zoneinfo/America/Santa_Isabel
 2906 usr/share/zoneinfo/America/Tijuana
 2906 usr/share/zoneinfo/Mexico/BajaNorte
-291 etc/apk/repositories
 29112 lib/modules/4.14.87/kernel/drivers/usb/gadget/function/u_ether.ko
 29136 lib/modules/4.14.87/kernel/drivers/input/joydev.ko
 29184 lib/modules/4.14.87/kernel/net/sched/sch_qfq.ko
@@ -1417,6 +1416,7 @@
 3068 usr/share/zoneinfo/Europe/Gibraltar
 30696 lib/modules/4.14.87/kernel/drivers/scsi/libiscsi_tcp.ko
 30696 lib/modules/4.14.87/kernel/net/can/can-bcm.ko
+307 etc/wpa_supplicant/wpa_supplicant.conf
 307 usr/share/X11/locale/ibm-cp1133/Compose
 307 usr/share/X11/locale/iso8859-5/Compose
 307 usr/share/X11/locale/iso8859-6/Compose
@@ -1489,7 +1489,6 @@
 3325 etc/init.d/hwclock
 3331 etc/terminfo/t/tmux
 333672 opt/glibc/lib/ffmpeg/libopus.so.0
-334 etc/apk/world
 33568 lib/modules/4.14.87/kernel/drivers/net/usb/catc.ko
 337 usr/share/X11/locale/th_TH/XI18N_OBJS
 337 usr/share/zoneinfo/Pacific/Kosrae
@@ -1589,7 +1588,7 @@
 3552 usr/share/zoneinfo/America/New_York
 3552 usr/share/zoneinfo/US/Eastern
 3552 usr/share/zoneinfo/posixrules
-3570 etc/ssh/sshd_config
+3567 etc/ssh/sshd_config
 3576 etc/terminfo/t/terminology
 358 boot/hobot/memory-512m-xiaomi.dtsi
 358 boot/hobot/memory-512m.dtsi
@@ -1632,7 +1631,6 @@
 36912 lib/modules/4.14.87/kernel/drivers/rpmsg/hobot_rpmsg_char.ko
 37136 lib/modules/4.14.87/kernel/net/ipv6/netfilter/ip6_tables.ko
 37168 lib/modules/4.14.87/kernel/drivers/usb/serial/digi_acceleport.ko
-3721 var/log/apk.log
 37296 lib/modules/4.14.87/kernel/net/ipv6/ip6_gre.ko
 375348 lib/firmware/brcm/brcmfmac43430-sdio.bin
 37547 usr/share/drirc.d/00-mesa-defaults.conf
@@ -1656,6 +1654,7 @@
 3844 usr/share/zoneinfo/Asia/Gaza
 38463568 usr/lib/libgallium-26.3.2.so
 38484 lib/modules/4.14.87/modules.order
+385 etc/shadow
 3851 etc/init.d/sysfs
 38528 lib/modules/4.14.87/kernel/drivers/usb/serial/pl2303.ko
 38592 lib/modules/4.14.87/kernel/net/netfilter/nf_nat.ko
@@ -1669,7 +1668,6 @@
 389 etc/conf.d/localmount
 38936 lib/modules/4.14.87/kernel/drivers/net/can/can-dev.ko
 38944 lib/modules/4.14.87/kernel/drivers/soc/hobot/bif_sio/bif_sio.ko
-390 etc/shadow
 3905 etc/init.d/sshd
 39157 boot/hobot/hobot-xj3.dtsi
 392 usr/share/zoneinfo/America/Lima
@@ -1737,6 +1735,7 @@
 42416 lib/modules/4.14.87/kernel/sound/soc/hobot/hobot-i2s-dma.ko
 42432 lib/modules/4.14.87/kernel/net/6lowpan/6lowpan.ko
 4250 etc/terminfo/x/xterm-256color
+4285 var/log/apk.log
 42896 lib/modules/4.14.87/kernel/drivers/media/usb/gspca/gspca_vc032x.ko
 42960 opt/glibc/lib/hobot/libsys_notify.so
 43 etc/logrotate.d/openrc
@@ -1811,7 +1810,7 @@
 4797 usr/bin/findssl.sh
 48 etc/conf.d/rdate
 48 etc/conf.d/wpa_cli
-4806 lib/apk/db/scripts.tar.gz
+4804 lib/apk/db/scripts.tar.gz
 48088 lib/modules/4.14.87/kernel/drivers/usb/serial/ti_usb_3410_5052.ko
 481 usr/libexec/ifupdown-ng/ipv6-ra
 481 usr/share/X11/locale/ja.SJIS/XI18N_OBJS
@@ -1907,6 +1906,7 @@
 54400 lib/modules/4.14.87/kernel/drivers/input/joystick/xpad.ko
 547 etc/profile
 54784 lib/modules/4.14.87/kernel/drivers/usb/usbip/usbip-core.ko
+548 etc/profile.d/99-firstboot-passwd.sh
 54904 lib/modules/4.14.87/kernel/drivers/w1/slaves/w1_ds28e1X.ko
 5504 lib/modules/4.14.87/kernel/net/netfilter/xt_u32.ko
 5509 usr/share/X11/locale/vi_VN.tcvn/Compose
@@ -2002,6 +2002,7 @@
 59688 lib/modules/4.14.87/kernel/drivers/net/usb/cdc_ncm.ko
 598 usr/share/zoneinfo/Pacific/Apia
 5992 lib/modules/4.14.87/kernel/drivers/hid/hid-ezkey.ko
+600 etc/apk/world
 6000 lib/modules/4.14.87/kernel/drivers/leds/trigger/ledtrig-camera.ko
 60000 lib/modules/4.14.87/kernel/drivers/net/usb/smsc95xx.ko
 60048 opt/glibc/lib/hobot/libhbpkg.so
