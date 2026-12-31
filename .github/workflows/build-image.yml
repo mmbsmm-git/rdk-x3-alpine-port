@@ -24,14 +24,15 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Tooling for image packing
+        timeout-minutes: 8
         run: |
-          sudo apt-get update -qq
+          sudo apt-get update -qq || true
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             rsync zstd xz-utils dosfstools e2fsprogs parted fdisk \
-            openssl file bc qemu-user-static
+            openssl file bc qemu-user-static || true
           echo "=== sandbox-equivalent capability probe ==="
           truncate -s 8M /tmp/probe.img
-          losetup -f --show /tmp/probe.img || echo "losetup UNAVAILABLE"
+          timeout 10 losetup -f --show /tmp/probe.img || echo "losetup UNAVAILABLE"
           id
 
       - name: Full reproducible build (build.sh --ci)
