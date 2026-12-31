@@ -1,0 +1,5 @@
+http://archive.d-robotics.cc/downloads/miniboot/ -> report/official-index/d8b0449e
+http://archive.d-robotics.cc/samplefs/samplefs_desktop/jammy/samplefs_desktop_jammy_latest.txt -> report/official-index/266de6cc
+http://archive.d-robotics.cc/samplefs/samplefs_server/jammy/samplefs_server_jammy_latest.txt -> report/official-index/bd7039b3
+http://archive.d-robotics.cc/downloads/ -> report/official-index/a053ea87
+http://archive.d-robotics.cc/toolchain/ -> report/official-index/fe204dbc
