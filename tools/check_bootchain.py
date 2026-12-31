@@ -22,7 +22,7 @@ def read(p):
 cmd = read(os.path.join(R, "boot/boot.cmd")) or read(os.path.join(R, "boot/boot.scr"))
 report["boot_cmd_bytes"] = len(cmd)
 image = re.search(r'imagefile\s*=\s*"([^"]+)"', cmd)
-fdt = re.search(r'fdtfile\s*=\s*([^\s;]+)', cmd)
+fdt = re.search(r'(?:setenv\s+)?fdtfile\s*[= ]\s*"?([^\s;"]+)', cmd)
 bootargs = re.search(r'setenv\s+bootargs\s+"([^"]+)"', cmd)
 report["official_boot_facts"] = {"imagefile": image.group(1) if image else None,
                                   "fdtfile": fdt.group(1) if fdt else None,
@@ -42,24 +42,37 @@ else:
     report["checks"]["fdtfile_is_uboot_variable"] = True
     report["warnings"].append("fdtfile comes from U-Boot environment (prefix/fdtfile/devnum/devplist); confirm on board")
 
-if bootargs:
-    ba = bootargs.group(1)
-    report["checks"]["console_baud"] = "921600" if "921600" in ba else None
-    report["checks"]["rootfstype_ext4"] = "rootfstype=ext4" in ba
-    if "mtdparts=" in ba:
-        report["warnings"].append("bootargs contains mtdparts=hr_nand.0:... (kernel cmdline only, no flashing); confirm effect on on-board NAND")
-    if "video=hobot:x3sdb-hdmi" not in ba:
-        report["errors"].append("unexpected video= parameter")
-    if "console=ttyS0,921600" not in ba:
-        report["errors"].append("serial console mismatch")
+# boot.cmd interpolates ${rootfs_args} / ${flash_partitions}, so verify the
+# WHOLE script rather than only the literal setenv bootargs string.
+report["checks"]["console_baud"] = "921600" if "921600" in cmd else None
+report["checks"]["rootfstype_ext4"] = "rootfstype=ext4" in cmd
+report["checks"]["video_hobot_x3sdb_hdmi"] = "video=hobot:x3sdb-hdmi" in cmd
+report["checks"]["serial_console"] = "console=ttyS0,921600" in cmd
+if "mtdparts=" in cmd:
+    report["warnings"].append("bootargs contains mtdparts=hr_nand.0:... (kernel cmdline only, no flashing); confirm effect on on-board NAND")
+for k in ("rootfstype_ext4", "video_hobot_x3sdb_hdmi", "serial_console"):
+    if not report["checks"][k]: report["errors"].append("boot.cmd missing expected fact: " + k)
+if bootargs and "${" in bootargs.group(1):
+    report["warnings"].append("bootargs uses U-Boot variables (rootfs_args/flash_partitions); resolve from board environment")
 
-# Safety: no flashing/miniboot payloads in delivered boot assets.
+# Safety: detect flashing PAYLOADS / scripts, not ordinary system utilities.
+# Alpine's /usr/sbin/nandwrite and /usr/sbin/flash_erase are generic mtd tools;
+# their mere presence is not flashing logic. What must never be shipped:
+# miniboot firmware, disk_nand images, U-Boot images, or scripts that invoke them.
+BAD_NAMES = ("miniboot", "disk_nand", "uboot.img", "u-boot.img", "emmc_burn", "flashall")
 bad = []
 for d, _, fs in os.walk(R):
     for f in fs:
         low = f.lower()
-        if any(k in low for k in ("miniboot", "disk_nand", "nandwrite", "uboot.img", "u-boot.img", "flash_erase")):
+        if any(k in low for k in BAD_NAMES):
             bad.append(os.path.join(d, f))
+for script_dir in ("etc/init.d", "etc/local.d", "etc/profile.d", "usr/local/bin", "usr/local/sbin"):
+    q = os.path.join(R, script_dir)
+    if not os.path.isdir(q): continue
+    for f in os.listdir(q):
+        text = read(os.path.join(q, f))
+        if re.search(r'\b(nandwrite|flash_erase|mmcblk0boot|disk_nand|miniboot)\b', text):
+            bad.append(os.path.join(q, f) + " (references flashing command)")
 report["checks"]["flashing_payloads"] = bad
 if bad: report["errors"].append("eMMC/NAND flashing payload present: " + ", ".join(bad[:5]))
 
