@@ -3,7 +3,7 @@ Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disklabel type: dos
-Disk identifier: 0x3d202899
+Disk identifier: 0x5c21c16c
 
 Device                                                                               Boot  Start     End Sectors  Size Id Type
 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img1        8192  532479  524288  256M  c W95 FAT32 (LBA)
