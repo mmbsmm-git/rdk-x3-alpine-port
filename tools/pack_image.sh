@@ -38,8 +38,11 @@ cleanup() {
 trap cleanup EXIT
 mkfs.vfat -n CONFIG -F 32 -s 4 "${LOOP}p1"
 mkfs.ext4 -q -F -L rootfs -O '^64bit,^huge_file' "${LOOP}p2"
-mkdir -p "$MNT/boot/config"
+mkdir -p "$MNT"
 mount "${LOOP}p2" "$MNT" -t ext4
+# After mounting p2 the original directory content is hidden: create the
+# nested mount point on the NEW filesystem before mounting p1.
+mkdir -p "$MNT/boot/config"
 mount "${LOOP}p1" "$MNT/boot/config" -t vfat
 rsync -aHAXx --exclude /boot/config "$R/" "$MNT/"
 if [ -d "$HERE/config" ]; then rsync -rtx "$HERE/config/" "$MNT/boot/config/"; fi
