@@ -43,7 +43,9 @@ def main():
     for base, _, fs in os.walk(root):
         for f in fs:
             p = os.path.join(base, f)
-            files.append({"path": os.path.relpath(p, root), "size": os.path.getsize(p)})
+            files.append({"path": os.path.relpath(p, root),
+                          "size": os.lstat(p).st_size,
+                          "link": os.path.islink(p)})
 
     conf = next((f for f in files if f['path'].endswith('config-lts') or '/config' in f['path']), None)
     cfg = {}
