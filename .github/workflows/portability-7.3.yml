@@ -1,0 +1,39 @@
+name: portability-7.3
+# Empirical first step of the 4.14.87 hobot BSP -> Alpine linux 7.3 port.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain official 4.14.87 BSP source and exact Alpine 7.3 kernel tree
+        run: |
+          mkdir -p bsp
+          git clone --depth 1 https://github.com/D-Robotics/kernel.git bsp/kernel-4.14
+          echo "=== official kernel version ==="
+          head -6 bsp/kernel-4.14/Makefile
+          curl -fsSL --retry 4 -m 900 -o bsp/linux-7.3.tar.xz \
+            https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
+          ls -lh bsp/linux-7.3.tar.xz
+          mkdir -p bsp/linux-7.3
+          tar -xf bsp/linux-7.3.tar.xz -C bsp/linux-7.3 --strip-components=1
+          head -6 bsp/linux-7.3/Makefile
+          curl -fsSL --retry 3 -o report/alpine-lts.aarch64.config \
+            https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/linux-lts/lts.aarch64.config
+      - name: Portability scan (headers, kernel APIs, ION ABI)
+        run: |
+          python3 tools/portability_scan.py
+          echo "=== SUMMARY ==="
+          head -60 report/PORTABILITY_7.3.md
+      - name: Commit scan report
+        if: always()
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add -f report/portability_scan.json report/PORTABILITY_7.3.md \
+            report/alpine-lts.aarch64.config || true
+          git add tools/portability_scan.py .github/workflows/portability-7.3.yml || true
+          git diff --cached --quiet || { git commit -m "portability: empirical 4.14 hobot BSP vs Alpine 7.3 kernel scan"; git push; }
