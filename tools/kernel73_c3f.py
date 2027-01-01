@@ -21,7 +21,9 @@ s = open(p, errors='replace').read()
 if "-march=armv8-a+crc" in s:
     log.append({"file": "bsp/linux-7.3/Makefile", "op": "crc flag", "applied": False})
 else:
-    marker = "KBUILD_CPPFLAGS += $(ARCH_CPPFLAGS) $(KCPPFLAGS)"
+    # v7.3 Makefile:1231 uses `KBUILD_CPPFLAGS += $(KCPPFLAGS)` (the 4.14
+    # ARCH_CPPFLAGS variable is gone). Append the official flag there.
+    marker = "KBUILD_CPPFLAGS += $(KCPPFLAGS)"
     assert marker in s, "KBUILD_CPPFLAGS line not found in 7.3 Makefile"
     s = s.replace(marker, marker + " -march=armv8-a+crc", 1)
     open(p, 'w').write(s)
