@@ -1,0 +1,28 @@
+{
+  "stage": "C2h: strncpy header + ported official parse_daifmt",
+  "evidence": [
+    {
+      "issue": "strncpy implicit in dmc-clk.c",
+      "fix": "#include <linux/string.h> in the file",
+      "evidence": "v7.3 include/linux/string.h still exports strncpy; kernel says 'include <string.h>'"
+    },
+    {
+      "issue": "snd_soc_of_parse_daifmt removed in 7.3",
+      "fix": "port official 4.14 sound/soc/soc-core.c:4077 impl subset to local compat header",
+      "evidence": "7.3 include/sound/soc.h and sound/soc/soc-core.c have no parse_daifmt; v7.3 include/sound/soc-dai.h:112-148 carries NB/IF + CBC/CBP constants; of_property_read_string/of_property_read_bool still exist"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/clk/hobot/dmc-clk.c",
+      "op": "include linux/string.h",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/Makefile",
+      "op": "asoc compat ccflags-y",
+      "applied": true
+    }
+  ],
+  "caveat": "parse_daifmt is a documented subset of the official 4.14 implementation; master-phandle outputs not used by official call sites; remaining 18 errors are the ASoC platform/codec -> component structural migration"
+}

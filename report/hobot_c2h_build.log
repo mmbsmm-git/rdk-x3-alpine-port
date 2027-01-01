@@ -1,0 +1,333 @@
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+#
+# No change to .config
+#
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+OLDDEFCONFIG_EXIT=0
+--- TARGET drivers/soc/hobot/bpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bpu
+--- TARGET drivers/soc/hobot/bif_lite
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bif_lite
+--- TARGET drivers/media/platform/hobot/vpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/vpu/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu
+--- TARGET drivers/media/platform/hobot/jpg
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/jpg/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg
+--- TARGET drivers/media/platform/hobot/ipu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/ipu
+--- TARGET drivers/clk/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC      drivers/clk/hobot/dmc-clk.o
+drivers/clk/hobot/dmc-clk.c:90:6: warning: no previous prototype for ‘dmc_lock’ [-Wmissing-prototypes]
+   90 | void dmc_lock(void)
+      |      ^~~~~~~~
+drivers/clk/hobot/dmc-clk.c:96:6: warning: no previous prototype for ‘dmc_unlock’ [-Wmissing-prototypes]
+   96 | void dmc_unlock(void)
+      |      ^~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:239:6: warning: no previous prototype for ‘register_cr5_send_ipi_func’ [-Wmissing-prototypes]
+  239 | void register_cr5_send_ipi_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:246:6: warning: no previous prototype for ‘register_cr5_start_func’ [-Wmissing-prototypes]
+  246 | void register_cr5_start_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:253:6: warning: no previous prototype for ‘register_cr5_stop_func’ [-Wmissing-prototypes]
+  253 | void register_cr5_stop_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:261:6: warning: no previous prototype for ‘register_cr5_get_msginfo_base’ [-Wmissing-prototypes]
+  261 | void register_cr5_get_msginfo_base(CR5_GET_BASE_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘get_invoke_func’:
+drivers/clk/hobot/dmc-clk.c:355:9: error: implicit declaration of function ‘strncpy’ [-Werror=implicit-function-declaration]
+  355 |         strncpy(ddr_method, method, sizeof(ddr_method));
+      |         ^~~~~~~
+drivers/clk/hobot/dmc-clk.c:40:1: note: include ‘<string.h>’ or provide a declaration of ‘strncpy’
+   39 | #include "common.h"
+  +++ |+#include <string.h>
+   40 | #include <linux/string.h>
+drivers/clk/hobot/dmc-clk.c:355:9: warning: incompatible implicit declaration of built-in function ‘strncpy’ [-Wbuiltin-declaration-mismatch]
+  355 |         strncpy(ddr_method, method, sizeof(ddr_method));
+      |         ^~~~~~~
+drivers/clk/hobot/dmc-clk.c:355:9: note: include ‘<string.h>’ or provide a declaration of ‘strncpy’
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:371:5: warning: no previous prototype for ‘dmc_clk_set_method’ [-Wmissing-prototypes]
+  371 | int dmc_clk_set_method(char *method)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_clk_set_method’:
+drivers/clk/hobot/dmc-clk.c:394:9: warning: incompatible implicit declaration of built-in function ‘strncpy’ [-Wbuiltin-declaration-mismatch]
+  394 |         strncpy(ddr_method, method, sizeof(ddr_method));
+      |         ^~~~~~~
+drivers/clk/hobot/dmc-clk.c:394:9: note: include ‘<string.h>’ or provide a declaration of ‘strncpy’
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:401:7: warning: no previous prototype for ‘dmc_clk_get_method’ [-Wmissing-prototypes]
+  401 | char *dmc_clk_get_method(void)
+      |       ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_set_rate’:
+drivers/clk/hobot/dmc-clk.c:471:14: warning: unused variable ‘buf’ [-Wunused-variable]
+  471 |         char buf[DEVFREQ_NAME_LEN] = {0};
+      |              ^~~
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:549:15: warning: no previous prototype for ‘hobot_dmc_cur_rate’ [-Wmissing-prototypes]
+  549 | unsigned long hobot_dmc_cur_rate(void)
+      |               ^~~~~~~~~~~~~~~~~~
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./arch/arm64/include/asm/pgtable.h:8,
+                 from ./include/linux/pgtable.h:6,
+                 from ./arch/arm64/include/asm/io.h:12,
+                 from ./include/linux/io.h:12,
+                 from ././drivers/clk/hobot/clk_73_compat.h:5,
+                 from <command-line>:
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_recalc_rate’:
+drivers/clk/hobot/dmc-clk.c:579:16: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘long unsigned int’ [-Wformat=]
+  579 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  580 |                 parent_rate, dclk->rate, cur_ddr_rate, res.a1);
+      |                                                        ~~~~~~
+      |                                                           |
+      |                                                           long unsigned int
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+drivers/clk/hobot/dmc-clk.c:579:9: note: in expansion of macro ‘printk’
+  579 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |         ^~~~~~
+drivers/clk/hobot/dmc-clk.c:579:78: note: format string is defined here
+  579 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |                                                                             ~^
+      |                                                                              |
+      |                                                                              int
+      |                                                                             %ld
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/dmc-clk.o] Error 1
+make[5]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/clk/hobot] Error 2
+make[4]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/clk] Error 2
+make[3]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/clk/hobot/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/clk/hobot/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=drivers/clk/hobot
+--- TARGET drivers/net/ethernet/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/net/ethernet/hobot
+--- TARGET sound/soc/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC [M]  sound/soc/hobot/hobot-cpudai.o
+sound/soc/hobot/hobot-cpudai.c: In function ‘i2s_trigger’:
+sound/soc/hobot/hobot-cpudai.c:611:25: warning: suggest braces around empty body in an ‘if’ statement [-Wempty-body]
+  611 |                         ;
+      |                         ^
+sound/soc/hobot/hobot-cpudai.c: At top level:
+sound/soc/hobot/hobot-cpudai.c:1005:5: warning: no previous prototype for ‘hobot_i2s_suspend’ [-Wmissing-prototypes]
+ 1005 | int hobot_i2s_suspend(struct device *dev) {
+      |     ^~~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-cpudai.c:1035:5: warning: no previous prototype for ‘hobot_i2s_resume’ [-Wmissing-prototypes]
+ 1035 | int hobot_i2s_resume(struct device *dev) {
+      |     ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-cpudai.c: In function ‘hobot_i2s_resume’:
+sound/soc/hobot/hobot-cpudai.c:1036:13: warning: unused variable ‘ret’ [-Wunused-variable]
+ 1036 |         int ret;
+      |             ^~~
+At top level:
+sound/soc/hobot/hobot-cpudai.c:671:13: warning: ‘hobot_i2s_dai_remove’ defined but not used [-Wunused-function]
+  671 | static void hobot_i2s_dai_remove(struct snd_soc_dai *dai)
+      |             ^~~~~~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-cpudai.c:659:12: warning: ‘hobot_i2s_dai_probe’ defined but not used [-Wunused-function]
+  659 | static int hobot_i2s_dai_probe(struct snd_soc_dai *dai)
+      |            ^~~~~~~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/dummy-cpudai.o
+sound/soc/hobot/dummy-cpudai.c:42:13: warning: ‘hobot_dummy_i2s_dai_remove’ defined but not used [-Wunused-function]
+   42 | static void hobot_dummy_i2s_dai_remove(struct snd_soc_dai *dai)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+sound/soc/hobot/dummy-cpudai.c:37:12: warning: ‘hobot_dummy_i2s_dai_probe’ defined but not used [-Wunused-function]
+   37 | static int hobot_dummy_i2s_dai_probe(struct snd_soc_dai *dai)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-i2s-dma.o
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘hobot_copy_usr’:
+sound/soc/hobot/hobot-i2s-dma.c:270:36: error: ‘struct snd_pcm_substream’ has no member named ‘buf’
+  270 |         xfer_off = (buf - substream->buf) / dma_ctrl->periodsz;
+      |                                    ^~
+In file included from ./include/sound/soc.h:1405,
+                 from ././sound/soc/hobot/asoc_73_compat.h:10,
+                 from <command-line>:
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘hobot_dai_get_dma_data’:
+sound/soc/hobot/hobot-i2s-dma.c:310:52: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+  310 |         return snd_soc_dai_get_dma_data(soc_runtime->cpu_dai, substream);
+      |                                                    ^~
+./include/sound/soc-dai.h:517:74: note: in definition of macro ‘snd_soc_dai_get_dma_data’
+  517 | #define snd_soc_dai_get_dma_data(dai, ss)       snd_soc_dai_dma_data_get(dai, ss->stream)
+      |                                                                          ^~~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_hw_params’:
+sound/soc/hobot/hobot-i2s-dma.c:434:17: error: implicit declaration of function ‘snd_soc_platform_get_drvdata’; did you mean ‘snd_soc_card_get_drvdata’? [-Werror=implicit-function-declaration]
+  434 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 snd_soc_card_get_drvdata
+sound/soc/hobot/hobot-i2s-dma.c:434:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  434 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_prepare’:
+sound/soc/hobot/hobot-i2s-dma.c:527:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  527 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_trigger’:
+sound/soc/hobot/hobot-i2s-dma.c:597:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  597 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_open’:
+sound/soc/hobot/hobot-i2s-dma.c:957:68: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+  957 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(soc_runtime->cpu_dai);
+      |                                                                    ^~
+sound/soc/hobot/hobot-i2s-dma.c:959:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  959 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_close’:
+sound/soc/hobot/hobot-i2s-dma.c:1052:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+ 1052 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1101:10: error: ‘struct snd_pcm_ops’ has no member named ‘copy_user’
+ 1101 |         .copy_user = hobot_copy_usr,
+      |          ^~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1101:22: error: initialization of ‘int (*)(struct snd_pcm_substream *, int)’ from incompatible pointer type ‘int (*)(struct snd_pcm_substream *, int,  long unsigned int,  void *, long unsigned int)’ [-Werror=incompatible-pointer-types]
+ 1101 |         .copy_user = hobot_copy_usr,
+      |                      ^~~~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1101:22: note: (near initialization for ‘i2sidma_ops.trigger’)
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_new’:
+sound/soc/hobot/hobot-i2s-dma.c:1179:58: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+ 1179 |                 (struct idma_info_s *)dev_get_drvdata(rtd->platform->dev);
+      |                                                          ^~
+sound/soc/hobot/hobot-i2s-dma.c: At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1189:39: error: array type has incomplete element type ‘struct snd_soc_platform_driver’
+ 1189 | static struct snd_soc_platform_driver asoc_i2sidma_platform[10] = {
+      |                                       ^~~~~~~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘asoc_i2sidma_platform_probe’:
+sound/soc/hobot/hobot-i2s-dma.c:1329:16: error: implicit declaration of function ‘devm_snd_soc_register_platform’; did you mean ‘devm_snd_soc_register_card’? [-Werror=implicit-function-declaration]
+ 1329 |         ret =  devm_snd_soc_register_platform(&pdev->dev,
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                devm_snd_soc_register_card
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘asoc_i2sidma_platform_remove’:
+sound/soc/hobot/hobot-i2s-dma.c:1353:9: error: implicit declaration of function ‘snd_soc_unregister_platform’; did you mean ‘snd_soc_unregister_card’? [-Werror=implicit-function-declaration]
+ 1353 |         snd_soc_unregister_platform(&pdev->dev);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         snd_soc_unregister_card
+At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1189:39: warning: ‘asoc_i2sidma_platform’ defined but not used [-Wunused-variable]
+ 1189 | static struct snd_soc_platform_driver asoc_i2sidma_platform[10] = {
+      |                                       ^~~~~~~~~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-i2s-dma.o] Error 1
+  CC [M]  sound/soc/hobot/hobot_codec.o
+sound/soc/hobot/hobot_codec.c: In function ‘hobot_codec_probe’:
+sound/soc/hobot/hobot_codec.c:132:15: error: implicit declaration of function ‘snd_soc_register_codec’; did you mean ‘snd_soc_register_dai’? [-Werror=implicit-function-declaration]
+  132 |         ret = snd_soc_register_codec(&pdev->dev, &soc_dummy_codec,
+      |               ^~~~~~~~~~~~~~~~~~~~~~
+      |               snd_soc_register_dai
+sound/soc/hobot/hobot_codec.c: In function ‘hobot_codec_remove’:
+sound/soc/hobot/hobot_codec.c:140:9: error: implicit declaration of function ‘snd_soc_unregister_codec’; did you mean ‘snd_soc_unregister_dai’? [-Werror=implicit-function-declaration]
+  140 |         snd_soc_unregister_codec(&pdev->dev);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+      |         snd_soc_unregister_dai
+sound/soc/hobot/hobot_codec.c: At top level:
+sound/soc/hobot/hobot_codec.c:127:42: error: storage size of ‘soc_dummy_codec’ isn’t known
+  127 | static const struct snd_soc_codec_driver soc_dummy_codec;
+      |                                          ^~~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot_codec.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-1977.o
+sound/soc/hobot/hobot-snd-1977.c:244:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  244 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-snd-102.o
+sound/soc/hobot/hobot-snd-102.c:224:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  224 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-snd-dummy.o
+sound/soc/hobot/hobot-snd-dummy.c:230:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  230 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-snd-101.o
+sound/soc/hobot/hobot-snd-101.c:258:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  258 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-snd-96.o
+sound/soc/hobot/hobot-snd-96.c:263:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  263 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-snd-7210.o
+sound/soc/hobot/hobot-snd-7210.c:263:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  263 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+  CC [M]  sound/soc/hobot/hobot-snd-wm8960.o
+sound/soc/hobot/hobot-snd-wm8960.c:259:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  259 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+make[5]: Target 'sound/soc/hobot/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: sound/soc/hobot] Error 2
+make[4]: Target 'sound/soc/hobot/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: sound/soc] Error 2
+make[3]: Target 'sound/soc/hobot/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: sound] Error 2
+make[2]: Target 'sound/soc/hobot/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'sound/soc/hobot/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'sound/soc/hobot/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=sound/soc/hobot
+=== produced objects ===
+bsp/linux-7.3/drivers/clk/hobot/cnn-clk-x3.o 114928
+bsp/linux-7.3/drivers/clk/hobot/common.o 83104
+bsp/linux-7.3/drivers/clk/hobot/cpu-clk-x3.o 117728
+bsp/linux-7.3/drivers/clk/hobot/div-comm.o 13536
+bsp/linux-7.3/drivers/clk/hobot/div-gate.o 157040
+bsp/linux-7.3/drivers/clk/hobot/divider.o 114504
+bsp/linux-7.3/drivers/clk/hobot/endiv.o 169464
+bsp/linux-7.3/drivers/clk/hobot/fixed-clk.o 99600
+bsp/linux-7.3/drivers/clk/hobot/fixed-factor.o 111536
+bsp/linux-7.3/drivers/clk/hobot/fracpll.o 143864
+bsp/linux-7.3/drivers/clk/hobot/gate.o 138248
+bsp/linux-7.3/drivers/clk/hobot/gpio.o 125240
+bsp/linux-7.3/drivers/clk/hobot/laintpll.o 187024
+bsp/linux-7.3/drivers/clk/hobot/mux.o 116464
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_dev_ipu.o 1352944
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_ipu.o 1574816
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.o 226984
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_dev_sd.o 497344
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_dev_spi.o 475072
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_lite.o 185272
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_platform.o 25336
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/hbipc_lite.o 232456
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_ctrl.o 322360
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_debug.o 239096
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_drv.o 484744
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_framework.o 1663672
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_prio.o 217712
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_sched.o 201576
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_stat.o 216880
+bsp/linux-7.3/sound/soc/hobot/dummy-cpudai.o 250968
+bsp/linux-7.3/sound/soc/hobot/hobot-cpudai.o 439984
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-101.o 295416
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-102.o 292712
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-1977.o 293512
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-7210.o 295168
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-96.o 295144
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-dummy.o 292792
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-wm8960.o 295664
