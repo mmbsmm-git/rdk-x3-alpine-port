@@ -1,0 +1,52 @@
+{
+  "stage": "C3: official hobot DTS -> Linux 7.3 wiring",
+  "evidence": [
+    "v7.3 arch/arm64/boot/dts/Makefile:2-42 subdir-y += <vendor>",
+    "official dts include <dt-bindings/soc/hobot,boot-mode.h>",
+    "official 4.14 arch/arm64/boot/dts/hobot/Makefile dtb-$(CONFIG_HOBOT_XJ3)"
+  ],
+  "operations": [
+    {
+      "file": "include/dt-bindings/clk/hobot-clk.h",
+      "op": "copy official dt-bindings header",
+      "applied": true,
+      "bytes": 1609
+    },
+    {
+      "file": "include/dt-bindings/pinctrl/hobot-xj3.h",
+      "op": "copy official dt-bindings header",
+      "applied": true,
+      "bytes": 2448
+    },
+    {
+      "file": "include/dt-bindings/soc/hobot,boot-mode.h",
+      "op": "copy official dt-bindings header",
+      "applied": true,
+      "bytes": 770
+    },
+    {
+      "file": "arch/arm64/boot/dts/Makefile",
+      "op": "subdir-y += hobot",
+      "applied": true
+    },
+    {
+      "file": "arch/arm64/boot/dts/hobot/Makefile",
+      "op": "trim dtb-y to vendored dts files",
+      "kept": [
+        "hobot-xj3-fpga.dtb",
+        "hobot-xj3-fpga-haps.dtb",
+        "hobot-x3-dvb.dtb",
+        "hobot-j3-dvb.dtb",
+        "hobot-xj3-cvb.dtb",
+        "hobot-x3-sdb.dtb",
+        "hobot-x3-sdb_v4.dtb",
+        "hobot-x3-pi.dtb",
+        "hobot-x3-pi_v2_1.dtb",
+        "hobot-x3-cm.dtb"
+      ],
+      "dropped": 18,
+      "applied": true
+    }
+  ],
+  "caveat": "dts compiled by 7.3 dtc; binding/runtime compatibility unverified on hardware"
+}
