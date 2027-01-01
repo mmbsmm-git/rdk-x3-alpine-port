@@ -1,0 +1,56 @@
+name: hobot-c2
+# C stage 2 step 1: attach official 4.14.87 hobot driver sub-trees to the
+# exact Linux 7.3 tree and take the first real cross-compile error inventory.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          echo "=== runner tools ==="
+          for t in aarch64-linux-gnu-gcc gcc make bc bison flex python3; do
+            printf '%-26s' "$t"; command -v "$t" || echo MISSING
+          done
+          if ! command -v aarch64-linux-gnu-gcc >/dev/null; then
+            timeout 240 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+              --no-install-recommends gcc-aarch64-linux-gnu || true
+          fi
+          aarch64-linux-gnu-gcc --version | head -1
+      - name: Obtain official 4.14.87 BSP source + exact Alpine 7.3 tree
+        run: |
+          mkdir -p bsp
+          git clone --depth 1 https://github.com/D-Robotics/kernel.git bsp/kernel-4.14
+          curl -fsSL --retry 4 -m 900 -o bsp/linux-7.3.tar.xz \
+            https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
+          mkdir -p bsp/linux-7.3
+          tar -xf bsp/linux-7.3.tar.xz -C bsp/linux-7.3 --strip-components=1
+          curl -fsSL --retry 3 -o report/alpine-lts.aarch64.config \
+            https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/linux-lts/lts.aarch64.config
+      - name: Base config + ION graft (reuse proven stage-1 wiring)
+        run: bash tools/ion_stage1.sh > report/c2_graft.log 2>&1 || true
+      - name: C2 wiring of official hobot sub-trees
+        run: python3 tools/hobot_c2_wire.py
+      - name: Kconfig parse + representative real compile
+        run: |
+          bash tools/hobot_c2_build.sh || true
+          python3 tools/hobot_c2_report.py || true
+          echo "=== C2 REPORT ==="; cat report/C2_HOBOT.md || true
+          echo "=== LOG TAIL ==="; tail -60 report/hobot_c2_build.log || true
+      - name: Commit C2 results
+        if: always()
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          for f in report/C2_HOBOT.md report/c2_wiring.json report/c2_build_result.json \
+                   report/hobot_c2_build.log report/c2_graft.log; do
+            [ -f "$f" ] && git add -f "$f" || true
+          done
+          git add tools/hobot_c2_wire.py tools/hobot_c2_build.sh tools/hobot_c2_report.py \
+            .github/workflows/hobot-c2.yml || true
+          git diff --cached --quiet || { git commit -m "portability C2: wire official hobot BSP into Alpine 7.3 kernel"; git push; }
