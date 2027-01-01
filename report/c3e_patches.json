@@ -1,0 +1,59 @@
+{
+  "stage": "C3e: final error closure (real 7.3 API ports)",
+  "evidence": [
+    {
+      "issue": "gpio_direction_output macro clashed with 7.3 legacy GPIO inline",
+      "fix": "drop no-op shims, include <linux/gpio/legacy.h> (REAL 7.3 API)",
+      "evidence": "v7.3 include/linux/gpio/legacy.h:57 defines gpio_direction_output; drivers/gpio/Kconfig:6 GPIOLIB_LEGACY def_bool y"
+    },
+    {
+      "issue": "of_property_read_bool(..., 0) stray arg from C3c greedy regex",
+      "fix": "restore 2-arg call; devfreq_get_devfreq_by_phandle(dev,\"devfreq\",0)",
+      "evidence": "v7.3 include/linux/of.h:316 (2 args); include/linux/devfreq.h:279-280 (3 args)"
+    },
+    {
+      "issue": "getnstimeofday removed",
+      "fix": "compat inline over ktime_get_real_ts64(struct timespec64 *)",
+      "evidence": "v7.3 include/linux/timekeeping.h:44; official 4.14 get_time_sub() uses struct timespec"
+    },
+    {
+      "issue": "register_sched_logger / unregister_sched_logger missing (official 4.14 hook)",
+      "fix": "REAL PORT: hook into 7.3 kernel/sched/core.c context_switch() with static key, declare in include/linux/sched/debug.h, EXPORT_SYMBOL_GPL",
+      "evidence": "official 4.14 arch/arm64/kernel/process.c:62-83 (DEFINE_STATIC_KEY_FALSE, log_cb, EXPORT_SYMBOL_GPL) and :383-388 (call site in __switch_to); v7.3 kernel/sched/core.c:5474 context_switch(); official 4.14 include/linux/sched/debug.h:54-55 declarations"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/soc/hobot/hobot_73_compat.h",
+      "op": "GPIO shims -> real 7.3 linux/gpio/legacy.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "of_property_read_bool 2 args + devfreq phandle 3 args",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/hobot_global_73_compat.h",
+      "op": "getnstimeofday compat",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/hobot_global_73_compat.h",
+      "op": "getnstimeofday compat",
+      "applied": true
+    },
+    {
+      "file": "include/linux/sched/debug.h",
+      "op": "declare sched_logger hooks",
+      "applied": true
+    },
+    {
+      "file": "kernel/sched/core.c",
+      "op": "port sched_logger hook into 7.3 context_switch",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [],
+  "caveat": "compile-level only; sched_logger callback semantics need runtime check"
+}

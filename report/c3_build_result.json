@@ -2,35 +2,11 @@
   "stage": "C3: full-tree Linux 7.3 build with ported hobot BSP",
   "olddefconfig": "OLDDEFCONFIG_EXIT=0",
   "build": "BUILD_EXIT=2",
-  "compile_error_lines": 8,
-  "categories": {
-    "type_or_signature_change": 2,
-    "undeclared_or_implicit": 3,
-    "symbol_or_linkage": 3
-  },
-  "category_samples": {
-    "type_or_signature_change": [
-      "drivers/soc/hobot/performance/devfreq-qos.c:99:30: error: too many arguments to function \u2018of_property_read_bool\u2019",
-      "drivers/soc/hobot/performance/devfreq-qos.c:99:30: error: too many arguments to function \u2018of_property_read_bool\u2019"
-    ],
-    "undeclared_or_implicit": [
-      "drivers/soc/hobot/debug/hobot_sched_logger.c:250:9: error: implicit declaration of function \u2018register_sched_logger\u2019; did you mean \u2018stop_sched_logger\u2019? [-Werror=implicit-function-declaration]",
-      "drivers/soc/hobot/debug/hobot_sched_logger.c:265:9: error: implicit declaration of function \u2018unregister_sched_logger\u2019; did you mean \u2018stop_sched_logger\u2019? [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/sif/hobot_dev_sif.c:814:9: error: implicit declaration of function \u2018getnstimeofday\u2019; did you mean \u2018do_gettimeofday\u2019? [-Werror=implicit-function-declaration]"
-    ],
-    "symbol_or_linkage": [
-      "././drivers/soc/hobot/bifsd/../hobot_73_compat.h:33:37: error: redefinition of \u2018hobot_gpio_direction_output\u2019",
-      "././drivers/soc/hobot/bif_base/../hobot_73_compat.h:33:37: error: redefinition of \u2018hobot_gpio_direction_output\u2019",
-      "././drivers/soc/hobot/sscg/../hobot_73_compat.h:33:37: error: redefinition of \u2018hobot_gpio_direction_output\u2019"
-    ]
-  },
-  "errors_per_file": {
-    "hobot_73_compat.h": 3,
-    "devfreq-qos.c": 2,
-    "hobot_sched_logger.c": 2,
-    "hobot_dev_sif.c": 1
-  },
-  "hobot_objects": 141,
+  "compile_error_lines": 0,
+  "categories": {},
+  "category_samples": {},
+  "errors_per_file": {},
+  "hobot_objects": 149,
   "artefacts": [
     "MISS bsp/linux-7.3/arch/arm64/boot/Image",
     "MISS bsp/linux-7.3/vmlinux",
