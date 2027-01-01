@@ -58,23 +58,23 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   SYNC    include/config/auto.conf.cmd
   UPD     arch/arm64/include/generated/uapi/asm/kvm_para.h
   UPD     arch/arm64/include/generated/uapi/asm/errno.h
-  UPD     include/generated/uapi/linux/version.h
   UPD     arch/arm64/include/generated/uapi/asm/ioctl.h
-  UPD     include/config/kernel.release
   UPD     arch/arm64/include/generated/uapi/asm/ioctls.h
+  UPD     arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  UPD     include/config/kernel.release
+  UPD     arch/arm64/include/generated/uapi/asm/msgbuf.h
+  UPD     include/generated/uapi/linux/version.h
+  UPD     arch/arm64/include/generated/uapi/asm/poll.h
+  UPD     arch/arm64/include/generated/uapi/asm/resource.h
   UPD     include/generated/utsrelease.h
   HOSTCC  scripts/dtc/dtc.o
-  UPD     arch/arm64/include/generated/uapi/asm/ipcbuf.h
-  UPD     arch/arm64/include/generated/uapi/asm/msgbuf.h
   UPD     include/generated/compile.h
-  UPD     arch/arm64/include/generated/uapi/asm/poll.h
-  HOSTCC  scripts/dtc/flattree.o
-  UPD     arch/arm64/include/generated/uapi/asm/resource.h
-  HOSTCC  scripts/dtc/fstree.o
   UPD     arch/arm64/include/generated/uapi/asm/sembuf.h
   UPD     arch/arm64/include/generated/uapi/asm/shmbuf.h
-  UPD     arch/arm64/include/generated/uapi/asm/siginfo.h
+  HOSTCC  scripts/dtc/flattree.o
   UPD     arch/arm64/include/generated/uapi/asm/socket.h
+  UPD     arch/arm64/include/generated/uapi/asm/siginfo.h
+  HOSTCC  scripts/dtc/fstree.o
   UPD     arch/arm64/include/generated/uapi/asm/sockios.h
   UPD     arch/arm64/include/generated/uapi/asm/stat.h
   UPD     arch/arm64/include/generated/uapi/asm/swab.h
@@ -83,9 +83,9 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   UPD     arch/arm64/include/generated/uapi/asm/types.h
   SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
   HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
   UPD     arch/arm64/include/generated/asm/early_ioremap.h
   UPD     arch/arm64/include/generated/asm/fprobe.h
-  HOSTCC  scripts/dtc/livetree.o
   UPD     arch/arm64/include/generated/asm/mcs_spinlock.h
   UPD     arch/arm64/include/generated/asm/mmzone.h
   UPD     arch/arm64/include/generated/asm/qrwlock.h
@@ -109,6 +109,7 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   UPD     arch/arm64/include/generated/asm/percpu_types.h
   UPD     arch/arm64/include/generated/asm/serial.h
   UPD     arch/arm64/include/generated/asm/softirq_stack.h
+  HOSTCC  scripts/dtc/treesource.o
   UPD     arch/arm64/include/generated/asm/switch_to.h
   UPD     arch/arm64/include/generated/asm/trace_clock.h
   UPD     arch/arm64/include/generated/asm/unwind_user.h
@@ -116,7 +117,6 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   UPD     arch/arm64/include/generated/asm/video.h
   SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
   SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
-  HOSTCC  scripts/dtc/treesource.o
   SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
   SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
   HOSTCC  scripts/dtc/srcpos.o
@@ -142,15 +142,15 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   HOSTCC  scripts/sorttable.o
   HOSTCC  scripts/elf-parse.o
   HOSTCC  scripts/genksyms/genksyms.o
+  HOSTCC  scripts/asn1_compiler
   YACC    scripts/genksyms/parse.tab.[ch]
   LEX     scripts/genksyms/lex.lex.c
-  HOSTCC  scripts/asn1_compiler
   HOSTCC  scripts/sign-file
   HOSTCC  scripts/tracepoint-update.o
-  HOSTCC  scripts/genksyms/parse.tab.o
-  HOSTCC  scripts/genksyms/lex.lex.o
   HOSTLD  scripts/sorttable
   HOSTLD  scripts/tracepoint-update
+  HOSTCC  scripts/genksyms/parse.tab.o
+  HOSTCC  scripts/genksyms/lex.lex.o
   HOSTLD  scripts/genksyms/genksyms
   GEN     arch/arm64/include/generated/asm/cpucap-defs.h
   GEN     arch/arm64/include/generated/asm/kernel-hwcap.h
@@ -169,8 +169,8 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   CHKSHA1 include/linux/atomic/atomic-arch-fallback.h
   CHKSHA1 include/linux/atomic/atomic-instrumented.h
   CHKSHA1 include/linux/atomic/atomic-long.h
-  UPD     include/generated/bounds.h
   UPD     include/generated/timeconst.h
+  UPD     include/generated/bounds.h
   CC      arch/arm64/kernel/asm-offsets.s
   UPD     include/generated/asm-offsets.h
   CC      kernel/sched/rq-offsets.s
@@ -195,10 +195,110 @@ drivers/staging/android/ion/ion.c:46:10: fatal error: linux/dma-contiguous.h: No
       |          ^~~~~~~~~~~~~~~~~~~~~~~~
 compilation terminated.
 make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion.o] Error 1
+  CC      drivers/staging/android/ion/ion-ioctl.o
+  CC      drivers/staging/android/ion/ion_heap.o
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_clear_pages’:
+drivers/staging/android/ion/ion_heap.c:114:22: error: too many arguments to function ‘vm_map_ram’
+  114 |         void *addr = vm_map_ram(pages, num, -1, pgprot);
+      |                      ^~~~~~~~~~
+In file included from drivers/staging/android/ion/ion_heap.c:25:
+./include/linux/vmalloc.h:147:14: note: declared here
+  147 | extern void *vm_map_ram(struct page **pages, unsigned int count, int node);
+      |              ^~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_buffer_zero_ex’:
+drivers/staging/android/ion/ion_heap.c:197:32: error: too many arguments to function ‘vm_map_ram’
+  197 |                         addr = vm_map_ram(pages, p, -1, pgprot);
+      |                                ^~~~~~~~~~
+In file included from drivers/staging/android/ion/ion_heap.c:25:
+./include/linux/vmalloc.h:147:14: note: declared here
+  147 | extern void *vm_map_ram(struct page **pages, unsigned int count, int node);
+      |              ^~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c:206:24: error: too many arguments to function ‘vm_map_ram’
+  206 |                 addr = vm_map_ram(pages, p, -1, pgprot);
+      |                        ^~~~~~~~~~
+In file included from drivers/staging/android/ion/ion_heap.c:25:
+./include/linux/vmalloc.h:147:14: note: declared here
+  147 | extern void *vm_map_ram(struct page **pages, unsigned int count, int node);
+      |              ^~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_init_shrinker’:
+drivers/staging/android/ion/ion_heap.c:391:9: error: implicit declaration of function ‘register_shrinker’; did you mean ‘register_chrdev’? [-Werror=implicit-function-declaration]
+  391 |         register_shrinker(&heap->shrinker);
+      |         ^~~~~~~~~~~~~~~~~
+      |         register_chrdev
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_heap.o] Error 1
+  CC      drivers/staging/android/ion/ion_system_heap.o
+drivers/staging/android/ion/ion_system_heap.c: In function ‘ion_system_heap_allocate’:
+drivers/staging/android/ion/ion_system_heap.c:140:47: error: invalid operands to binary / (have ‘long unsigned int (*)(void)’ and ‘int’)
+  140 |         if (size / PAGE_SIZE > totalram_pages / 2)
+      |                              ~                ^
+      |                              |
+      |                              long unsigned int (*)(void)
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_system_heap.o] Error 1
+  CC      drivers/staging/android/ion/ion_page_pool.o
+drivers/staging/android/ion/ion_page_pool.c: In function ‘ion_page_pool_create’:
+drivers/staging/android/ion/ion_page_pool.c:163:9: error: implicit declaration of function ‘plist_node_init’; did you mean ‘hlist_del_init’? [-Werror=implicit-function-declaration]
+  163 |         plist_node_init(&pool->list, order);
+      |         ^~~~~~~~~~~~~~~
+      |         hlist_del_init
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_page_pool.o] Error 1
+  CC      drivers/staging/android/ion/ion_carveout_heap.o
+drivers/staging/android/ion/ion_carveout_heap.c: In function ‘ion_carveout_heap_free’:
+drivers/staging/android/ion/ion_carveout_heap.c:134:17: error: implicit declaration of function ‘__flush_dcache_area’; did you mean ‘flush_dcache_page’? [-Werror=implicit-function-declaration]
+  134 |                 __flush_dcache_area(phys_to_virt(paddr), buffer->size);
+      |                 ^~~~~~~~~~~~~~~~~~~
+      |                 flush_dcache_page
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_carveout_heap.o] Error 1
+  CC      drivers/staging/android/ion/ion_chunk_heap.o
+  CC      drivers/staging/android/ion/ion_cma_heap.o
+drivers/staging/android/ion/ion_cma_heap.c: In function ‘ion_cma_allocate’:
+drivers/staging/android/ion/ion_cma_heap.c:66:9: error: implicit declaration of function ‘__inval_dcache_area’ [-Werror=implicit-function-declaration]
+   66 |         __inval_dcache_area(page_address(pages), size);
+      |         ^~~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion_cma_heap.c:84:9: error: implicit declaration of function ‘__flush_dcache_area’; did you mean ‘flush_dcache_page’? [-Werror=implicit-function-declaration]
+   84 |         __flush_dcache_area(page_address(pages), size);
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         flush_dcache_page
+drivers/staging/android/ion/ion_cma_heap.c: In function ‘ion_cma_get_info’:
+drivers/staging/android/ion/ion_cma_heap.c:188:9: error: implicit declaration of function ‘plist_for_each_entry’; did you mean ‘llist_for_each_entry’? [-Werror=implicit-function-declaration]
+  188 |         plist_for_each_entry(heap, &dev->heaps, node) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+      |         llist_for_each_entry
+drivers/staging/android/ion/ion_cma_heap.c:188:49: error: ‘node’ undeclared (first use in this function); did you mean ‘inode’?
+  188 |         plist_for_each_entry(heap, &dev->heaps, node) {
+      |                                                 ^~~~
+      |                                                 inode
+drivers/staging/android/ion/ion_cma_heap.c:188:49: note: each undeclared identifier is reported only once for each function it appears in
+drivers/staging/android/ion/ion_cma_heap.c:188:54: error: expected ‘;’ before ‘{’ token
+  188 |         plist_for_each_entry(heap, &dev->heaps, node) {
+      |                                                      ^~
+      |                                                      ;
+drivers/staging/android/ion/ion_cma_heap.c:178:30: warning: unused variable ‘cma_heap’ [-Wunused-variable]
+  178 |         struct ion_cma_heap *cma_heap;
+      |                              ^~~~~~~~
+drivers/staging/android/ion/ion_cma_heap.c: In function ‘__ion_del_cma_heaps’:
+drivers/staging/android/ion/ion_cma_heap.c:239:57: error: ‘node’ undeclared (first use in this function); did you mean ‘inode’?
+  239 |         plist_for_each_entry(heap, &cma_ion_dev->heaps, node) {
+      |                                                         ^~~~
+      |                                                         inode
+drivers/staging/android/ion/ion_cma_heap.c:239:62: error: expected ‘;’ before ‘{’ token
+  239 |         plist_for_each_entry(heap, &cma_ion_dev->heaps, node) {
+      |                                                              ^~
+      |                                                              ;
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_cma_heap.o] Error 1
+make[5]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2
+make[4]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make[3]: *** [scripts/Makefile.build:551: drivers/staging] Error 2
+make[3]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/staging/android/ion/' not remade because of errors.
 make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
 MAKE_EXIT=2
