@@ -1,29 +1,22 @@
 {
   "stage": "C1: ION 4.14.87 -> Alpine linux 7.3 cross compile after adaptations",
-  "make_result": "MAKE_EXIT=2",
-  "compile_error_lines": 1,
-  "categories": {
-    "undeclared_or_implicit": 1
-  },
-  "category_samples": {
-    "undeclared_or_implicit": [
-      "drivers/staging/android/ion/ion_dummy_driver.c:366:50: error: \u2018__flush_dcache_all\u2019 undeclared (first use in this function); did you mean \u2018flush_cache_all\u2019?"
-    ]
-  },
-  "errors_per_file": {
-    "ion_dummy_driver.c": 1
-  },
+  "make_result": "MAKE_EXIT=0",
+  "compile_error_lines": 0,
+  "categories": {},
+  "category_samples": {},
+  "errors_per_file": {},
   "c_files": 9,
-  "built_objects": 8,
+  "built_objects": 9,
   "object_names": [
     "ion-ioctl.o",
     "ion.o",
     "ion_carveout_heap.o",
     "ion_chunk_heap.o",
     "ion_cma_heap.o",
+    "ion_dummy_driver.o",
     "ion_heap.o",
     "ion_page_pool.o",
     "ion_system_heap.o"
   ],
-  "success": false
+  "success": true
 }

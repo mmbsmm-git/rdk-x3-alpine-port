@@ -33,32 +33,16 @@ drivers/staging/android/ion/ion.c:2382:20: warning: no previous prototype for �
   CC      drivers/staging/android/ion/ion_chunk_heap.o
   CC      drivers/staging/android/ion/ion_cma_heap.o
   CC      drivers/staging/android/ion/ion_dummy_driver.o
-drivers/staging/android/ion/ion_dummy_driver.c: In function ‘ion_dummy_ioctl’:
-drivers/staging/android/ion/ion_dummy_driver.c:366:50: error: ‘__flush_dcache_all’ undeclared (first use in this function); did you mean ‘flush_cache_all’?
-  366 |                                 (smp_call_func_t)__flush_dcache_all, NULL, 0);
-      |                                                  ^~~~~~~~~~~~~~~~~~
-      |                                                  flush_cache_all
-drivers/staging/android/ion/ion_dummy_driver.c:366:50: note: each undeclared identifier is reported only once for each function it appears in
-make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_dummy_driver.o] Error 1
-make[5]: Target 'drivers/staging/android/ion/' not remade because of errors.
-make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2
-make[4]: Target 'drivers/staging/android/ion/' not remade because of errors.
-make[3]: *** [scripts/Makefile.build:551: drivers/staging] Error 2
-make[3]: Target 'drivers/staging/android/ion/' not remade because of errors.
-make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
-make[2]: Target 'drivers/staging/android/ion/' not remade because of errors.
-make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
-make[1]: Target 'drivers/staging/android/ion/' not remade because of errors.
-make: *** [Makefile:248: __sub-make] Error 2
-make: Target 'drivers/staging/android/ion/' not remade because of errors.
+  AR      drivers/staging/android/ion/built-in.a
 make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
-MAKE_EXIT=2
+MAKE_EXIT=0
 === produced objects ===
 ion-ioctl.o 9952 bytes
 ion.o 706392 bytes
 ion_carveout_heap.o 221160 bytes
 ion_chunk_heap.o 217176 bytes
 ion_cma_heap.o 214632 bytes
+ion_dummy_driver.o 314400 bytes
 ion_heap.o 241360 bytes
 ion_page_pool.o 262336 bytes
 ion_system_heap.o 241688 bytes

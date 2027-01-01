@@ -1,0 +1,8 @@
+{
+  "stage": "C1e final error",
+  "replaced_occurrences": 1,
+  "from": "__flush_dcache_all",
+  "to": "flush_cache_all",
+  "evidence": "v7.3 arch/arm64/include/asm/cacheflush.h has neither; include/asm-generic/cacheflush.h:20-23 defines flush_cache_all() as empty inline",
+  "functional_downgrade": "ION_CACHE_FLUSH_ALL in CONFIG_ION_DUMMY test driver becomes a no-op on arm64; core ION heaps/ioctl unaffected; requires real-hardware review"
+}

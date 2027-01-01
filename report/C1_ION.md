@@ -3,18 +3,14 @@
 前置：`ion_stage1.sh` 搬运官方 11 个 ION 文件并做 3 处 Kconfig/Makefile 接线；
 `ion_patch_c1.py` 施加 8 类经 v7.3 源码实证的适配（详见 `report/c1_patches.json`）。
 
-- 编译：`MAKE_EXIT=2`
-- 剩余编译错误：**1**
-- 分类：{'undeclared_or_implicit': 1}
-- 官方 `.c` 文件 9 个，产出 `.o` **8** 个：ion-ioctl.o, ion.o, ion_carveout_heap.o, ion_chunk_heap.o, ion_cma_heap.o, ion_heap.o, ion_page_pool.o, ion_system_heap.o
+- 编译：`MAKE_EXIT=0`
+- 剩余编译错误：**0**
+- 分类：{}
+- 官方 `.c` 文件 9 个，产出 `.o` **9** 个：ion-ioctl.o, ion.o, ion_carveout_heap.o, ion_chunk_heap.o, ion_cma_heap.o, ion_dummy_driver.o, ion_heap.o, ion_page_pool.o, ion_system_heap.o
 
-## 剩余错误（原文）
+## 结果
 
-### undeclared_or_implicit × 1
-
-```
-drivers/staging/android/ion/ion_dummy_driver.c:366:50: error: ‘__flush_dcache_all’ undeclared (first use in this function); did you mean ‘flush_cache_all’?
-```
+ION 11 个文件已在 7.3 上编译通过。
 
 > 编译通过 ≠ 运行兼容。`register_shrinker` 桥接与 cache 维护映射仅保证编译；
 > `/dev/ion` ioctl 语义、carveout/CMA heap 行为、闭源库 UABI 契约均未真机验证。
