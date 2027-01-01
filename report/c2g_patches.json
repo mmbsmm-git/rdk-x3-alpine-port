@@ -1,0 +1,167 @@
+{
+  "stage": "C2g: clk wrappers, timer container, ipu/cpudai leftovers, ASoC dai_link arrays",
+  "evidence": [
+    {
+      "issue": "C2c/C2e determine_rate wrappers never inserted",
+      "fix": "insert before 'const struct clk_ops <name>_ops = {' (official form)",
+      "evidence": "official 4.14 clk files use 'const struct clk_ops'; v7.3 clk-provider.h:71,563"
+    },
+    {
+      "issue": "DEVFREQ_NAME_LEN removed",
+      "fix": "#define DEVFREQ_NAME_LEN 16",
+      "evidence": "official 4.14 include/linux/devfreq.h:20 (#define DEVFREQ_NAME_LEN 16); 7.3 has none"
+    },
+    {
+      "issue": "strncpy implicit",
+      "fix": "#include <linux/string.h>",
+      "evidence": "v7.3 include/linux/string.h"
+    },
+    {
+      "issue": "init_timer / timer_list.data / callback signature",
+      "fix": "timer_setup() + timer_container_of() container with embedded bpu ptr",
+      "evidence": "v7.3 include/linux/timer.h:120 (timer_setup), :132-133 (timer_container_of)"
+    },
+    {
+      "issue": "struct semaphore.wait_list removed",
+      "fix": "->first_waiter (SEMANTIC APPROXIMATION)",
+      "evidence": "v7.3 include/linux/semaphore.h:15-23 (first_waiter replaces wait_list)"
+    },
+    {
+      "issue": "struct timeval in ipu",
+      "fix": "struct __kernel_old_timeval",
+      "evidence": "v7.3 include/uapi/linux/time_types.h:25"
+    },
+    {
+      "issue": "snd_soc_dai_link.cpu_of_node / platform_of_node / cpu_dai_name removed",
+      "fix": "cpus[0]/platforms[0] arrays + num_* fields",
+      "evidence": "v7.3 include/sound/soc.h:645-661 (snd_soc_dai_link_component), :723-743 (cpus/codecs/platforms, num_*)"
+    },
+    {
+      "issue": "snd_soc_of_get_dai_name 2 -> 3 args",
+      "fix": "add index 0",
+      "evidence": "v7.3 include/sound/soc.h:1370-1371"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/clk/hobot/laintpll.c",
+      "op": "insert laintpll_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/fracpll.c",
+      "op": "insert fracpll_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/div-gate.c",
+      "op": "insert div_gate_clk_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/endiv.c",
+      "op": "insert endiv_clk_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/cpu-clk-x3.c",
+      "op": "insert cpuclk_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/cnn-clk-x3.c",
+      "op": "insert cnnclk_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/dmc-clk.c",
+      "op": "insert dmc_determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/dmc-clk.c",
+      "op": "sub .round_rate = dmc_round_rate,",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/clk_73_compat.h",
+      "op": "string.h + DEVFREQ_NAME_LEN",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "sub struct timeval src_tv = {0, 0};",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "include time_types.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "sub list_empty(&gtask->hw_resource.wait_list)",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "sub \treturn ret;\n}\n\n#ifdef CONFIG_OF",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "op": "drop leftover dai_driver probe/remove",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "timer_setup + timer_container_of container",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-dummy.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-102.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-101.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-s202.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": false
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-1977.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-wm8960.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-96.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-7210.c",
+      "op": "dai_link -> cpus/platforms arrays",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [
+    "semaphore.first_waiter substitution is a semantic approximation",
+    "timer container refactor changes kfree target (still valid: sched_timer points at first member)"
+  ],
+  "caveat": "compile-level; snd_soc_platform_driver/component migration still pending; no hardware validation"
+}
