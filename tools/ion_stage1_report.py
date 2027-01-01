@@ -16,7 +16,7 @@ CATS = [
     ("undeclared_or_implicit", r"undeclared|implicit declaration|was not declared|no member named|has no member|incomplete type|unknown type name|invalid use of undefined"),
     ("type_or_signature_change", r"incompatible|too (many|few) arguments|conflicting types|assignment to|passing argument|dereferencing pointer|invalid type argument|expected .* but argument"),
     ("symbol_or_linkage", r"undefined reference|undefined symbol|modpost|EXPORT_SYMBOL|redefinition|duplicate"),
-    ("kconfig_or_build", r"No rule to make target|Kconfig|recursive|*** |Error 2|missing .config|not found"),
+    ("kconfig_or_build", r"No rule to make target|Kconfig|recursive|\*\*\*|Error 2|missing .config|not found|syntax error|unknown statement"),
 ]
 
 def classify(line):

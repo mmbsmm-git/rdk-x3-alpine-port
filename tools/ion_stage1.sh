@@ -24,6 +24,10 @@ cp -a "$O/include/uapi/ion.h" "$K/include/uapi/ion.h"
 ls -1 "$K/drivers/staging/android/ion/" | tee report/ion_stage1_files.txt
 
 echo "=== 2. Kconfig / Makefile wiring (the ONLY new lines)" | tee -a "$LOG"
+# Wiring adaptation #1: 4.14 Kconfig uses the obsolete "---help---" keyword;
+# 7.3's Kconfig parser rejects it ("unknown statement ---help---").
+sed -i 's/^\s*---help---\s*$/help/' "$K/drivers/staging/android/ion/Kconfig"
+grep -n '^help$' "$K/drivers/staging/android/ion/Kconfig" | head -3 | tee -a "$LOG"
 printf '\nsource "drivers/staging/android/ion/Kconfig"\n' >> "$K/drivers/staging/Kconfig"
 printf '\nobj-$(CONFIG_ION) += android/ion/\n' >> "$K/drivers/staging/Makefile"
 
