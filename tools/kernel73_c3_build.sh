@@ -9,7 +9,7 @@ LOG="report/kernel73_c3_build.log"
 make -C "$K" ARCH=arm64 CROSS_COMPILE="$CROSS" olddefconfig >>"$LOG" 2>&1
 echo "OLDDEFCONFIG_EXIT=$?" | tee -a "$LOG"
 echo "=== full tree build (keep-going) ===" | tee -a "$LOG"
-timeout 2400 make -C "$K" ARCH=arm64 CROSS_COMPILE="$CROSS" -j"$(nproc)" -k \
+timeout 6000 make -C "$K" ARCH=arm64 CROSS_COMPILE="$CROSS" -j"$(nproc)" -k \
   Image modules dtbs 2>&1 | tee -a "$LOG"
 echo "BUILD_EXIT=${PIPESTATUS[0]}" | tee -a "$LOG"
 echo "=== artefacts ===" | tee -a "$LOG"

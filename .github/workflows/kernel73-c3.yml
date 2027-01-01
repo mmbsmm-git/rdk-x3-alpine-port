@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Toolchain
@@ -52,6 +52,8 @@ jobs:
           echo "=== portability chain applied ==="
       - name: C3 DTS wiring
         run: python3 tools/kernel73_c3.py
+      - name: C3b sub-directory adaptations
+        run: python3 tools/kernel73_c3b.py
       - name: Full-tree Image + modules + dtbs build
         run: |
           bash tools/kernel73_c3_build.sh || true
@@ -63,7 +65,7 @@ jobs:
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          git add -f report/C3_KERNEL73.md report/c3_dts_wiring.json \
+          git add -f report/C3_KERNEL73.md report/c3_dts_wiring.json report/c3b_patches.json \
             report/c3_build_result.json report/kernel73_c3_build.log \
             report/c3_graft.log 2>/dev/null || true
           git add tools/ .github/workflows/kernel73-c3.yml || true
