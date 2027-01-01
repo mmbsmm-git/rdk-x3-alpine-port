@@ -1,0 +1,54 @@
+name: ion-c1
+# C stage 1: actually make the official 4.14.87 ION sources compile on the
+# exact Linux 7.3 tree Alpine linux-lts 7.3.11-r0 is built from.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          timeout 300 sudo apt-get update -qq || true
+          timeout 600 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            gcc-aarch64-linux-gnu bison flex bc libssl-dev libelf-dev \
+            zstd xz-utils cpio kmod python3 || true
+          aarch64-linux-gnu-gcc --version | head -1
+      - name: Obtain official 4.14.87 BSP source + exact Alpine 7.3 tree
+        run: |
+          mkdir -p bsp
+          git clone --depth 1 https://github.com/D-Robotics/kernel.git bsp/kernel-4.14
+          curl -fsSL --retry 4 -m 900 -o bsp/linux-7.3.tar.xz \
+            https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
+          mkdir -p bsp/linux-7.3
+          tar -xf bsp/linux-7.3.tar.xz -C bsp/linux-7.3 --strip-components=1
+          curl -fsSL --retry 3 -o report/alpine-lts.aarch64.config \
+            https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/linux-lts/lts.aarch64.config
+      - name: Graft + configure (reuse proven stage-1 wiring)
+        run: |
+          bash tools/ion_stage1.sh > report/c1_graft.log 2>&1 || true
+          tail -30 report/c1_graft.log
+      - name: Apply evidence-based C1 adaptations
+        run: python3 tools/ion_patch_c1.py
+      - name: Real cross compile (keep-going, all errors captured)
+        run: |
+          bash tools/ion_c1_build.sh || true
+          python3 tools/ion_c1_report.py || true
+          echo "=== C1 REPORT ==="; cat report/C1_ION.md || true
+          echo "=== LOG TAIL ==="; tail -50 report/ion_c1_build.log || true
+      - name: Commit C1 results
+        if: always()
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          for f in report/C1_ION.md report/c1_patches.json report/c1_build_result.json \
+                   report/ion_c1_build.log report/c1_graft.log; do
+            [ -f "$f" ] && git add -f "$f" || true
+          done
+          git add tools/ion_patch_c1.py tools/ion_c1_build.sh tools/ion_c1_report.py \
+            .github/workflows/ion-c1.yml || true
+          git diff --cached --quiet || { git commit -m "portability C1: compile official ION on Alpine 7.3 kernel"; git push; }
