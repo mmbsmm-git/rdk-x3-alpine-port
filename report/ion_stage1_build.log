@@ -35,6 +35,7 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
 #
 make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
 make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+.config:12607:warning: override: reassigning to symbol ION
 #
 # configuration written to .config
 #
@@ -42,6 +43,11 @@ make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port
 CONFIG_CMA=y
 CONFIG_CMA_AREAS=7
 CONFIG_DMA_SHARED_BUFFER=y
+CONFIG_ION=y
+CONFIG_ION_SYSTEM_HEAP=y
+CONFIG_ION_CARVEOUT_HEAP=y
+CONFIG_ION_CHUNK_HEAP=y
+CONFIG_ION_CMA_HEAP=y
 CONFIG_GENERIC_ALLOCATOR=y
 CONFIG_DMA_CMA=y
 CONFIG_CMA_SIZE_MBYTES=16
@@ -51,23 +57,23 @@ CONFIG_CMA_ALIGNMENT=8
 make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
   SYNC    include/config/auto.conf.cmd
   UPD     arch/arm64/include/generated/uapi/asm/kvm_para.h
-  UPD     include/generated/uapi/linux/version.h
-  UPD     include/config/kernel.release
   UPD     arch/arm64/include/generated/uapi/asm/errno.h
   UPD     arch/arm64/include/generated/uapi/asm/ioctl.h
-  UPD     include/generated/compile.h
-  UPD     include/generated/utsrelease.h
+  UPD     include/generated/uapi/linux/version.h
+  UPD     include/config/kernel.release
   UPD     arch/arm64/include/generated/uapi/asm/ioctls.h
-  HOSTCC  scripts/dtc/dtc.o
   UPD     arch/arm64/include/generated/uapi/asm/ipcbuf.h
-  HOSTCC  scripts/dtc/flattree.o
+  UPD     include/generated/utsrelease.h
   UPD     arch/arm64/include/generated/uapi/asm/msgbuf.h
+  UPD     include/generated/compile.h
   UPD     arch/arm64/include/generated/uapi/asm/poll.h
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
   UPD     arch/arm64/include/generated/uapi/asm/resource.h
   UPD     arch/arm64/include/generated/uapi/asm/sembuf.h
+  HOSTCC  scripts/dtc/fstree.o
   UPD     arch/arm64/include/generated/uapi/asm/shmbuf.h
   UPD     arch/arm64/include/generated/uapi/asm/siginfo.h
-  HOSTCC  scripts/dtc/fstree.o
   UPD     arch/arm64/include/generated/uapi/asm/socket.h
   UPD     arch/arm64/include/generated/uapi/asm/sockios.h
   UPD     arch/arm64/include/generated/uapi/asm/stat.h
@@ -76,15 +82,15 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   UPD     arch/arm64/include/generated/uapi/asm/termios.h
   UPD     arch/arm64/include/generated/uapi/asm/types.h
   SYSHDR  arch/arm64/include/generated/uapi/asm/unistd_64.h
+  HOSTCC  scripts/dtc/data.o
   UPD     arch/arm64/include/generated/asm/early_ioremap.h
   UPD     arch/arm64/include/generated/asm/fprobe.h
-  HOSTCC  scripts/dtc/data.o
   UPD     arch/arm64/include/generated/asm/mcs_spinlock.h
-  HOSTCC  scripts/dtc/livetree.o
   UPD     arch/arm64/include/generated/asm/mmzone.h
   UPD     arch/arm64/include/generated/asm/qrwlock.h
   UPD     arch/arm64/include/generated/asm/qspinlock.h
   UPD     arch/arm64/include/generated/asm/parport.h
+  HOSTCC  scripts/dtc/livetree.o
   UPD     arch/arm64/include/generated/asm/user.h
   UPD     arch/arm64/include/generated/asm/delay.h
   UPD     arch/arm64/include/generated/asm/device.h
@@ -103,13 +109,13 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   UPD     arch/arm64/include/generated/asm/percpu_types.h
   UPD     arch/arm64/include/generated/asm/serial.h
   UPD     arch/arm64/include/generated/asm/softirq_stack.h
-  HOSTCC  scripts/dtc/treesource.o
   UPD     arch/arm64/include/generated/asm/switch_to.h
   UPD     arch/arm64/include/generated/asm/trace_clock.h
   UPD     arch/arm64/include/generated/asm/unwind_user.h
   UPD     arch/arm64/include/generated/asm/vga.h
   UPD     arch/arm64/include/generated/asm/video.h
   SYSTBL  arch/arm64/include/generated/asm/syscall_table_32.h
+  HOSTCC  scripts/dtc/treesource.o
   SYSTBL  arch/arm64/include/generated/asm/syscall_table_64.h
   SYSHDR  arch/arm64/include/generated/asm/unistd_32.h
   SYSHDR  arch/arm64/include/generated/asm/unistd_compat_32.h
@@ -136,15 +142,15 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   HOSTCC  scripts/sorttable.o
   HOSTCC  scripts/elf-parse.o
   HOSTCC  scripts/genksyms/genksyms.o
+  YACC    scripts/genksyms/parse.tab.[ch]
   HOSTCC  scripts/asn1_compiler
+  LEX     scripts/genksyms/lex.lex.c
   HOSTCC  scripts/sign-file
   HOSTCC  scripts/tracepoint-update.o
-  YACC    scripts/genksyms/parse.tab.[ch]
-  HOSTLD  scripts/sorttable
-  HOSTLD  scripts/tracepoint-update
-  LEX     scripts/genksyms/lex.lex.c
   HOSTCC  scripts/genksyms/parse.tab.o
   HOSTCC  scripts/genksyms/lex.lex.o
+  HOSTLD  scripts/sorttable
+  HOSTLD  scripts/tracepoint-update
   HOSTLD  scripts/genksyms/genksyms
   GEN     arch/arm64/include/generated/asm/cpucap-defs.h
   GEN     arch/arm64/include/generated/asm/kernel-hwcap.h
@@ -162,8 +168,8 @@ make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-por
   CC      kernel/bounds.s
   CHKSHA1 include/linux/atomic/atomic-arch-fallback.h
   CHKSHA1 include/linux/atomic/atomic-instrumented.h
-  CHKSHA1 include/linux/atomic/atomic-long.h
   UPD     include/generated/timeconst.h
+  CHKSHA1 include/linux/atomic/atomic-long.h
   UPD     include/generated/bounds.h
   CC      arch/arm64/kernel/asm-offsets.s
   UPD     include/generated/asm-offsets.h
