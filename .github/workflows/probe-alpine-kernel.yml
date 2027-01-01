@@ -9,10 +9,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Probe official Alpine aarch64 linux-lts package
-        run: python3 tools/probe_alpine_kernel.py
+        run: |
+          set -o pipefail
+          python3 tools/probe_alpine_kernel.py 2>&1 | tee report/alpine_kernel_probe.log
       - name: Commit probe
+        if: always()
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          git add report/alpine_kernel_probe.json tools/probe_alpine_kernel.py .github/workflows/probe-alpine-kernel.yml
+          git add -f report/alpine_kernel_probe.json report/alpine_kernel_probe.log \
+            tools/probe_alpine_kernel.py .github/workflows/probe-alpine-kernel.yml || true
           git diff --cached --quiet || { git commit -m "probe: official Alpine aarch64 linux-lts package contents"; git push; }
