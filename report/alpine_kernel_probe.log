@@ -4817,11 +4817,62 @@ tar: Ignoring unknown extended header keyword 'APK-TOOLS.checksum.SHA1'
 tar: Ignoring unknown extended header keyword 'APK-TOOLS.checksum.SHA1'
 tar: Ignoring unknown extended header keyword 'APK-TOOLS.checksum.SHA1'
 tar: Ignoring unknown extended header keyword 'APK-TOOLS.checksum.SHA1'
-Traceback (most recent call last):
-  File "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/tools/probe_alpine_kernel.py", line 87, in <module>
-    main()
-  File "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/tools/probe_alpine_kernel.py", line 46, in main
-    files.append({"path": os.path.relpath(p, root), "size": os.path.getsize(p)})
-  File "/usr/lib/python3.10/genericpath.py", line 50, in getsize
-    return os.stat(filename).st_size
-FileNotFoundError: [Errno 2] No such file or directory: 'bsp/akprobe/unpack/lib/modules/7.3.11-0-lts/vmlinuz'
+{
+  "source": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/linux-lts-7.3.11-r0.apk",
+  "package": "linux-lts",
+  "alpine_version": "7.3.11-r0",
+  "architecture": "aarch64",
+  "apk_size_bytes": 127638291,
+  "file_count": 4820,
+  "config_file": "lib/modules/7.3.11-0-lts/kernel/kernel/configs.ko.gz",
+  "config_keys": 0,
+  "hobot_related_config_keys": [],
+  "sample_arm64_config": {},
+  "dtb_count": 1198,
+  "dtbs": [
+    "boot/dtbs-lts/arm/morello-sdp.dtb",
+    "boot/dtbs-lts/arm/juno-r1.dtb",
+    "boot/dtbs-lts/arm/juno.dtb",
+    "boot/dtbs-lts/arm/zena-css-fvp.dtb",
+    "boot/dtbs-lts/arm/corstone1000-a320-fvp.dtb",
+    "boot/dtbs-lts/arm/juno-scmi.dtb",
+    "boot/dtbs-lts/arm/fvp-base-revc.dtb",
+    "boot/dtbs-lts/arm/juno-r2.dtb",
+    "boot/dtbs-lts/arm/juno-r1-scmi.dtb",
+    "boot/dtbs-lts/arm/corstone1000-mps3.dtb",
+    "boot/dtbs-lts/arm/foundation-v8-gicv3.dtb",
+    "boot/dtbs-lts/arm/corstone1000-fvp.dtb",
+    "boot/dtbs-lts/arm/foundation-v8-psci.dtb",
+    "boot/dtbs-lts/arm/vexpress-v2f-1xv7-ca53x2.dtb",
+    "boot/dtbs-lts/arm/juno-r2-scmi.dtb",
+    "boot/dtbs-lts/arm/foundation-v8.dtb",
+    "boot/dtbs-lts/arm/morello-fvp.dtb",
+    "boot/dtbs-lts/arm/foundation-v8-gicv3-psci.dtb",
+    "boot/dtbs-lts/arm/rtsm_ve-aemv8a.dtb",
+    "boot/dtbs-lts/hisilicon/hi3660-hikey960.dtb"
+  ],
+  "module_count": 3564,
+  "sample_modules": [
+    "lib/modules/7.3.11-0-lts/kernel/kernel/configs.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/parport/parport.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/rockchip/io-domain.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/smp2p.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/socinfo.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/qcom_pd_mapper.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/apr.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/pmic_pdcharger_ulog.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/icc-bwmon.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/qmi_helpers.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/ubwc_config.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/qcom_smem.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/pdr_interface.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/llcc-qcom.ko.gz",
+    "lib/modules/7.3.11-0-lts/kernel/drivers/soc/qcom/qcom-geni-se.ko.gz"
+  ],
+  "kernel_images": [
+    "lib/modules/7.3.11-0-lts/vmlinuz",
+    "boot/vmlinuz-lts"
+  ],
+  "hobot_named_files": [],
+  "verdict": "see fields"
+}
