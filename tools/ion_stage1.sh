@@ -57,7 +57,7 @@ make -C "$K" ARCH=arm64 CROSS_COMPILE="$CROSS" -j"$JOBS" prepare modules_prepare
 echo "=== 5. REAL cross compile of the 11 official ION files" | tee -a "$LOG"
 # M= external-module mode only produces obj-m; the official ION Makefile uses
 # obj-$(CONFIG_ION) with a bool Kconfig, so use the in-tree directory target.
-make -C "$K" ARCH=arm64 CROSS_COMPILE="$CROSS" -j1 \
+make -C "$K" ARCH=arm64 CROSS_COMPILE="$CROSS" -j1 -k \
   drivers/staging/android/ion/ 2>&1 | tee -a "$LOG"
 echo "MAKE_EXIT=${PIPESTATUS[0]}" | tee -a "$LOG"
 echo "=== 6. done; python report generator classifies the log ==="

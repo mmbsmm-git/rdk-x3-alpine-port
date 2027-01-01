@@ -28,7 +28,9 @@ def classify(line):
 def main():
     txt = open(LOG, errors='replace').read()
     lines = txt.splitlines()
-    errs = [l for l in lines if re.search(r'\b(error:|fatal error:|Error \d+|undefined reference|No rule to make target|modpost)', l)]
+    compile_errs = [l for l in lines if re.search(r'(fatal error:|\berror:|undefined reference|No rule to make target)', l)]
+    build_fail = [l for l in lines if re.search(r'\bError \d+\b', l)]
+    errs = compile_errs
     per_file = collections.Counter()
     cat = collections.Counter()
     samples = collections.defaultdict(list)
@@ -80,7 +82,10 @@ def main():
         "stage": "ION 4.14.87 -> Alpine linux 7.3.11 stage-1 real cross compile",
         "kernel_7_3": "linux-7.3.tar.xz (aports 3.25-stable linux-lts 7.3.11-r0)",
         "source_4_14": "D-Robotics/kernel main, drivers/staging/android/ion (11 files, verbatim)",
+        "build_fail_lines": len(build_fail),
         "wiring_added": ["drivers/staging/Kconfig: source ...ion/Kconfig",
+                         "ION/Kconfig: ---help--- -> help (obsolete keyword in 7.3)",
+                         "ION/Kconfig: depends on HAVE_MEMBLOCK && HAS_DMA && MMU -> HAS_DMA && MMU (HAVE_MEMBLOCK removed in 7.3)",
                          "drivers/staging/Makefile: obj-$(CONFIG_ION) += android/ion/",
                          "include/linux/ion.h + include/uapi/ion.h copied verbatim"],
         "make_result": make_exit,
@@ -98,9 +103,9 @@ def main():
     json.dump(report, open(OUT, 'w'), indent=2)
     with open(MD, 'w') as f:
         f.write("# ION 4.14.87 → Alpine 7.3.11：第一阶段真机级交叉编译实证\n\n")
-        f.write("这不是评估推演：把官方 `D-Robotics/kernel` 的 `drivers/staging/android/ion/` 11 个文件原样搬进\n")
-        f.write("`linux-7.3.tar.xz` 树，只加两行 Kconfig/Makefile 接线，然后跑真实的 `make ARCH=arm64` 编译，逐条收集编译器错误。\n\n")
-        f.write(f"- 编译结果：`{make_exit}`\n- 捕获错误行：**{len(errs)}**\n- 分类：{dict(cat)}\n\n")
+        f.write("这不是评估推演：把官方 `D-Robotics/kernel` 的 `drivers/staging/android/ion/` 11 个文件搬进\n")
+        f.write("`linux-7.3.tar.xz` 树，仅做下列 Kconfig/Makefile 接线适配，然后跑真实的 `make ARCH=arm64 -k` 编译，逐条收集编译器错误。\n\n")
+        f.write(f"- 编译结果：`{make_exit}`\n- 编译错误行：**{len(errs)}**（另 {len(build_fail)} 行 make 级联失败信息）\n- 分类：{dict(cat)}\n\n")
         f.write("## 接线（唯一新增内容）\n\n")
         for w in report['wiring_added']: f.write(f"- `{w}`\n")
         f.write("\n## 错误类别与样例（原文）\n\n")
