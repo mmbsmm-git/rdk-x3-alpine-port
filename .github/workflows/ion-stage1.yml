@@ -1,0 +1,47 @@
+name: ion-stage1
+# Stage B: real cross-compile attempt of the official 4.14.87 ION subsystem
+# against the exact Linux 7.3 tree Alpine linux-lts 7.3.11-r0 is built from.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            gcc-aarch64-linux-gnu bison flex bc libssl-dev libelf-dev \
+            zstd xz-utils dwarves cpio kmod python3
+          aarch64-linux-gnu-gcc --version | head -1
+      - name: Obtain official 4.14.87 BSP source + exact Alpine 7.3 kernel tree
+        run: |
+          mkdir -p bsp
+          git clone --depth 1 https://github.com/D-Robotics/kernel.git bsp/kernel-4.14
+          curl -fsSL --retry 4 -m 900 -o bsp/linux-7.3.tar.xz \
+            https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
+          mkdir -p bsp/linux-7.3
+          tar -xf bsp/linux-7.3.tar.xz -C bsp/linux-7.3 --strip-components=1
+          curl -fsSL --retry 3 -o report/alpine-lts.aarch64.config \
+            https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/linux-lts/lts.aarch64.config
+          echo "=== versions ==="; head -6 bsp/kernel-4.14/Makefile; head -6 bsp/linux-7.3/Makefile
+      - name: Real cross compile (errors are EXPECTED and captured, not fatal)
+        run: |
+          : > report/ion_stage1_build.log
+          bash tools/ion_stage1.sh || true
+          python3 tools/ion_stage1_report.py
+          echo "=== SUMMARY ==="; head -70 report/ION_STAGE1.md
+      - name: Commit empirical report
+        if: always()
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add -f report/ION_STAGE1.md report/ion_stage1_report.json \
+            report/ion_stage1_build.log report/ion_stage1_files.txt \
+            report/alpine-lts.aarch64.config || true
+          git add tools/ion_stage1.sh tools/ion_stage1_report.py .github/workflows/ion-stage1.yml || true
+          git diff --cached --quiet || { git commit -m "portability: stage-1 real ION 4.14 to 7.3 cross compile errors"; git push; }
