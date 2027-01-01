@@ -1,0 +1,273 @@
+{
+  "stage": "C2c batch 1: first evidence-based slice of C2b errors",
+  "evidence": [
+    {
+      "issue": "uapi/hobot/bpu.h missing",
+      "fix": "copy official 4.14.87 include/uapi/hobot/bpu.h verbatim",
+      "evidence": "D-Robotics/kernel main: include/uapi/hobot/bpu.h; 7.3 has no hobot UAPI dir"
+    },
+    {
+      "issue": "readl/writel/readl_relaxed implicit",
+      "fix": "#include <linux/io.h>",
+      "evidence": "v7.3 include/asm-generic/io.h:223,351 (readl, readl_relaxed); linux/io.h includes it"
+    },
+    {
+      "issue": "clk_ops.round_rate removed",
+      "fix": ".determine_rate wrapper over existing round_rate",
+      "evidence": "v7.3 include/linux/clk-provider.h:71-78 (clk_rate_request.rate/best_parent_rate), :563 determine_rate signature"
+    },
+    {
+      "issue": "proc_create takes struct proc_ops",
+      "fix": "file_operations -> proc_ops with proc_* field names, drop .owner",
+      "evidence": "v7.3 include/linux/proc_fs.h:35-51, :116"
+    },
+    {
+      "issue": "class_create(owner,name)",
+      "fix": "class_create(name)",
+      "evidence": "v7.3 include/linux/device/class.h:226"
+    },
+    {
+      "issue": "platform_driver.remove returns void",
+      "fix": "static void + return;",
+      "evidence": "v7.3 include/linux/platform_device.h (void (*remove)(struct platform_device *))"
+    },
+    {
+      "issue": "linux/of_gpio.h removed",
+      "fix": "drop include where no of_gpio_* call",
+      "evidence": "v7.3 has no include/linux/of_gpio.h (404); gpio/consumer.h has no of_get_named_gpio"
+    },
+    {
+      "issue": "struct timespec removed in-kernel",
+      "fix": "struct timespec64 + linux/time64.h",
+      "evidence": "v7.3 include/sound/pcm.h:1287 snd_pcm_gettime(runtime, struct timespec64 *); include/linux/time64.h"
+    },
+    {
+      "issue": "__kernel_time_t / struct timeval / do_gettimeofday",
+      "fix": "time64_t / timespec64 / ktime_get_real_ts64",
+      "evidence": "v7.3 include/linux/timekeeping.h:44 ktime_get_real_ts64(struct timespec64 *); no do_gettimeofday"
+    },
+    {
+      "issue": "vm_flags read-only",
+      "fix": "vm_flags_set(vma, ...)",
+      "evidence": "v7.3 include/linux/mm.h:1038"
+    },
+    {
+      "issue": "devm_ioremap_nocache removed",
+      "fix": "devm_ioremap",
+      "evidence": "v7.3 include/linux/io.h:65"
+    },
+    {
+      "issue": "vmalloc/vfree implicit",
+      "fix": "#include <linux/vmalloc.h>",
+      "evidence": "v7.3 include/linux/vmalloc.h:151,214"
+    }
+  ],
+  "operations": [
+    {
+      "file": "include/uapi/hobot/bpu.h",
+      "op": "copy verbatim from official 4.14.87",
+      "applied": true,
+      "bytes": 1962
+    },
+    {
+      "file": "drivers/clk/hobot/laintpll.c",
+      "op": "include",
+      "header": "<linux/io.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/fracpll.c",
+      "op": "include",
+      "header": "<linux/io.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/common.c",
+      "op": "include",
+      "header": "<linux/io.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/laintpll.c",
+      "op": "determine_rate wrapper",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/laintpll.c",
+      "pattern": ".round_rate = &laintpll_round_rate,",
+      "replacement": ".determine_rate = &laintpll_determine_rate,",
+      "occurrences": 1,
+      "applied": true,
+      "expected": 1,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "file_operations -> proc_ops",
+      "structures": 5,
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "file_operations -> proc_ops",
+      "structures": 6,
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "pattern": "class_create(THIS_MODULE, \"x2_bif\")",
+      "replacement": "class_create(\"x2_bif\")",
+      "occurrences": 2,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "pattern": "class_create(THIS_MODULE, \"x2_bif\")",
+      "replacement": "class_create(\"x2_bif\")",
+      "occurrences": 0,
+      "applied": false,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot_codec.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/dummy-cpudai.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-i2s-dma.c",
+      "pattern": "struct timespec",
+      "replacement": "struct timespec64",
+      "occurrences": 6,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-i2s-dma.c",
+      "op": "include",
+      "header": "<linux/time64.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_framemgr.h",
+      "pattern": "struct timespec",
+      "replacement": "struct timespec64",
+      "occurrences": 0,
+      "applied": false,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_framemgr.h",
+      "op": "include time64.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_group_api.h",
+      "pattern": "struct timespec",
+      "replacement": "struct timespec64",
+      "occurrences": 0,
+      "applied": false,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_group_api.h",
+      "op": "include time64.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "include",
+      "header": "<linux/vmalloc.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "include",
+      "header": "<linux/timekeeping.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "include",
+      "header": "<linux/time64.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "include",
+      "header": "<linux/io.h>",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "__kernel_time_t",
+      "replacement": "time64_t",
+      "occurrences": 1,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "struct timeval tmp_tv;",
+      "replacement": "struct timespec64 tmp_tv;",
+      "occurrences": 1,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "do_gettimeofday(&tmp_tv);",
+      "replacement": "ktime_get_real_ts64(&tmp_tv);",
+      "occurrences": 1,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "vma->vm_flags |= VM_IO | VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP;",
+      "replacement": "vm_flags_set(vma, vma->vm_flags | VM_IO | VM_PFNMAP |\n\t\t\t\tVM_DONTEXPAND | VM_DON",
+      "occurrences": 1,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "devm_ioremap_nocache",
+      "replacement": "devm_ioremap",
+      "occurrences": 1,
+      "applied": true,
+      "expected": null,
+      "matches_expected": true
+    }
+  ],
+  "caveat": "adaptations verified against v7.3 headers; some are semantic approximations (clk determine_rate) and need review"
+}
