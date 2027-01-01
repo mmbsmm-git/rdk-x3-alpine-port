@@ -27,20 +27,14 @@ EVIDENCE = [
 CM = os.path.join(K, "drivers/media/platform/hobot/common_api/Makefile")
 s = open(CM, errors='replace').read()
 if "hobot_common_api-objs" in s and "ifneq ($(KERNELRELEASE),)" in s:
-    # keep only the lines inside the Kbuild branch, dropping the external-module
-    # else branch (which belongs to the official standalone testbench build)
-    L = s.splitlines(keepends=True)
-    out, in_kb = [], False
-    for l in L:
-        if l.startswith("ifneq ($(KERNELRELEASE),)"):
-            in_kb = True; continue
-        if in_kb and l.startswith("else"):
-            in_kb = False; continue
-        if in_kb and l.startswith("endif"):
-            in_kb = False; continue
-        if in_kb or (not in_kb and l.startswith(("#", "\n", "ccflags", "subdir"))):
-            out.append(l)
-    open(CM, 'w').write(''.join(out))
+    # Rewrite as the official Kbuild branch only (the else branch is the
+    # standalone testbench build). Preserve C3c's compat-header ccflags line.
+    cc = "\n".join(l for l in s.splitlines() if l.startswith("ccflags-y")) + "\n"
+    body = ("#\n# Makefile for the Linux Kernel IPS specific device drivers.\n#\n"
+            "obj-y += hobot_common_api.o\n"
+            "hobot_common_api-objs := vio_framemgr.o vio_hw_common_api.o vio_group_api.o\n"
+            "ifeq ($(CONFIG_HOBOT_GCOV_AVIO),y)\nGCOV_PROFILE := y\nendif\n")
+    open(CM, 'w').write(body + cc)
     log.append({"file": "drivers/media/platform/hobot/common_api/Makefile",
                 "op": "unwrap Kbuild branch (7.3 KERNELRELEASE empty on fresh tree)",
                 "applied": True})
