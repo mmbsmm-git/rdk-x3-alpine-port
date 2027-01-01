@@ -27,6 +27,11 @@ echo "=== 2. Kconfig / Makefile wiring (the ONLY new lines)" | tee -a "$LOG"
 # Wiring adaptation #1: 4.14 Kconfig uses the obsolete "---help---" keyword;
 # 7.3's Kconfig parser rejects it ("unknown statement ---help---").
 sed -i 's/^\s*---help---\s*$/help/' "$K/drivers/staging/android/ion/Kconfig"
+# Wiring adaptation #2: HAVE_MEMBLOCK was removed by 7.3 (only
+# HAVE_MEMBLOCK_PHYS_MAP remains in mm/Kconfig); memblock is unconditional now.
+sed -i 's/depends on HAVE_MEMBLOCK && HAS_DMA && MMU/depends on HAS_DMA \&\& MMU/' \
+  "$K/drivers/staging/android/ion/Kconfig"
+grep -n '^depends on' "$K/drivers/staging/android/ion/Kconfig" | head -8 | tee -a "$LOG"
 grep -n '^help$' "$K/drivers/staging/android/ion/Kconfig" | head -3 | tee -a "$LOG"
 printf '\nsource "drivers/staging/android/ion/Kconfig"\n' >> "$K/drivers/staging/Kconfig"
 printf '\nobj-$(CONFIG_ION) += android/ion/\n' >> "$K/drivers/staging/Makefile"
