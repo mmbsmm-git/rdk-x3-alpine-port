@@ -31,7 +31,7 @@ jobs:
           tar -xf bsp/linux-7.3.tar.xz -C bsp/linux-7.3 --strip-components=1
           curl -fsSL --retry 3 -o report/alpine-lts.aarch64.config \
             https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/linux-lts/lts.aarch64.config
-      - name: C1/C2 portability chain (verified 0-error state: c2j)
+      - name: C1/C2 portability chain (c2j 0-error state)
         run: |
           bash tools/ion_stage1.sh > report/c3_graft.log 2>&1 || true
           python3 tools/hobot_c2_wire.py || true
