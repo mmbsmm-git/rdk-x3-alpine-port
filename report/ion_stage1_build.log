@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: GPL-2.0
+VERSION = 4
+PATCHLEVEL = 14
+SUBLEVEL = 87
+EXTRAVERSION =
+NAME = Petit Gorille
+# SPDX-License-Identifier: GPL-2.0
+VERSION = 7
+PATCHLEVEL = 3
+SUBLEVEL = 0
+EXTRAVERSION =
+NAME = Baby Opossum Posse
+cross: aarch64-linux-gnu-  jobs: 4
+aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+=== 1. graft official ION files (verbatim, no edits)
+=== 2. Kconfig / Makefile wiring (the ONLY new lines)
+=== 3. base config = Alpine lts.aarch64.config, enable ION heaps
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/menu.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTLD  scripts/kconfig/conf
+drivers/staging/android/ion/Kconfig:6: syntax error
+drivers/staging/android/ion/Kconfig:6: unknown statement "---help---"
+drivers/staging/android/ion/Kconfig:7:warning: ignoring unsupported character ','
+drivers/staging/android/ion/Kconfig:7: unknown statement "Chose"
+drivers/staging/android/ion/Kconfig:8: unknown statement "used"
+drivers/staging/android/ion/Kconfig:9:warning: ignoring unsupported character '.'
+drivers/staging/android/ion/Kconfig:9: unknown statement "from"
+drivers/staging/android/ion/Kconfig:10:warning: multi-line strings not supported
+drivers/staging/android/ion/Kconfig:10: unknown statement "If"
+drivers/staging/android/ion/Kconfig:11:warning: ignoring unsupported character '.'
+drivers/staging/android/ion/Kconfig:11: unknown statement "say"
+make[2]: *** [scripts/kconfig/Makefile:85: olddefconfig] Error 1
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:766: olddefconfig] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+drivers/staging/android/ion/Kconfig:6: syntax error
+drivers/staging/android/ion/Kconfig:6: unknown statement "---help---"
+drivers/staging/android/ion/Kconfig:7:warning: ignoring unsupported character ','
+drivers/staging/android/ion/Kconfig:7: unknown statement "Chose"
+drivers/staging/android/ion/Kconfig:8: unknown statement "used"
+drivers/staging/android/ion/Kconfig:9:warning: ignoring unsupported character '.'
+drivers/staging/android/ion/Kconfig:9: unknown statement "from"
+drivers/staging/android/ion/Kconfig:10:warning: multi-line strings not supported
+drivers/staging/android/ion/Kconfig:10: unknown statement "If"
+drivers/staging/android/ion/Kconfig:11:warning: ignoring unsupported character '.'
+drivers/staging/android/ion/Kconfig:11: unknown statement "say"
+make[2]: *** [scripts/kconfig/Makefile:85: olddefconfig] Error 1
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:766: olddefconfig] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+CONFIG_CMA_AREAS=7
+CONFIG_ION=y
+CONFIG_ION_SYSTEM_HEAP=y
+CONFIG_ION_CARVEOUT_HEAP=y
+CONFIG_ION_CHUNK_HEAP=y
+CONFIG_ION_CMA_HEAP=y
+CONFIG_DMA_CMA=y
+CONFIG_CMA=y
+=== 4. prepare (real, required by Kbuild)
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  SYNC    include/config/auto.conf.cmd
+drivers/staging/android/ion/Kconfig:6: syntax error
+drivers/staging/android/ion/Kconfig:6: unknown statement "---help---"
+drivers/staging/android/ion/Kconfig:7:warning: ignoring unsupported character ','
+drivers/staging/android/ion/Kconfig:7: unknown statement "Chose"
+drivers/staging/android/ion/Kconfig:8: unknown statement "used"
+drivers/staging/android/ion/Kconfig:9:warning: ignoring unsupported character '.'
+drivers/staging/android/ion/Kconfig:9: unknown statement "from"
+drivers/staging/android/ion/Kconfig:10:warning: multi-line strings not supported
+drivers/staging/android/ion/Kconfig:10: unknown statement "If"
+drivers/staging/android/ion/Kconfig:11:warning: ignoring unsupported character '.'
+drivers/staging/android/ion/Kconfig:11: unknown statement "say"
+make[3]: *** [scripts/kconfig/Makefile:85: syncconfig] Error 1
+make[2]: *** [Makefile:766: syncconfig] Error 2
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:906: include/config/auto.conf.cmd] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+PREPARE FAILED (captured)
+=== 5. REAL cross compile of the 11 official ION files
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[1]: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/staging/android/ion'
+***
+***  ERROR: Kernel configuration is invalid. The following files are missing:
+***    - /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/include/generated/autoconf.h
+***    - /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/include/generated/rustc_cfg
+***    - /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/include/config/auto.conf
+***  Run "make oldconfig && make prepare" on kernel source to fix it.
+***
+/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:810: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/include/config/auto.conf: No such file or directory
+make[2]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:924: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/include/config/auto.conf] Error 1
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/staging/android/ion'
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+MAKE_EXIT=2
