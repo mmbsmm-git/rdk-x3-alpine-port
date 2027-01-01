@@ -13,10 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Toolchain
         run: |
-          timeout 300 sudo apt-get update -qq || true
-          timeout 600 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
-            gcc-aarch64-linux-gnu bison flex bc libssl-dev libelf-dev \
-            zstd xz-utils cpio kmod python3 || true
+          echo "=== runner-provided tools ==="
+          for t in aarch64-linux-gnu-gcc gcc make bc bison flex python3; do
+            printf '%-26s' "$t"; command -v "$t" || echo MISSING
+          done
+          if ! command -v aarch64-linux-gnu-gcc >/dev/null; then
+            timeout 240 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+              --no-install-recommends gcc-aarch64-linux-gnu || true
+          fi
           aarch64-linux-gnu-gcc --version | head -1
       - name: Obtain official 4.14.87 BSP source + exact Alpine 7.3 tree
         run: |
