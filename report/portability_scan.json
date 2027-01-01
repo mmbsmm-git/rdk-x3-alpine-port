@@ -1,0 +1,6595 @@
+{
+  "official_4_14_source": "D-Robotics/kernel main (4.14.87, all branches)",
+  "alpine_7_3_source": "cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz (aports 3.25-stable linux-lts 7.3.11-r0)",
+  "hobot_source_files": 879,
+  "c_files": 445,
+  "dts_files": 21,
+  "private_headers_missing_upstream": [
+    [
+      "linux/ion.h",
+      24
+    ],
+    [
+      "soc/hobot/diag.h",
+      21
+    ],
+    [
+      "vio_group_api.h",
+      19
+    ],
+    [
+      "linux/completion.h",
+      15
+    ],
+    [
+      "vio_config.h",
+      12
+    ],
+    [
+      "./hobot-i2s.h",
+      9
+    ],
+    [
+      "vio_framemgr.h",
+      8
+    ],
+    [
+      "linux/version.h",
+      8
+    ],
+    [
+      "hobot-clk-xj3.dtsi",
+      7
+    ],
+    [
+      "hobot-pinctrl-xj3.dtsi",
+      7
+    ],
+    [
+      "hobot-xj3.dtsi",
+      7
+    ],
+    [
+      "bpu_core.h",
+      7
+    ],
+    [
+      "soc/hobot/hobot_bus.h",
+      6
+    ],
+    [
+      "vio_hw_common_api.h",
+      6
+    ],
+    [
+      "hobot_isp_reg_dma.h",
+      5
+    ],
+    [
+      "bpu.h",
+      5
+    ],
+    [
+      "bpu_ctrl.h",
+      5
+    ],
+    [
+      "runtime_initialization_settings.h",
+      4
+    ],
+    [
+      "application_command_api.h",
+      4
+    ],
+    [
+      "acamera_calibrations.h",
+      4
+    ],
+    [
+      "soc/hobot/hobot_mipi_dphy.h",
+      4
+    ],
+    [
+      "hobot_vpu_utils.h",
+      4
+    ],
+    [
+      "soc/hobot/hobot_iar.h",
+      4
+    ],
+    [
+      "hobot-xj3-xvb.dtsi",
+      3
+    ],
+    [
+      "noise_reduction_fsm.h",
+      3
+    ],
+    [
+      "hobot_jpu_debug.h",
+      3
+    ],
+    [
+      "hobot_mipi_utils.h",
+      3
+    ],
+    [
+      "hobot_dev_sif.h",
+      3
+    ],
+    [
+      "hobot_vpu_debug.h",
+      3
+    ],
+    [
+      "soc/hobot/hobot_bifspi.h",
+      3
+    ],
+    [
+      "hobot-i2s.h",
+      3
+    ],
+    [
+      "hobot_dev_ipu.h",
+      2
+    ],
+    [
+      "acamera_calibration.h",
+      2
+    ],
+    [
+      "hobot_isp_reg_dma_regset.h",
+      2
+    ],
+    [
+      "hobot_jpu_ctl.h",
+      2
+    ],
+    [
+      "hobot_jpu_pm.h",
+      2
+    ],
+    [
+      "hobot_jpu_utils.h",
+      2
+    ],
+    [
+      "hobot_mipi_dev_regs.h",
+      2
+    ],
+    [
+      "hobot_mipi_host_regs.h",
+      2
+    ],
+    [
+      "soc/hobot/hobot_ips_x2.h",
+      2
+    ]
+  ],
+  "api_calls_not_in_7_3": [
+    [
+      "ion_alloc",
+      12
+    ],
+    [
+      "ion_client_create",
+      12
+    ],
+    [
+      "clk_get_register_base",
+      11
+    ],
+    [
+      "ion_free",
+      11
+    ],
+    [
+      "ion_phys",
+      11
+    ],
+    [
+      "ion_client_destroy",
+      11
+    ],
+    [
+      "ion_check_in_heap_carveout",
+      9
+    ],
+    [
+      "devm_ioremap_nocache",
+      8
+    ],
+    [
+      "ion_map_kernel",
+      8
+    ],
+    [
+      "ion_unmap_kernel",
+      6
+    ],
+    [
+      "of_get_named_gpio",
+      6
+    ],
+    [
+      "ion_dcache_flush",
+      5
+    ],
+    [
+      "ion_dcache_invalid",
+      5
+    ],
+    [
+      "devm_gpio_request",
+      5
+    ],
+    [
+      "clk_get_ipsregister_base",
+      4
+    ],
+    [
+      "dma_writer_return_metadata",
+      4
+    ],
+    [
+      "dma_isp_reg_dma_sram_ch_en_read",
+      4
+    ],
+    [
+      "ion_buffer_cached",
+      4
+    ],
+    [
+      "ion_heap_buffer_zero",
+      4
+    ],
+    [
+      "clk_readl",
+      3
+    ],
+    [
+      "clk_writel",
+      3
+    ],
+    [
+      "dma_writer_configure_pipe",
+      3
+    ],
+    [
+      "dma_writer_config_done",
+      3
+    ],
+    [
+      "dma_reader_output",
+      3
+    ],
+    [
+      "dma_writer_exit",
+      3
+    ],
+    [
+      "dma_writer_get_ptr_settings",
+      3
+    ],
+    [
+      "dma_writer_get_settings",
+      3
+    ],
+    [
+      "dma_writer_init",
+      3
+    ],
+    [
+      "dma_writer_process_interrupt",
+      3
+    ],
+    [
+      "dma_writer_set_initialized",
+      3
+    ],
+    [
+      "dma_writer_set_settings",
+      3
+    ],
+    [
+      "dma_writer_request_interrupt",
+      3
+    ],
+    [
+      "dma_writer_update_address_interrupt",
+      3
+    ],
+    [
+      "ion_device_add_heap",
+      3
+    ],
+    [
+      "ion_heap_pages_zero",
+      3
+    ],
+    [
+      "dma_writer_clear",
+      2
+    ],
+    [
+      "dma_writer_disable",
+      2
+    ],
+    [
+      "dma_writer_fr_dma_disable",
+      2
+    ],
+    [
+      "dma_writer_get_fsm_common",
+      2
+    ],
+    [
+      "dma_writer_update_state",
+      2
+    ],
+    [
+      "dma_writer_create",
+      2
+    ],
+    [
+      "dma_writer_fsm_clear",
+      2
+    ],
+    [
+      "dma_writer_fsm_get_param",
+      2
+    ],
+    [
+      "dma_writer_fsm_init",
+      2
+    ],
+    [
+      "dma_writer_fsm_process_event",
+      2
+    ],
+    [
+      "dma_writer_fsm_set_param",
+      2
+    ],
+    [
+      "dma_writer_deinit",
+      2
+    ],
+    [
+      "dma_writer_fsm_process_interrupt",
+      2
+    ],
+    [
+      "dma_isp_dma_int_read",
+      2
+    ],
+    [
+      "dma_isp_read_32",
+      2
+    ],
+    [
+      "dma_isp_reg_clr_int_write",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_recv_size_write",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_recv_size_write_ch1",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_recv_size_write_ch2",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_recv_size_write_ch3",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_sram_ch_en_write",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_sram_ch_sel_write",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_tran_size_write",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_tran_size_write_ch1",
+      2
+    ],
+    [
+      "dma_isp_reg_dma_tran_size_write_ch2",
+      2
+    ]
+  ],
+  "per_file": [
+    {
+      "file": "drivers/clk/hobot/bus-clk-x3.c",
+      "private_headers": [
+        "soc/hobot/hobot_bus.h"
+      ],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/clk/hobot/clk-test.c",
+      "private_headers": [],
+      "api_calls": 27,
+      "api_not_in_7_3": [
+        "clk_divider_test",
+        "clk_gate_disable_test",
+        "clk_gate_enable_test",
+        "clk_mux_test",
+        "clk_pll_disable_test",
+        "clk_pll_enable_test",
+        "clk_pll_test",
+        "clk_test_exit",
+        "clk_test_init",
+        "clk_test_open",
+        "clk_test_probe",
+        "clk_test_remove",
+        "clk_test_write"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/cnn-clk-x3.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": [
+        "of_hobot_cnnclk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/common.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": [
+        "clk_get_ipsregister_base",
+        "clk_get_register_base"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/common.h",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": [
+        "clk_get_ipsregister_base",
+        "clk_get_register_base"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/cpu-clk-x2.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": [
+        "of_hobot_armcpuclk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/cpu-clk-x3.c",
+      "private_headers": [],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "of_hobot_cpuclk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/div-comm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/clk/hobot/div-comm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/clk/hobot/div-gate.c",
+      "private_headers": [],
+      "api_calls": 16,
+      "api_not_in_7_3": [
+        "clk_get_ipsregister_base",
+        "clk_get_register_base",
+        "clk_readl",
+        "clk_writel",
+        "of_hobot_div_gate_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/divider.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "of_hobot_divider_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/dmc-clk.c",
+      "private_headers": [
+        "soc/hobot/hobot_bus.h"
+      ],
+      "api_calls": 7,
+      "api_not_in_7_3": [
+        "of_hobot_dmc_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/endiv.c",
+      "private_headers": [],
+      "api_calls": 16,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "clk_readl",
+        "clk_writel",
+        "of_hobot_endiv_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/fixed-clk.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": [
+        "of_hobot_fixed_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/fixed-factor.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "clk_readl",
+        "clk_writel",
+        "of_hobot_fixed_factor_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/fracpll.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "of_hobot_fracpll_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/gate.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "clk_get_ipsregister_base",
+        "clk_get_register_base",
+        "of_hobot_gate_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/gpio.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "of_hobot_gpio_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/laintpll.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "clk_lainpll_wait_lock",
+        "of_hobot_laintpll_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/clk/hobot/mux.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "clk_get_register_base",
+        "of_hobot_mux_clk_setup"
+      ]
+    },
+    {
+      "file": "drivers/md/hobot/aes_key_bind_socuid.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_framemgr.c",
+      "private_headers": [
+        "vio_framemgr.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_framemgr.h",
+      "private_headers": [
+        "vio_config.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_group_api.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_group_api.h",
+      "private_headers": [
+        "vio_config.h",
+        "vio_framemgr.h"
+      ],
+      "api_calls": 3,
+      "api_not_in_7_3": [
+        "ion_check_in_heap_carveout",
+        "ion_dcache_flush",
+        "ion_dcache_invalid"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_hw_common_api.c",
+      "private_headers": [
+        "vio_config.h",
+        "vio_hw_common_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_hw_common_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_dev.c",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache",
+        "ion_check_in_heap_carveout"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_dev.h",
+      "private_headers": [
+        "vio_config.h",
+        "vio_framemgr.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_hw_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_hw_reg.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_hw_reg.h",
+      "private_headers": [
+        "vio_hw_common_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/hmipc/hmipc.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_dev_ips.c",
+      "private_headers": [
+        "hobot_dev_ips.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_dev_ips.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_ips_hw_reg.c",
+      "private_headers": [
+        "hobot_ips_hw_reg.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_ips_hw_reg.h",
+      "private_headers": [
+        "vio_hw_common_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/ips_hw_api.h",
+      "private_headers": [
+        "vio_config.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "private_headers": [
+        "hobot_dev_ipu.h",
+        "linux/ion.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 18,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache",
+        "ion_alloc",
+        "ion_check_in_heap_carveout",
+        "ion_client_create",
+        "ion_free",
+        "ion_phys"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.h",
+      "private_headers": [
+        "linux/ion.h",
+        "vio_config.h",
+        "vio_framemgr.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.c",
+      "private_headers": [
+        "hobot_ipu_hw_reg.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.h",
+      "private_headers": [
+        "hobot_dev_ipu.h",
+        "vio_hw_common_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/ipu_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/ipu_hw_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/camera_ctrl.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/camera_dev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/camera_i2c.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/camera_spi.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/camera_subdev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/camera_sys_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/inc/serdes_dev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/camera_ctrl.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/camera_dev.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/camera_i2c.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/camera_spi.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/camera_subdev.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/camera_sys_api.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/common/src/serdes_dev.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/acamera_dwe_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/buffer_v4l2_stream.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/buffer_vb2.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/dis_base_io.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/dwe_char.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/dwe_dev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/dwe_subdev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/ldc_base_io.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/system_dwe_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/inc/system_hw_io.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/src/fw/buffer_v4l2_stream.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/src/fw/buffer_vb2.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/src/fw/dwe_char.c",
+      "private_headers": [
+        "linux/completion.h",
+        "linux/version.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 21,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/src/fw/system_dwe_api.c",
+      "private_headers": [
+        "linux/ion.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 7,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys",
+        "ion_unmap_kernel"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/src/platfrom/dwe_dev.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/dwe/src/platfrom/dwe_subdev.c",
+      "private_headers": [
+        "soc/hobot/diag.h",
+        "vio_config.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/app/soc_iq.c",
+      "private_headers": [
+        "acamera_calibration.h",
+        "runtime_initialization_settings.h"
+      ],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/app/soc_iq.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/acamera_calibration.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/acamera_calibrations_dynamic_fs_lin_dummy.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/acamera_calibrations_dynamic_linear_dummy.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/acamera_calibrations_static_fs_lin_dummy.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/acamera_calibrations_static_linear_dummy.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/acamera_get_calibrations_dummy.c",
+      "private_headers": [
+        "acamera_calibration.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/calib_chardev.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/calibration/calib_chardev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/fw/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/iq/src/fw/runtime_initialization_settings.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/app/soc_lens.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/app/soc_lens.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/inc/api/acamera_lens_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_api.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_char.c",
+      "private_headers": [
+        "linux/completion.h",
+        "linux/version.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_char.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_driver.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_driver.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_gpio.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_gpio.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_i2c.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_i2c.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_ops.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_ops.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_pwm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/af_driver/lens_pwm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/lens_init.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/null_vcm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/driver/lens/null_vcm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/fw/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/lens/src/fw/runtime_initialization_settings.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/log_list/acamera_logger.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/log_list/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/log_list/acamera_logger_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/log_list/system_log.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/log_list/system_log.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/app/soc_sensor.c",
+      "private_headers": [
+        "runtime_initialization_settings.h"
+      ],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/app/soc_sensor.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/Dummy_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/Dummy_drv.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/Dummy_seq.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/sensor_i2c.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/sensor_i2c.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/user_sensor/camera_subdev.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/user_sensor/camera_subdev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/driver/sensor/user_sensor/common_subdev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/fw/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/subdev/sensor/src/fw/runtime_initialization_settings.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_chardev.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_chardev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_connection.c",
+      "private_headers": [
+        "application_command_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_connection.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_control_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_tuning.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/acamera_tuning.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/application_command_api.c",
+      "private_headers": [
+        "application_command_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/control/application_command_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/ctxsv/isp_ctxsv.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/ctxsv/isp_ctxsv.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/main_firmware.c",
+      "private_headers": [
+        "acamera_connection.h",
+        "application_command_api.h",
+        "runtime_initialization_settings.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/main_kernel_juno_v4l2.c",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 14,
+      "api_not_in_7_3": [
+        "v4l2_async_notifier_register",
+        "v4l2_async_notifier_unregister"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/runtime_initialization_settings.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/soc_iq.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/soc_lens.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/soc_sensor.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/fw-interface.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/fw-interface.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2-common.h",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2-ctrl.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2-ctrl.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2-stream.c",
+      "private_headers": [],
+      "api_calls": 15,
+      "api_not_in_7_3": [
+        "dma_writer_clear",
+        "dma_writer_configure_pipe",
+        "dma_writer_return_metadata",
+        "ion_alloc",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys",
+        "ion_unmap_kernel",
+        "v4l2_get_timestamp"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2-stream.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 18,
+      "api_not_in_7_3": [
+        "dma_writer_disable"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-v4l2.h",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-vb2.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/app/v4l2_interface/isp-vb2.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/acamera_firmware_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_command_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_firmware_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_firmware_settings.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_lens_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_sbus_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_sensor_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/api/acamera_types.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_aexp_hist_stats_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_ca_correction_filter_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_ca_correction_mesh_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_cmd_queues_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_decompander0_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_decompander1_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_dpc_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_ds1_gamma_rgb_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_ds1_scaler_hfilt_coefmem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_ds1_scaler_vfilt_coefmem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_fr_gamma_rgb_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_ihist_stats_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_iridix_fp1_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_iridix_rp_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_isp1_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_isp_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_isp_core_nomem_settings.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_lumvar_stats_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_lut3d_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_mesh_shading_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_metering_stats_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/isp/acamera_radial_shading_mem_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_calibdev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_chardev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_control.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_dma.h",
+      "private_headers": [
+        "hobot_isp_reg_dma.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_hw_io.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_i2c.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_interrupts.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_profiler.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_semaphore.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_sensor.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_spi.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_spinlock.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_stdlib.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_sw_io.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_timer.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_uart.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/inc/sys/system_user2kernel.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/calibration/acamera_get_calibrations_v4l2.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/calibration/soc_iq_calibrations.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/driver/lens/lens_init.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/driver/lens/v4l2_vcm.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/driver/lens/v4l2_vcm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/driver/sensor/V4L2_drv.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/driver/sensor/V4L2_seq.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw/acamera_logger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw/acamera_math.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw/sensor_init.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera.c",
+      "private_headers": [
+        "acamera_calibrations.h",
+        "application_command_api.h",
+        "hobot_isp_reg_dma.h",
+        "runtime_initialization_settings.h",
+        "soc/hobot/diag.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 8,
+      "api_not_in_7_3": [
+        "dma_channel_addresses_setup",
+        "dma_complete_context_func",
+        "dma_complete_metering_func",
+        "dma_isp_reg_dma_sram_ch_en_read",
+        "dma_writer_config_done",
+        "dma_writer_configure_pipe",
+        "dma_writer_fr_dma_disable",
+        "dma_writer_status"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_bit_mask.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_calibrations.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_calibrations.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_command_api.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_reader_output"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_command_api_impl.c",
+      "private_headers": [
+        "acamera_calibrations.h",
+        "revision.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": [
+        "dma_reader_output",
+        "dma_writer_single_frame"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_command_api_impl.h",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_reader_output"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_ctrl_channel.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_ctrl_channel_k2u.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_event_queue.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_event_queue.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_fsm_mgr.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_writer_get_fsm_common"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_fsm_mgr.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_fw.c",
+      "private_headers": [
+        "hobot_isp_reg_dma.h"
+      ],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_raw_capture_init"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_fw.h",
+      "private_headers": [
+        "acamera_calibrations.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_loop_buf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_loop_buf.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_math.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_mem_access.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_sbus.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_sbus_isp.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_sbus_isp.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_sbus_isp_sw.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_sbus_isp_sw.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/acamera_sbus_mem.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/ae_manual_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/ae_manual_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/ae_manual_func.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/ae_manual_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/af_manual_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/af_manual_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/af_manual_func.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/af_manual_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/awb_manual_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/awb_manual_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/awb_manual_func.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/awb_manual_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/cmos_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/cmos_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/cmos_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/cmos_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/color_matrix_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/color_matrix_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/color_matrix_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/color_matrix_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/crop_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/crop_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/crop_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/crop_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 24,
+      "api_not_in_7_3": [
+        "dma_writer_clear",
+        "dma_writer_config_done",
+        "dma_writer_configure_frame_writer",
+        "dma_writer_configure_pipe",
+        "dma_writer_disable",
+        "dma_writer_done_process",
+        "dma_writer_error_process",
+        "dma_writer_exit",
+        "dma_writer_fr_dma_disable",
+        "dma_writer_free_default_frame",
+        "dma_writer_get_ptr_settings",
+        "dma_writer_get_settings",
+        "dma_writer_init",
+        "dma_writer_initialize_reg_ops",
+        "dma_writer_pipe_process_interrupt",
+        "dma_writer_process_interrupt",
+        "dma_writer_return_metadata",
+        "dma_writer_set_initialized",
+        "dma_writer_set_settings",
+        "dma_writer_stream_get_frame",
+        "dma_writer_stream_put_frame",
+        "dma_writer_stream_release_frame",
+        "dma_writer_update_state",
+        "ion_check_in_heap_carveout"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer.h",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_writer_update_state"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer_api.h",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "dma_writer_create",
+        "dma_writer_exit",
+        "dma_writer_get_ptr_settings",
+        "dma_writer_get_settings",
+        "dma_writer_init",
+        "dma_writer_pipe_initialized",
+        "dma_writer_process_interrupt",
+        "dma_writer_reset",
+        "dma_writer_return_metadata",
+        "dma_writer_set_initialized",
+        "dma_writer_set_settings"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer_fsm.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": [
+        "dma_writer_fsm_clear",
+        "dma_writer_fsm_get_param",
+        "dma_writer_fsm_init",
+        "dma_writer_fsm_process_event",
+        "dma_writer_fsm_set_param",
+        "dma_writer_request_interrupt"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer_fsm.h",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "dma_writer_deinit",
+        "dma_writer_fsm_clear",
+        "dma_writer_fsm_get_param",
+        "dma_writer_fsm_init",
+        "dma_writer_fsm_process_event",
+        "dma_writer_fsm_process_interrupt",
+        "dma_writer_fsm_set_param",
+        "dma_writer_request_interrupt",
+        "dma_writer_update_address_interrupt"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer_func.c",
+      "private_headers": [],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "dma_writer_create",
+        "dma_writer_deinit",
+        "dma_writer_exit",
+        "dma_writer_fsm_process_interrupt",
+        "dma_writer_get_ptr_settings",
+        "dma_writer_get_settings",
+        "dma_writer_init",
+        "dma_writer_process_interrupt",
+        "dma_writer_request_interrupt",
+        "dma_writer_return_metadata",
+        "dma_writer_set_initialized",
+        "dma_writer_set_settings",
+        "dma_writer_update_address_interrupt"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/dma_writer_intf.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_writer_get_fsm_common"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/fsm_intf.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/fsm_param.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_writer_update_address_interrupt"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/fsm_param.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/fsm_param_id.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/fsm_util.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/fsm_util.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/gamma_manual_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/gamma_manual_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/gamma_manual_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/gamma_manual_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/general_fsm.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_writer_config_done"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/general_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/general_func.c",
+      "private_headers": [
+        "acamera_ca_correction_filter_mem_config.h",
+        "acamera_ca_correction_mesh_mem_config.h",
+        "linux/ion.h"
+      ],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "ion_check_in_heap_carveout"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/general_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/iridix8_manual_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/iridix8_manual_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/iridix8_manual_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/iridix8_manual_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/isp_config_seq.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/ldc_manual_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/ldc_manual_func.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/matrix_yuv_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/matrix_yuv_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/matrix_yuv_func.c",
+      "private_headers": [
+        "acamera_calibrations.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/matrix_yuv_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/metadata_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/metadata_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/metadata_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/metadata_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/metadata_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/monitor_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/monitor_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/monitor_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/monitor_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/noise_reduction_fsm.c",
+      "private_headers": [
+        "noise_reduction_fsm.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/noise_reduction_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/noise_reduction_func.c",
+      "private_headers": [
+        "noise_reduction_fsm.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/noise_reduction_intf.c",
+      "private_headers": [
+        "noise_reduction_fsm.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/revision.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sbuf.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sbuf_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sbuf_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sbuf_func.c",
+      "private_headers": [
+        "linux/version.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sbuf_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sensor_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sensor_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sensor_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sensor_init.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sensor_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sharpening_fsm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sharpening_fsm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sharpening_func.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/fw_lib/sharpening_intf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/hobot_isp_reg_dma.c",
+      "private_headers": [
+        "hobot_isp_reg_dma.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 26,
+      "api_not_in_7_3": [
+        "dma_isp_dma_int_read",
+        "dma_isp_read_32",
+        "dma_isp_reg_clr_int_write",
+        "dma_isp_reg_dma_recv_size_write",
+        "dma_isp_reg_dma_recv_size_write_ch1",
+        "dma_isp_reg_dma_recv_size_write_ch2",
+        "dma_isp_reg_dma_recv_size_write_ch3",
+        "dma_isp_reg_dma_sram_ch_en_write",
+        "dma_isp_reg_dma_sram_ch_sel_write",
+        "dma_isp_reg_dma_tran_size_write",
+        "dma_isp_reg_dma_tran_size_write_ch1",
+        "dma_isp_reg_dma_tran_size_write_ch2",
+        "dma_isp_reg_dma_tran_size_write_ch3",
+        "dma_isp_reg_load_ahb_addr_write",
+        "dma_isp_reg_load_ahb_addr_write_ch1",
+        "dma_isp_reg_load_ahb_addr_write_ch2",
+        "dma_isp_reg_load_ahb_addr_write_ch3",
+        "dma_isp_reg_load_sram_addr_write",
+        "dma_isp_reg_load_sram_addr_write_ch1",
+        "dma_isp_reg_load_sram_addr_write_ch2",
+        "dma_isp_reg_load_sram_addr_write_ch3",
+        "dma_isp_reg_mask_int_write",
+        "dma_isp_reg_start_dma_read",
+        "dma_isp_reg_start_dma_write",
+        "dma_isp_write_32"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/hobot_isp_reg_dma.h",
+      "private_headers": [
+        "hobot_isp_reg_dma_regset.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/hobot_isp_reg_dma_regset.h",
+      "private_headers": [],
+      "api_calls": 57,
+      "api_not_in_7_3": [
+        "dma_isp_dma_int_read",
+        "dma_isp_read_32",
+        "dma_isp_reg_arbiter_bypass_read",
+        "dma_isp_reg_arbiter_bypass_write",
+        "dma_isp_reg_clr_int_read",
+        "dma_isp_reg_clr_int_write",
+        "dma_isp_reg_cmd_q_func_read",
+        "dma_isp_reg_cmd_q_func_write",
+        "dma_isp_reg_cmd_q_set_read",
+        "dma_isp_reg_cmd_q_set_write",
+        "dma_isp_reg_dma_mode_read",
+        "dma_isp_reg_dma_mode_write",
+        "dma_isp_reg_dma_recv_size_read",
+        "dma_isp_reg_dma_recv_size_read_ch1",
+        "dma_isp_reg_dma_recv_size_read_ch2",
+        "dma_isp_reg_dma_recv_size_read_ch3",
+        "dma_isp_reg_dma_recv_size_write",
+        "dma_isp_reg_dma_recv_size_write_ch1",
+        "dma_isp_reg_dma_recv_size_write_ch2",
+        "dma_isp_reg_dma_recv_size_write_ch3",
+        "dma_isp_reg_dma_sram_ch_en_read",
+        "dma_isp_reg_dma_sram_ch_en_write",
+        "dma_isp_reg_dma_sram_ch_sel_read",
+        "dma_isp_reg_dma_sram_ch_sel_write",
+        "dma_isp_reg_dma_sw_rst_read"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_chardev.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys",
+        "ion_unmap_kernel"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_control.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_dma.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "device_prep_dma_sg",
+        "dma_complete_func"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_hw_io.c",
+      "private_headers": [
+        "hobot_isp_reg_dma_regset.h"
+      ],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_isp_reg_dma_sram_ch_en_read"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_interrupts.c",
+      "private_headers": [
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_profiler.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_semaphore.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_spinlock.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_stdlib.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_sw_io.c",
+      "private_headers": [
+        "hobot_isp_reg_dma.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": [
+        "dma_isp_reg_dma_sram_ch_en_read",
+        "dma_isp_reg_dma_sram_ch_sel_read"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/v4l2_dev/src/platform/system_timer.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_ctl.c",
+      "private_headers": [
+        "hobot_jpu_ctl.h",
+        "hobot_jpu_debug.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_ctl.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_debug.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_dev.c",
+      "private_headers": [
+        "hobot_jpu_ctl.h",
+        "hobot_jpu_debug.h",
+        "hobot_jpu_pm.h",
+        "hobot_jpu_reg.h",
+        "hobot_jpu_utils.h",
+        "linux/version.h"
+      ],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "ion_client_create",
+        "ion_client_destroy"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_pm.c",
+      "private_headers": [
+        "hobot_jpu_debug.h",
+        "hobot_jpu_pm.h"
+      ],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_pm.h",
+      "private_headers": [
+        "hobot_jpu_utils.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_reg.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_user.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_utils.h",
+      "private_headers": [
+        "hobot_jpu_config.h",
+        "hobot_jpu_user.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dev.c",
+      "private_headers": [
+        "hobot_mipi_dev_regs.h",
+        "hobot_mipi_utils.h",
+        "soc/hobot/diag.h",
+        "soc/hobot/hobot_mipi_dev.h",
+        "soc/hobot/hobot_mipi_dphy.h"
+      ],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dev_regs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dphy.c",
+      "private_headers": [
+        "hobot_mipi_dev_regs.h",
+        "hobot_mipi_dphy_regs.h",
+        "hobot_mipi_host_regs.h",
+        "hobot_mipi_utils.h",
+        "soc/hobot/hobot_mipi_dphy.h"
+      ],
+      "api_calls": 9,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dphy_regs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "private_headers": [
+        "hobot_mipi_host_regs.h",
+        "hobot_mipi_utils.h",
+        "soc/hobot/diag.h",
+        "soc/hobot/hobot_ips_x2.h",
+        "soc/hobot/hobot_mipi_dphy.h",
+        "soc/hobot/hobot_mipi_host.h"
+      ],
+      "api_calls": 16,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host_regs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_utils.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_dev_osd.c",
+      "private_headers": [
+        "hobot_dev_osd.h"
+      ],
+      "api_calls": 12,
+      "api_not_in_7_3": [
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_dcache_flush",
+        "ion_dcache_invalid"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_dev_osd.h",
+      "private_headers": [
+        "../ipu/hobot_dev_ipu.h",
+        "../pym/hobot_dev_pym.h",
+        "hobot_osd_mem.h",
+        "hobot_osd_process.h",
+        "vio_config.h",
+        "vio_framemgr.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_osd_mem.c",
+      "private_headers": [
+        "hobot_osd_mem.h",
+        "vio_config.h"
+      ],
+      "api_calls": 6,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_dcache_flush",
+        "ion_dcache_invalid",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_osd_mem.h",
+      "private_headers": [
+        "linux/ion.h",
+        "vio_framemgr.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_osd_process.c",
+      "private_headers": [
+        "hobot_dev_osd.h",
+        "hobot_osd_process.h"
+      ],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "ion_dcache_flush"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_osd_process.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/osd_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/hobot_dev_pym.c",
+      "private_headers": [
+        "hobot_dev_pym.h",
+        "linux/ion.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 19,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache",
+        "ion_alloc",
+        "ion_check_in_heap_carveout",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_phys"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/hobot_dev_pym.h",
+      "private_headers": [
+        "linux/ion.h",
+        "vio_config.h",
+        "vio_framemgr.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/hobot_pym_hw_reg.c",
+      "private_headers": [
+        "hobot_pym_hw_reg.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/hobot_pym_hw_reg.h",
+      "private_headers": [
+        "hobot_dev_pym.h",
+        "vio_hw_common_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/pym_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/pym_hw_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/hobot_dev_sif.c",
+      "private_headers": [
+        "hobot_dev_sif.h",
+        "soc/hobot/diag.h",
+        "soc/hobot/hobot_mipi_host.h"
+      ],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache",
+        "ion_check_in_heap_carveout",
+        "ion_dcache_invalid"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/hobot_dev_sif.h",
+      "private_headers": [
+        "vio_config.h",
+        "vio_framemgr.h",
+        "vio_group_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/hobot_sif_hw_reg.c",
+      "private_headers": [
+        "hobot_dev_sif.h",
+        "hobot_sif_hw_reg.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/hobot_sif_hw_reg.h",
+      "private_headers": [
+        "hobot_dev_sif.h",
+        "vio_hw_common_api.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/sif_config.h",
+      "private_headers": [
+        "vio_config.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/sif_hw_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_config.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_ctl.c",
+      "private_headers": [
+        "hobot_vpu_ctl.h",
+        "hobot_vpu_debug.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_ctl.h",
+      "private_headers": [
+        "hobot_vpu_utils.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_debug.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_dev.c",
+      "private_headers": [
+        "hobot_vpu_ctl.h",
+        "hobot_vpu_debug.h",
+        "hobot_vpu_pm.h",
+        "hobot_vpu_reg.h",
+        "hobot_vpu_utils.h",
+        "linux/version.h"
+      ],
+      "api_calls": 21,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys",
+        "ion_unmap_kernel"
+      ]
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_pm.c",
+      "private_headers": [
+        "hobot_vpu_debug.h",
+        "hobot_vpu_pm.h"
+      ],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_pm.h",
+      "private_headers": [
+        "hobot_vpu_utils.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_reg.h",
+      "private_headers": [
+        "hobot_vpu_utils.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_user.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_utils.h",
+      "private_headers": [
+        "hobot_vpu_config.h",
+        "hobot_vpu_user.h",
+        "linux/ion.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/inc/hb_media_basic_types.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/inc/hb_media_codec.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/android-goldfish.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/atmel-mci.c",
+      "private_headers": [],
+      "api_calls": 29,
+      "api_not_in_7_3": [
+        "devm_gpio_request",
+        "dma_request_slave_channel_reason",
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/au1xmmc.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/bcm2835.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/bfin_sdh.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/cavium-octeon.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/cavium-thunderx.c",
+      "private_headers": [],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/cavium.c",
+      "private_headers": [
+        "linux/dma-direction.h"
+      ],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/cavium.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/cb710-mmc.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/cb710-mmc.h",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/davinci_mmc.c",
+      "private_headers": [],
+      "api_calls": 20,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-exynos.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-exynos.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-hobot.c",
+      "private_headers": [
+        "dw_mmc-hobot.h"
+      ],
+      "api_calls": 15,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-hobot.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-k3.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-pci.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-pltfm.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-pltfm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-rockchip.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-zx.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc-zx.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc.c",
+      "private_headers": [
+        "dw_mmc-hobot.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 24,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/dw_mmc.h",
+      "private_headers": [
+        "soc/hobot/hobot_bus.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/jz4740_mmc.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/meson-gx-mmc.c",
+      "private_headers": [],
+      "api_calls": 24,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mmc_spi.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mmci.c",
+      "private_headers": [],
+      "api_calls": 20,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mmci.h",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mmci_qcom_dml.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": [
+        "of_get_dml_pipe_index"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/mmci_qcom_dml.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/moxart-mmc.c",
+      "private_headers": [],
+      "api_calls": 10,
+      "api_not_in_7_3": [
+        "dma_request_slave_channel_reason"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/mtk-sd.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mvsdio.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mvsdio.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mxcmmc.c",
+      "private_headers": [],
+      "api_calls": 21,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/mxs-mmc.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 18,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/of_mmc_spi.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": [
+        "of_get_gpio_flags",
+        "of_mmc_spi_exit",
+        "of_mmc_spi_init"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/omap.c",
+      "private_headers": [],
+      "api_calls": 20,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/omap_hsmmc.c",
+      "private_headers": [],
+      "api_calls": 29,
+      "api_not_in_7_3": [
+        "of_get_hsmmc_pdata"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/pxamci.c",
+      "private_headers": [],
+      "api_calls": 23,
+      "api_not_in_7_3": [
+        "devm_gpio_request",
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/pxamci.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/renesas_sdhi.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/renesas_sdhi_core.c",
+      "private_headers": [],
+      "api_calls": 15,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/renesas_sdhi_internal_dmac.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/renesas_sdhi_sys_dmac.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/rtsx_pci_sdmmc.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/rtsx_usb_sdmmc.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/s3cmci.c",
+      "private_headers": [],
+      "api_calls": 17,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/s3cmci.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-acpi.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-bcm-kona.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-brcmstb.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-cadence.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-cns3xxx.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-dove.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-esdhc-imx.c",
+      "private_headers": [],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-esdhc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-iproc.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-msm.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-of-arasan.c",
+      "private_headers": [],
+      "api_calls": 20,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-of-at91.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-of-esdhc.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-of-hlwd.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pci-core.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": [
+        "devm_gpio_free",
+        "devm_gpio_request"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pci-data.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pci-o2micro.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pci-o2micro.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pci.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pic32.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pltfm.c",
+      "private_headers": [],
+      "api_calls": 13,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pltfm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pxav2.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-pxav3.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-s3c.c",
+      "private_headers": [],
+      "api_calls": 18,
+      "api_not_in_7_3": [
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-sirf.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": [
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-spear.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": [
+        "of_get_named_gpio"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-st.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-tegra.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-xenon-phy.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-xenon.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci-xenon.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci.c",
+      "private_headers": [],
+      "api_calls": 15,
+      "api_not_in_7_3": [
+        "platform_execute_tuning",
+        "platform_send_init_74_clocks"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/sdhci.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdhci_f_sdh30.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sdricoh_cs.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sh_mmcif.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 20,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/sunxi-mmc.c",
+      "private_headers": [],
+      "api_calls": 21,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/tifm_sd.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/tmio_mmc.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/tmio_mmc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/tmio_mmc_core.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": [
+        "clk_update"
+      ]
+    },
+    {
+      "file": "drivers/mmc/host/toshsd.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/toshsd.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/usdhi6rol0.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/ushc.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/via-sdmmc.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/vub300.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/wbsd.c",
+      "private_headers": [],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/wbsd.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/mmc/host/wmt-sdmmc.c",
+      "private_headers": [],
+      "api_calls": 17,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_eth.c",
+      "private_headers": [
+        "hobot_eth.h",
+        "hobot_reg.h",
+        "hobot_tsn.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 42,
+      "api_not_in_7_3": [
+        "dma_free_rx_skbufs",
+        "dma_free_tx_skbufs",
+        "dma_zalloc_coherent"
+      ]
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_eth.h",
+      "private_headers": [
+        "hobot_mmc.h",
+        "soc/hobot/hobot_bus.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_ethtool.c",
+      "private_headers": [
+        "hobot_eth.h",
+        "hobot_reg.h"
+      ],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_mmc.c",
+      "private_headers": [
+        "hobot_mmc.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_mmc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_reg.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/hobot_tsn.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/x2_eth.c",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 35,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/pinctrl/hobot/hb_pinctrl_cdev.c",
+      "private_headers": [
+        "soc/hobot/hb_pinctrl_cdev.h"
+      ],
+      "api_calls": 12,
+      "api_not_in_7_3": [
+        "pinctrl_dev_ioctl",
+        "pinctrl_dev_open",
+        "pinctrl_dev_read",
+        "pinctrl_dev_release",
+        "pinctrl_dev_write"
+      ]
+    },
+    {
+      "file": "drivers/pinctrl/hobot/pinctrl-x2.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": [
+        "pinctrl_free_gpio",
+        "pinctrl_request_gpio"
+      ]
+    },
+    {
+      "file": "drivers/pinctrl/hobot/pinctrl-x3.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": [
+        "pinctrl_free_gpio",
+        "pinctrl_request_gpio"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "private_headers": [
+        "linux/version.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "private_headers": [
+        "linux/version.h"
+      ],
+      "api_calls": 13,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "private_headers": [
+        "linux/completion.h",
+        "soc/hobot/hobot_bifspi.h"
+      ],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "private_headers": [
+        "linux/completion.h",
+        "soc/hobot/hobot_bifspi.h"
+      ],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_errno.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "private_headers": [
+        "hobot_bifsd.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 21,
+      "api_not_in_7_3": [
+        "device_mode_select"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.h",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "private_headers": [
+        "soc/hobot/diag.h",
+        "soc/hobot/hobot_bifspi.h"
+      ],
+      "api_calls": 24,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu.h",
+      "private_headers": [
+        "uapi/hobot/bpu.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_core.h",
+      "private_headers": [
+        "bpu.h",
+        "bpu_prio.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "private_headers": [
+        "bpu_ctrl.h"
+      ],
+      "api_calls": 16,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.h",
+      "private_headers": [
+        "bpu_core.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "private_headers": [
+        "bpu.h",
+        "bpu_core.h",
+        "bpu_ctrl.h"
+      ],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "private_headers": [
+        "bpu.h",
+        "bpu_core.h",
+        "bpu_ctrl.h"
+      ],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "private_headers": [
+        "bpu_ctrl.h",
+        "bpu_prio.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.h",
+      "private_headers": [
+        "bpu_core.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "private_headers": [
+        "bpu.h",
+        "bpu_core.h",
+        "bpu_ctrl.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "private_headers": [
+        "bpu.h",
+        "bpu_core.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/hw_io.h",
+      "private_headers": [
+        "bpu_core.h",
+        "hw_io_xj3.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/scheduler/inc/a53_stl.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/scheduler/inc/a53_stl_arrays.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/scheduler/inc/a53_stl_global_defs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/scheduler/src/a53_stl.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/scheduler/src/a53_stl_arrays.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/ARMv8/inc/PPM_AEM.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/ARMv8/inc/v8_aarch64.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/ARMv8/inc/v8_mmu.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/ARMv8/inc/v8_system.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/inc/a53_stl_constants.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/inc/a53_stl_global_func.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/inc/a53_stl_lut_data.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/inc/a53_stl_utils.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/shared/src/a53_stl_lut_data.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p001_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p002_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p003_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p004_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p005_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p006_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p007_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p008_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p009_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p010_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p011_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p012_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p013_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p014_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p015_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p016_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p017_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p018_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p019_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p020_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p021_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p022_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p023_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p024_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p025_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p026_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p027_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p028_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p029_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p030_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p031_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p032_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p033_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p034_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p035_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p036_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p037_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p038_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p039_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p040_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p041_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p042_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p043_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p044_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p045_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p046_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p047_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p048_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p049_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p050_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p051_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p052_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p053_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_core/inc/a53_stl_core_p054_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_gic/inc/a53_stl_gic_p001_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/stl_gic/inc/a53_stl_gic_p002_n001.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "private_headers": [
+        "soc/hobot/cr5_service.h"
+      ],
+      "api_calls": 20,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "private_headers": [
+        "./hobot_ddr_axictrl.h"
+      ],
+      "api_calls": 4,
+      "api_not_in_7_3": [
+        "devm_ioremap_nocache"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "private_headers": [
+        "./hobot_ddr_ecc.h"
+      ],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.h",
+      "private_headers": [
+        "./hobot_ddr_monitor.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "private_headers": [
+        "./hobot_ddr_axictrl.h",
+        "./hobot_ddr_ecc.h",
+        "./hobot_ddr_monitor.h",
+        "./hobot_ddr_mpu.h"
+      ],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "private_headers": [
+        "./hobot_ddr_mpu.h",
+        "linux/ion.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 13,
+      "api_not_in_7_3": [
+        "cma_get_range",
+        "ion_get_range"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "private_headers": [
+        "soc/hobot/hobot_coresight.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "private_headers": [
+        "soc/hobot/hobot_fiq_debugger.h"
+      ],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.h",
+      "private_headers": [
+        "linux/completion.h",
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_drv.h",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.h",
+      "private_headers": [
+        "soc/hobot/diag.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "private_headers": [
+        "soc/hobot/hobot_fusa_fatal.h"
+      ],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "devm_gpio_request",
+        "devm_pwm_put"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/iar/bmp_layout.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "private_headers": [
+        "../../../media/platform/hobot/common_api/vio_framemgr.h",
+        "linux/ion.h",
+        "soc/hobot/hobot_iar.h",
+        "soc/hobot/hobot_ips_x2.h"
+      ],
+      "api_calls": 30,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_check_in_heap_carveout",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "private_headers": [
+        "soc/hobot/hobot_iar.h"
+      ],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "private_headers": [
+        "soc/hobot/hobot_iar.h"
+      ],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "private_headers": [
+        "soc/hobot/hobot_iar.h",
+        "soc/hobot/hobot_mipi_dphy.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "private_headers": [
+        "hobot_pm.h"
+      ],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "private_headers": [
+        "hobot_sscg.h"
+      ],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 9,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_free",
+        "ion_map_kernel",
+        "ion_phys",
+        "ion_unmap_kernel"
+      ]
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/staging/android/ion/ion-ioctl.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 4,
+      "api_not_in_7_3": [
+        "ion_alloc",
+        "ion_ioctl",
+        "ion_ioctl_dir",
+        "ion_query_heaps"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 102,
+      "api_not_in_7_3": [
+        "cma_get_range",
+        "ion_alloc",
+        "ion_buffer_add",
+        "ion_buffer_add_to_handle",
+        "ion_buffer_cached",
+        "ion_buffer_create",
+        "ion_buffer_destroy",
+        "ion_buffer_fault_user_mappings",
+        "ion_buffer_get",
+        "ion_buffer_kmap_get",
+        "ion_buffer_kmap_put",
+        "ion_buffer_page",
+        "ion_buffer_page_clean",
+        "ion_buffer_page_dirty",
+        "ion_buffer_page_is_dirty",
+        "ion_buffer_put",
+        "ion_buffer_remove_from_handle",
+        "ion_buffer_sync_for_device",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_debug_client_open",
+        "ion_debug_client_show",
+        "ion_debug_heap_open",
+        "ion_debug_heap_show",
+        "ion_debug_heap_total"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_carveout_heap.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 20,
+      "api_not_in_7_3": [
+        "ion_buffer_cached",
+        "ion_carveout_allocate",
+        "ion_carveout_free",
+        "ion_carveout_heap_allocate",
+        "ion_carveout_heap_create",
+        "ion_carveout_heap_destroy",
+        "ion_carveout_heap_free",
+        "ion_carveout_heap_map_dma",
+        "ion_carveout_heap_phys",
+        "ion_carveout_heap_unmap_dma",
+        "ion_cma_reserved_heap_create",
+        "ion_heap_buffer_zero",
+        "ion_heap_buffer_zero_ex",
+        "ion_heap_pages_zero"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_chunk_heap.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 15,
+      "api_not_in_7_3": [
+        "ion_buffer_cached",
+        "ion_chunk_heap_allocate",
+        "ion_chunk_heap_create",
+        "ion_chunk_heap_destroy",
+        "ion_chunk_heap_free",
+        "ion_chunk_heap_map_dma",
+        "ion_chunk_heap_unmap_dma",
+        "ion_heap_buffer_zero",
+        "ion_heap_pages_zero"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_cma_heap.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 15,
+      "api_not_in_7_3": [
+        "ion_add_cma_heaps",
+        "ion_cma_allocate",
+        "ion_cma_free",
+        "ion_cma_get_info",
+        "ion_cma_heap_map_dma",
+        "ion_cma_heap_phys",
+        "ion_cma_heap_unmap_dma",
+        "ion_del_cma_heaps",
+        "ion_device_add_heap"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_dummy_driver.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 42,
+      "api_not_in_7_3": [
+        "ion_add_cma_heaps",
+        "ion_alloc",
+        "ion_check_in_heap_carveout",
+        "ion_client_create",
+        "ion_client_destroy",
+        "ion_cma_carveout_range_create",
+        "ion_cma_carveout_range_discard",
+        "ion_cma_carveout_range_resize",
+        "ion_cma_carveout_size_show",
+        "ion_cma_carveout_size_store",
+        "ion_cma_get_info",
+        "ion_dcache_flush",
+        "ion_dcache_invalid",
+        "ion_del_cma_heaps",
+        "ion_device_add_heap",
+        "ion_device_create",
+        "ion_device_del_heap",
+        "ion_device_destroy",
+        "ion_dma_cb",
+        "ion_dummy_exit",
+        "ion_dummy_init",
+        "ion_dummy_ioctl",
+        "ion_free",
+        "ion_heap_buf_num",
+        "ion_heap_create"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_heap.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 29,
+      "api_not_in_7_3": [
+        "ion_buffer_destroy",
+        "ion_carveout_heap_create",
+        "ion_carveout_heap_destroy",
+        "ion_chunk_heap_create",
+        "ion_chunk_heap_destroy",
+        "ion_cma_reserved_heap_create",
+        "ion_heap_buffer_zero",
+        "ion_heap_buffer_zero_ex",
+        "ion_heap_clear_pages",
+        "ion_heap_create",
+        "ion_heap_deferred_free",
+        "ion_heap_destroy",
+        "ion_heap_freelist_add",
+        "ion_heap_freelist_drain",
+        "ion_heap_freelist_shrink",
+        "ion_heap_freelist_size",
+        "ion_heap_init_deferred_free",
+        "ion_heap_init_shrinker",
+        "ion_heap_map_kernel",
+        "ion_heap_map_user",
+        "ion_heap_pages_zero",
+        "ion_heap_sglist_zero",
+        "ion_heap_shrink_count",
+        "ion_heap_shrink_scan",
+        "ion_heap_unmap_kernel"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_page_pool.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 12,
+      "api_not_in_7_3": [
+        "ion_page_pool_add",
+        "ion_page_pool_alloc",
+        "ion_page_pool_alloc_pages",
+        "ion_page_pool_create",
+        "ion_page_pool_destroy",
+        "ion_page_pool_free",
+        "ion_page_pool_free_pages",
+        "ion_page_pool_init",
+        "ion_page_pool_remove",
+        "ion_page_pool_shrink",
+        "ion_page_pool_total"
+      ]
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_system_heap.c",
+      "private_headers": [
+        "linux/ion.h"
+      ],
+      "api_calls": 24,
+      "api_not_in_7_3": [
+        "ion_buffer_cached",
+        "ion_heap_buffer_zero",
+        "ion_page_pool_alloc",
+        "ion_page_pool_create",
+        "ion_page_pool_destroy",
+        "ion_page_pool_free",
+        "ion_page_pool_shrink",
+        "ion_pages_sync_for_device",
+        "ion_system_contig_heap_allocate",
+        "ion_system_contig_heap_create",
+        "ion_system_contig_heap_destroy",
+        "ion_system_contig_heap_free",
+        "ion_system_contig_heap_map_dma",
+        "ion_system_contig_heap_phys",
+        "ion_system_contig_heap_unmap_dma",
+        "ion_system_heap_allocate",
+        "ion_system_heap_create",
+        "ion_system_heap_debug_show",
+        "ion_system_heap_destroy",
+        "ion_system_heap_free",
+        "ion_system_heap_map_dma",
+        "ion_system_heap_shrink",
+        "ion_system_heap_unmap_dma"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/composite.c",
+      "private_headers": [],
+      "api_calls": 3,
+      "api_not_in_7_3": [
+        "device_qual"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/config.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/configfs.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/configfs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/epautoconf.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_acm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_ecm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_eem.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_fs.c",
+      "private_headers": [
+        "linux/usb/functionfs.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_hid.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_loopback.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_mass_storage.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_mass_storage.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_midi.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_ncm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_obex.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_phonet.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_printer.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_rndis.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_serial.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_sourcesink.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_subset.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_tcm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_uac1.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_uac1_legacy.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_uac2.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_uvc.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/f_uvc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/g_zero.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/hobot/hbusb/f_hbusb.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/hobot/hbusb/u_hbusb.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/hobot/hbusb/u_hbusb.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/ndis.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/rndis.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/rndis.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/storage_common.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/storage_common.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/tcm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_audio.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_audio.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_ecm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_eem.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_ether.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_ether.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_ether_configfs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_fs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_gether.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_hid.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_midi.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_ncm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_phonet.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_printer.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_rndis.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_serial.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_serial.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_tcm.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_uac1.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_uac1_legacy.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_uac1_legacy.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_uac2.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/u_uvc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uac_common.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_configfs.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_configfs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_queue.c",
+      "private_headers": [],
+      "api_calls": 18,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_queue.h",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_v4l2.c",
+      "private_headers": [],
+      "api_calls": 6,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_v4l2.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_video.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/function/uvc_video.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/functions.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/acm_ms.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/audio.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/cdc2.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/dbgp.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/ether.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/g_ffs.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/gmidi.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/hbusb.c",
+      "private_headers": [
+        "hobot/hbusb/u_hbusb.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/hid.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/inode.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/mass_storage.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/multi.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/ncm.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/nokia.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/printer.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/raw_gadget.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/serial.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/tcm_usb_gadget.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/webcam.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/legacy/zero.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/u_f.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/u_f.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/u_os_desc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/amd5536udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/amd5536udc_pci.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/aspeed-vhub/core.c",
+      "private_headers": [],
+      "api_calls": 14,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/aspeed-vhub/dev.c",
+      "private_headers": [],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/aspeed-vhub/ep0.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/aspeed-vhub/epn.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/aspeed-vhub/hub.c",
+      "private_headers": [
+        "linux/version.h"
+      ],
+      "api_calls": 5,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/aspeed-vhub/vhub.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/at91_udc.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": [
+        "clk_off",
+        "clk_on"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/udc/at91_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/atmel_usba_udc.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/atmel_usba_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bcm63xx_udc.c",
+      "private_headers": [],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_cmd.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_cmd.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_core.c",
+      "private_headers": [],
+      "api_calls": 16,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_dbg.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_dbg.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_ep.c",
+      "private_headers": [],
+      "api_calls": 2,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_ep.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/bdc/bdc_udc.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/core.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/dummy_hcd.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fotg210-udc.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fotg210.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fsl_qe_udc.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fsl_qe_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fsl_udc_core.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fsl_usb2_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fusb300_udc.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/fusb300_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/goku_udc.c",
+      "private_headers": [],
+      "api_calls": 1,
+      "api_not_in_7_3": [
+        "dma_advance"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/udc/goku_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/gr_udc.c",
+      "private_headers": [],
+      "api_calls": 13,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/gr_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/lpc32xx_udc.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/m66592-udc.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/m66592-udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/max3420_udc.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/mv_u3d.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/mv_u3d_core.c",
+      "private_headers": [],
+      "api_calls": 17,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/mv_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/mv_udc_core.c",
+      "private_headers": [],
+      "api_calls": 19,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/net2272.c",
+      "private_headers": [],
+      "api_calls": 8,
+      "api_not_in_7_3": [
+        "dma_mode_string"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/udc/net2272.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/net2280.c",
+      "private_headers": [],
+      "api_calls": 7,
+      "api_not_in_7_3": [
+        "dma_done"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/udc/net2280.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/omap_udc.c",
+      "private_headers": [],
+      "api_calls": 11,
+      "api_not_in_7_3": [
+        "dma_channel_claim",
+        "dma_channel_release",
+        "dma_dest_len",
+        "dma_error",
+        "dma_irq",
+        "dma_src_len"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/udc/omap_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/pch_udc.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/pxa25x_udc.c",
+      "private_headers": [],
+      "api_calls": 12,
+      "api_not_in_7_3": [
+        "devm_gpio_request"
+      ]
+    },
+    {
+      "file": "drivers/usb/gadget/udc/pxa25x_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/pxa27x_udc.c",
+      "private_headers": [],
+      "api_calls": 15,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/pxa27x_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/r8a66597-udc.c",
+      "private_headers": [],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/r8a66597-udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/renesas_usb3.c",
+      "private_headers": [],
+      "api_calls": 20,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/s3c-hsudc.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/s3c2410_udc.c",
+      "private_headers": [],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/s3c2410_udc.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/s3c2410_udc_regs.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/snps_udc_core.c",
+      "private_headers": [],
+      "api_calls": 4,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/snps_udc_plat.c",
+      "private_headers": [],
+      "api_calls": 9,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/tegra-xudc.c",
+      "private_headers": [
+        "linux/completion.h"
+      ],
+      "api_calls": 23,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/trace.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/trace.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/udc/udc-xilinx.c",
+      "private_headers": [],
+      "api_calls": 15,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "drivers/usb/gadget/usbstring.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/cr5_service.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/diag.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hb_pinctrl_cdev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_bifspi.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_bus.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_coresight.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_fiq_debugger.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_fusa_fatal.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_iar.h",
+      "private_headers": [
+        "../../../drivers/media/platform/hobot/common_api/vio_config.h",
+        "../../../drivers/media/platform/hobot/common_api/vio_framemgr.h",
+        "../../../drivers/media/platform/hobot/common_api/vio_group_api.h",
+        "../../../drivers/media/platform/hobot/mipi/hobot_mipi_utils.h",
+        "linux/ion.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_ips_x2.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_mipi_dev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_mipi_dphy.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_mipi_host.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_sensor_dev.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_sif_x2.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "include/soc/hobot/hobot_timer.h",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/dummy-cpudai.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 1,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "private_headers": [
+        "hobot-i2s.h"
+      ],
+      "api_calls": 18,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-i2s-dma.c",
+      "private_headers": [
+        "hobot-i2s.h",
+        "soc/hobot/diag.h",
+        "soc/hobot/hobot_bus.h"
+      ],
+      "api_calls": 12,
+      "api_not_in_7_3": [
+        "devm_snd_soc_register_platform"
+      ]
+    },
+    {
+      "file": "sound/soc/hobot/hobot-i2s.h",
+      "private_headers": [
+        "soc/hobot/hobot_bus.h"
+      ],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-101.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-102.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-1977.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-7210.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-96.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-dummy.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 11,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-s202.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-wm8960.c",
+      "private_headers": [
+        "./hobot-i2s.h"
+      ],
+      "api_calls": 10,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd.c",
+      "private_headers": [
+        "hobot-i2s.h"
+      ],
+      "api_calls": 3,
+      "api_not_in_7_3": []
+    },
+    {
+      "file": "sound/soc/hobot/hobot_codec.c",
+      "private_headers": [],
+      "api_calls": 0,
+      "api_not_in_7_3": []
+    }
+  ],
+  "ion_4_14_files": [
+    "drivers/staging/android/ion/Kconfig",
+    "drivers/staging/android/ion/Makefile",
+    "drivers/staging/android/ion/ion-ioctl.c",
+    "drivers/staging/android/ion/ion.c",
+    "drivers/staging/android/ion/ion_carveout_heap.c",
+    "drivers/staging/android/ion/ion_chunk_heap.c",
+    "drivers/staging/android/ion/ion_cma_heap.c",
+    "drivers/staging/android/ion/ion_dummy_driver.c",
+    "drivers/staging/android/ion/ion_heap.c",
+    "drivers/staging/android/ion/ion_page_pool.c",
+    "drivers/staging/android/ion/ion_system_heap.c"
+  ],
+  "dma_heap_7_3_files": [
+    "drivers/dma-buf/heaps/Kconfig",
+    "drivers/dma-buf/heaps/Makefile",
+    "drivers/dma-buf/heaps/cma_heap.c",
+    "drivers/dma-buf/heaps/system_heap.c"
+  ],
+  "ion_abi_conclusion": "4.14 staging/android ION (ion-ioctl + carveout/cma/chunk heaps) is absent in 7.3; only dma-buf heaps (system/cma) exist. Closed-source hobot libraries encode BACKEND_ION_CARVEOUT/CMA/SRAM and /dev/* ioctl nodes, so ABI replication is required."
+}
