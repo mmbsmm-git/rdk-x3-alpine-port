@@ -71,7 +71,7 @@ static inline int hobot_gpio_direction_output(unsigned gpio, int value) { return
 #define gpio_free(g) hobot_gpio_free(g)
 #define gpio_direction_output(g, v) hobot_gpio_direction_output(g, v)
 #endif
-''')
+'''
     open(CB, 'w').write(s)
     log.append({"file": "drivers/soc/hobot/hobot_73_compat.h", "op": "legacy GPIO shims", "applied": True})
 
