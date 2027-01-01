@@ -33,15 +33,18 @@ jobs:
         run: |
           : > report/ion_stage1_build.log
           bash tools/ion_stage1.sh || true
-          python3 tools/ion_stage1_report.py
-          echo "=== SUMMARY ==="; head -70 report/ION_STAGE1.md
+          python3 tools/ion_stage1_report.py || true
+          echo "=== SUMMARY ==="; head -70 report/ION_STAGE1.md || true
+          echo "=== LOG TAIL ==="; tail -60 report/ion_stage1_build.log || true
       - name: Commit empirical report
         if: always()
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          git add -f report/ION_STAGE1.md report/ion_stage1_report.json \
-            report/ion_stage1_build.log report/ion_stage1_files.txt \
-            report/alpine-lts.aarch64.config || true
+          for f in report/ION_STAGE1.md report/ion_stage1_report.json \
+                   report/ion_stage1_build.log report/ion_stage1_files.txt \
+                   report/alpine-lts.aarch64.config; do
+            [ -f "$f" ] && git add -f "$f" || true
+          done
           git add tools/ion_stage1.sh tools/ion_stage1_report.py .github/workflows/ion-stage1.yml || true
           git diff --cached --quiet || { git commit -m "portability: stage-1 real ION 4.14 to 7.3 cross compile errors"; git push; }
