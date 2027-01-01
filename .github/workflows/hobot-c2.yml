@@ -57,6 +57,9 @@ jobs:
           python3 tools/hobot_c2g_patch.py || true
           bash tools/hobot_iter_build.sh c2g || true
           python3 tools/hobot_iter_report.py c2g c2f || true
+          python3 tools/hobot_c2h_patch.py || true
+          bash tools/hobot_iter_build.sh c2h || true
+          python3 tools/hobot_iter_report.py c2h c2g || true
           echo "=== C2 REPORT ==="; cat report/C2_HOBOT.md || true
           echo "=== C2B REPORT ==="; cat report/C2B_HOBOT.md || true
           echo "=== C2C REPORT ==="; cat report/C2C_HOBOT.md || true
