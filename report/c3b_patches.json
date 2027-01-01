@@ -1,0 +1,1778 @@
+{
+  "stage": "C3b: adapt hobot sub-directories exposed by full-tree build",
+  "evidence": [
+    {
+      "issue": "27x 'invalid use of undefined type struct platform_device'",
+      "fix": "include <linux/platform_device.h> where missing",
+      "evidence": "official bifspi/cpu_cal files omit it; 7.3 no longer pulls it transitively"
+    },
+    {
+      "issue": "class_create(THIS_MODULE, name)",
+      "fix": "class_create(name)",
+      "evidence": "v7.3 include/linux/device/class.h:226"
+    },
+    {
+      "issue": "devm_ioremap_nocache / ioremap_nocache",
+      "fix": "devm_ioremap / ioremap",
+      "evidence": "v7.3 include/linux/io.h:65; no *_nocache in 7.3"
+    },
+    {
+      "issue": "del_timer_sync",
+      "fix": "timer_delete_sync",
+      "evidence": "v7.3 include/linux/timer.h:166"
+    },
+    {
+      "issue": "vm_flags read-only",
+      "fix": "vm_flags_set()",
+      "evidence": "v7.3 include/linux/mm.h:1038"
+    },
+    {
+      "issue": "linux/of_gpio.h removed (4 files)",
+      "fix": "drop include if no of_gpio_* call",
+      "evidence": "v7.3 has no include/linux/of_gpio.h (404)"
+    },
+    {
+      "issue": "class_attribute show/store signature",
+      "fix": "const struct class *, const struct class_attribute *",
+      "evidence": "v7.3 include/linux/device/class.h:167-173"
+    },
+    {
+      "issue": "kernel_neon_begin/end need state arg",
+      "fix": "compat inline wrappers passing NULL",
+      "evidence": "v7.3 arch/arm64/include/asm/neon.h:16-17; arch/arm64/kernel/fpsimd.c:1890"
+    },
+    {
+      "issue": "NETLINK_DIAG removed",
+      "fix": "#define NETLINK_DIAG 23",
+      "evidence": "official 4.14 include/uapi/linux/netlink.h:32"
+    },
+    {
+      "issue": "fb_class not declared",
+      "fix": "extern struct class *fb_class (compile bridge)",
+      "evidence": "v7.3 drivers/video/fbdev/core/fbmem.c:31 defines it; fb.h has no extern"
+    },
+    {
+      "issue": "kernel_read_file / READING_KEXEC_IMAGE",
+      "fix": "include kernel_read_file.h + new signature",
+      "evidence": "v7.3 include/linux/kernel_read_file.h:9-42, fs/kernel_read_file.c:35"
+    },
+    {
+      "issue": "panic_notifier_list",
+      "fix": "include <linux/panic_notifier.h>",
+      "evidence": "v7.3 include/linux/panic_notifier.h:8"
+    },
+    {
+      "issue": "linux/dma-contiguous.h removed",
+      "fix": "drop (cma.h already included)",
+      "evidence": "v7.3 has no linux/dma-contiguous.h; official file also includes <linux/cma.h>"
+    },
+    {
+      "issue": "governor.h removed",
+      "fix": "drop (unused include)",
+      "evidence": "v7.3 has no devfreq/governor.h; official devfreq-qos.c only includes it"
+    },
+    {
+      "issue": "vmalloc/vfree implicit",
+      "fix": "include <linux/vmalloc.h>",
+      "evidence": "v7.3 include/linux/vmalloc.h:151,214"
+    },
+    {
+      "issue": "devm_pinctrl_get implicit",
+      "fix": "include <linux/pinctrl/consumer.h>",
+      "evidence": "v7.3 include/linux/pinctrl/consumer.h"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "class_create(THIS_MODULE,..) -> class_create(..)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "*_nocache -> ioremap",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "*_nocache -> ioremap",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "*_nocache -> ioremap",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "*_nocache -> ioremap",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "*_nocache -> ioremap",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "*_nocache -> ioremap",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "*_nocache -> ioremap",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "del_timer_sync -> timer_delete_sync",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "vm_flags -> vm_flags_set",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "include <linux/platform_device.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "include <linux/platform_device.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "include <linux/pinctrl/consumer.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "include <linux/vmalloc.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "include <linux/panic_notifier.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "include <linux/kernel_read_file.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "drop stale of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "drop stale of_gpio.h",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "drop governor.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "drop dma-contiguous.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "class_attribute callbacks const-qualified",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "kernel_read_file: 7.3 offset + buf_size/file_size order",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/diag/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/performance/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/debug/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/Makefile",
+      "op": "compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "NEON begin/end -> compat wrappers",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "remove callback int->void",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "remove callback int->void",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [
+    "kernel_neon wrappers pass NULL (non-preemptible assumption)",
+    "fb_class extern is a compile bridge; module symbol resolution unverified",
+    "socinfo callback bodies still use non-const local usage (compiles)"
+  ],
+  "caveat": "timer/PM_QOS porting deferred to next batch; no hardware validation"
+}
