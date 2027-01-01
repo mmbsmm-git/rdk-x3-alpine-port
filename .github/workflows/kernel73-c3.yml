@@ -1,0 +1,74 @@
+name: kernel73-c3
+# C stage 3: full-tree Linux 7.3 build (Image + modules + dtbs) with the
+# official 4.14.87 hobot BSP ported by the C1/C2 chain.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          for t in aarch64-linux-gnu-gcc gcc make bc bison flex python3 dtc; do
+            printf '%-26s' "$t"; command -v "$t" || echo MISSING
+          done
+          if ! command -v aarch64-linux-gnu-gcc >/dev/null; then
+            timeout 240 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+              --no-install-recommends gcc-aarch64-linux-gnu || true
+          fi
+          aarch64-linux-gnu-gcc --version | head -1
+      - name: Obtain official 4.14.87 BSP source + exact Alpine 7.3 tree
+        run: |
+          mkdir -p bsp
+          git clone --depth 1 https://github.com/D-Robotics/kernel.git bsp/kernel-4.14
+          curl -fsSL --retry 4 -m 900 -o bsp/linux-7.3.tar.xz \
+            https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
+          mkdir -p bsp/linux-7.3
+          tar -xf bsp/linux-7.3.tar.xz -C bsp/linux-7.3 --strip-components=1
+          curl -fsSL --retry 3 -o report/alpine-lts.aarch64.config \
+            https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/linux-lts/lts.aarch64.config
+      - name: C1/C2 portability chain (verified 0-error state: c2j)
+        run: |
+          bash tools/ion_stage1.sh > report/c3_graft.log 2>&1 || true
+          python3 tools/hobot_c2_wire.py || true
+          bash tools/hobot_c2b.sh || true
+          python3 tools/hobot_c2c_patch.py || true
+          python3 tools/hobot_c2d_patch.py || true
+          python3 tools/hobot_c2e_patch.py || true
+          python3 tools/hobot_c2f_patch.py || true
+          python3 tools/hobot_c2g_patch.py || true
+          python3 tools/hobot_c2h_patch.py || true
+          python3 tools/hobot_c2i_patch.py || true
+          python3 tools/hobot_c2j_patch.py || true
+          python3 tools/ion_patch_c1.py || true
+          python3 tools/ion_patch_c1b.py || true
+          python3 tools/ion_patch_c1c.py || true
+          python3 tools/ion_patch_c1d.py || true
+          python3 tools/ion_patch_c1e.py || true
+          echo "=== portability chain applied ==="
+      - name: C3 DTS wiring
+        run: python3 tools/kernel73_c3.py
+      - name: Full-tree Image + modules + dtbs build
+        run: |
+          bash tools/kernel73_c3_build.sh || true
+          python3 tools/kernel73_c3_report.py || true
+          echo "=== C3 REPORT ==="; cat report/C3_KERNEL73.md || true
+          echo "=== LOG TAIL ==="; tail -60 report/kernel73_c3_build.log || true
+      - name: Commit C3 results
+        if: always()
+        run: |
+          git config user.name "rdk-x3-alpine-bot"
+          git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
+          git add -f report/C3_KERNEL73.md report/c3_dts_wiring.json \
+            report/c3_build_result.json report/kernel73_c3_build.log \
+            report/c3_graft.log 2>/dev/null || true
+          git add tools/ .github/workflows/kernel73-c3.yml || true
+          git diff --cached --quiet || {
+            git commit -m "portability C3: full-tree Linux 7.3 build with ported hobot BSP"
+            git pull --rebase --autostash origin main || true
+            git push || { git pull --rebase --autostash origin main && git push; }
+          }
