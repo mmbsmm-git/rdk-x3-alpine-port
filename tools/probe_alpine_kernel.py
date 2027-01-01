@@ -12,7 +12,11 @@ OUT = "report/alpine_kernel_probe.json"
 
 
 def parse_index(path):
-    raw = gzip.decompress(open(path, 'rb').read()).decode(errors='replace')
+    # vendored index is a .tar.gz containing a single APKINDEX file
+    tmp = "bsp/akprobe/index"
+    os.makedirs(tmp, exist_ok=True)
+    subprocess.run(["tar", "-xzf", path, "-C", tmp, "APKINDEX"], check=True)
+    raw = open(os.path.join(tmp, "APKINDEX"), errors='replace').read()
     out = []
     for b in raw.split('\n\n'):
         d = {}
