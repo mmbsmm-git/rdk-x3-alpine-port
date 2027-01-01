@@ -1,0 +1,112 @@
+=== C1 compile (keep-going)
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC      drivers/staging/android/ion/ion.o
+drivers/staging/android/ion/ion.c:392:9: warning: no previous prototype for ‘ion_share_handle_get_share_info’ [-Wmissing-prototypes]
+  392 | int32_t ion_share_handle_get_share_info(struct ion_share_handle *share_hd)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:525:20: warning: no previous prototype for ‘ion_handle_buffer’ [-Wmissing-prototypes]
+  525 | struct ion_buffer *ion_handle_buffer(struct ion_handle *handle)
+      |                    ^~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:680:20: warning: no previous prototype for ‘ion_share_handle_import_dma_buf’ [-Wmissing-prototypes]
+  680 | struct ion_handle *ion_share_handle_import_dma_buf(struct ion_client *client,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1299:18: warning: no previous prototype for ‘ion_sg_table’ [-Wmissing-prototypes]
+ 1299 | struct sg_table *ion_sg_table(struct ion_client *client,
+      |                  ^~~~~~~~~~~~
+drivers/staging/android/ion/ion.c: In function ‘ion_buffer_sync_for_device’:
+drivers/staging/android/ion/ion.c:1387:17: error: implicit declaration of function ‘zap_page_range’; did you mean ‘vmap_page_range’? [-Werror=implicit-function-declaration]
+ 1387 |                 zap_page_range(vma, vma->vm_start, vma->vm_end - vma->vm_start);
+      |                 ^~~~~~~~~~~~~~
+      |                 vmap_page_range
+drivers/staging/android/ion/ion.c: In function ‘ion_vm_fault’:
+drivers/staging/android/ion/ion.c:1405:15: error: implicit declaration of function ‘vm_insert_pfn’; did you mean ‘vmf_insert_pfn’? [-Werror=implicit-function-declaration]
+ 1405 |         ret = vm_insert_pfn(vmf->vma, (unsigned long)vmf->address, pfn);
+      |               ^~~~~~~~~~~~~
+      |               vmf_insert_pfn
+drivers/staging/android/ion/ion.c: At top level:
+drivers/staging/android/ion/ion.c:1452:18: error: initialization of ‘vm_fault_t (*)(struct vm_fault *)’ {aka ‘unsigned int (*)(struct vm_fault *)’} from incompatible pointer type ‘int (*)(struct vm_fault *)’ [-Werror=incompatible-pointer-types]
+ 1452 |         .fault = ion_vm_fault,
+      |                  ^~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1452:18: note: (near initialization for ‘ion_vma_ops.fault’)
+drivers/staging/android/ion/ion.c: In function ‘ion_mmap’:
+drivers/staging/android/ion/ion.c:1469:31: error: assignment of read-only member ‘vm_flags’
+ 1469 |                 vma->vm_flags |= VM_IO | VM_PFNMAP | VM_DONTEXPAND |
+      |                               ^~
+drivers/staging/android/ion/ion.c: At top level:
+drivers/staging/android/ion/ion.c:1552:10: error: ‘const struct dma_buf_ops’ has no member named ‘map_atomic’
+ 1552 |         .map_atomic = ion_dma_buf_kmap,
+      |          ^~~~~~~~~~
+drivers/staging/android/ion/ion.c:1552:23: error: initialization of ‘int (*)(struct dma_buf *, struct vm_area_struct *)’ from incompatible pointer type ‘void * (*)(struct dma_buf *, long unsigned int)’ [-Werror=incompatible-pointer-types]
+ 1552 |         .map_atomic = ion_dma_buf_kmap,
+      |                       ^~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1552:23: note: (near initialization for ‘dma_buf_ops.mmap’)
+drivers/staging/android/ion/ion.c:1553:10: error: ‘const struct dma_buf_ops’ has no member named ‘unmap_atomic’
+ 1553 |         .unmap_atomic = ion_dma_buf_kunmap,
+      |          ^~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1553:25: error: initialization of ‘int (*)(struct dma_buf *, struct iosys_map *)’ from incompatible pointer type ‘void (*)(struct dma_buf *, long unsigned int,  void *)’ [-Werror=incompatible-pointer-types]
+ 1553 |         .unmap_atomic = ion_dma_buf_kunmap,
+      |                         ^~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1553:25: note: (near initialization for ‘dma_buf_ops.vmap’)
+drivers/staging/android/ion/ion.c:1554:10: error: ‘const struct dma_buf_ops’ has no member named ‘map’; did you mean ‘mmap’?
+ 1554 |         .map = ion_dma_buf_kmap,
+      |          ^~~
+      |          mmap
+drivers/staging/android/ion/ion.c:1554:16: error: initialization of ‘void (*)(struct dma_buf *, struct iosys_map *)’ from incompatible pointer type ‘void * (*)(struct dma_buf *, long unsigned int)’ [-Werror=incompatible-pointer-types]
+ 1554 |         .map = ion_dma_buf_kmap,
+      |                ^~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1554:16: note: (near initialization for ‘dma_buf_ops.vunmap’)
+drivers/staging/android/ion/ion.c:1555:10: error: ‘const struct dma_buf_ops’ has no member named ‘unmap’; did you mean ‘vunmap’?
+ 1555 |         .unmap = ion_dma_buf_kunmap,
+      |          ^~~~~
+      |          vunmap
+drivers/staging/android/ion/ion.c:1555:18: warning: excess elements in struct initializer
+ 1555 |         .unmap = ion_dma_buf_kunmap,
+      |                  ^~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1555:18: note: (near initialization for ‘dma_buf_ops’)
+drivers/staging/android/ion/ion.c:1558:17: warning: no previous prototype for ‘ion_share_dma_buf’ [-Wmissing-prototypes]
+ 1558 | struct dma_buf *ion_share_dma_buf(struct ion_client *client,
+      |                 ^~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1592:5: warning: no previous prototype for ‘ion_share_dma_buf_fd’ [-Wmissing-prototypes]
+ 1592 | int ion_share_dma_buf_fd(struct ion_client *client, struct ion_handle *handle)
+      |     ^~~~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:1613:20: warning: no previous prototype for ‘ion_import_dma_buf’ [-Wmissing-prototypes]
+ 1613 | struct ion_handle *ion_import_dma_buf(struct ion_client *client, int fd)
+      |                    ^~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c:2369:20: warning: no previous prototype for ‘ion_device_create’ [-Wmissing-prototypes]
+ 2369 | struct ion_device *ion_device_create(long (*custom_ioctl)
+      |                    ^~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion.c: In function ‘ion_reserve’:
+drivers/staging/android/ion/ion.c:2440:33: error: implicit declaration of function ‘memblock_alloc_base’; did you mean ‘memblock_alloc_node’? [-Werror=implicit-function-declaration]
+ 2440 |                         paddr = memblock_alloc_base(data->heaps[i].size,
+      |                                 ^~~~~~~~~~~~~~~~~~~
+      |                                 memblock_alloc_node
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion.o] Error 1
+  CC      drivers/staging/android/ion/ion-ioctl.o
+  CC      drivers/staging/android/ion/ion_heap.o
+  CC      drivers/staging/android/ion/ion_system_heap.o
+  CC      drivers/staging/android/ion/ion_page_pool.o
+  CC      drivers/staging/android/ion/ion_carveout_heap.o
+  CC      drivers/staging/android/ion/ion_chunk_heap.o
+  CC      drivers/staging/android/ion/ion_cma_heap.o
+make[5]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2
+make[4]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/staging] Error 2
+make[3]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/staging/android/ion/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+MAKE_EXIT=2
+=== produced objects ===
+ion-ioctl.o 9952 bytes
+ion_carveout_heap.o 221248 bytes
+ion_chunk_heap.o 217192 bytes
+ion_cma_heap.o 214648 bytes
+ion_heap.o 244192 bytes
+ion_page_pool.o 262336 bytes
+ion_system_heap.o 241712 bytes

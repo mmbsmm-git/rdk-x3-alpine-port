@@ -1,0 +1,81 @@
+{
+  "stage": "C1: compile the official 4.14.87 ION sources against Linux 7.3",
+  "compat_header": "ion_73_compat.h (auto-included via ccflags-y)",
+  "adaptations": [
+    {
+      "from": "---help--- (Kconfig)",
+      "to": "help",
+      "evidence": "7.3 Kconfig parser: unknown statement \"---help---\""
+    },
+    {
+      "from": "depends on HAVE_MEMBLOCK && HAS_DMA && MMU",
+      "to": "depends on HAS_DMA && MMU",
+      "evidence": "v7.3 mm/Kconfig only has HAVE_MEMBLOCK_PHYS_MAP; HAVE_MEMBLOCK removed"
+    },
+    {
+      "from": "linux/dma-contiguous.h",
+      "to": "removed",
+      "evidence": "v7.3 include/linux/cma.h exports cma_get_base/size/name, cma_for_each_area"
+    },
+    {
+      "from": "vm_map_ram(pages,count,node,pgprot)",
+      "to": "vm_map_ram(pages,count,node)",
+      "evidence": "v7.3 include/linux/vmalloc.h:147"
+    },
+    {
+      "from": "register_shrinker()",
+      "to": "shrinker_register() bridge",
+      "evidence": "v7.3 include/linux/shrinker.h:136 (shrinker_register), no register_shrinker"
+    },
+    {
+      "from": "__flush_dcache_area/__inval_dcache_area",
+      "to": "dcache_clean_poc/dcache_inval_poc",
+      "evidence": "v7.3 arch/arm64/include/asm/cacheflush.h"
+    },
+    {
+      "from": "plist_node_init/plist_for_each_entry",
+      "to": "include linux/plist.h",
+      "evidence": "v7.3 include/linux/plist.h:125,172"
+    },
+    {
+      "from": "totalram_pages (variable)",
+      "to": "totalram_pages()",
+      "evidence": "v7.3 totalram_pages() is a function"
+    }
+  ],
+  "patches": [
+    {
+      "file": "ion.c",
+      "old": "#include <linux/dma-contiguous.h>",
+      "new": "/* 7.3 removed linux/dma-contiguous.h; cma_* APIs now live in linux/cma.h */",
+      "expected": 1,
+      "found": 1,
+      "applied": 1
+    },
+    {
+      "file": "ion_heap.c",
+      "old": "vm_map_ram(pages, num, -1, pgprot)",
+      "new": "vm_map_ram(pages, num, -1)",
+      "expected": 1,
+      "found": 1,
+      "applied": 1
+    },
+    {
+      "file": "ion_heap.c",
+      "old": "vm_map_ram(pages, p, -1, pgprot)",
+      "new": "vm_map_ram(pages, p, -1)",
+      "expected": 2,
+      "found": 2,
+      "applied": 2
+    },
+    {
+      "file": "ion_system_heap.c",
+      "old": "totalram_pages / 2",
+      "new": "totalram_pages() / 2",
+      "expected": 1,
+      "found": 1,
+      "applied": 1
+    }
+  ],
+  "caveat": "compile bridge only; shrinker/cache runtime semantics and ION UABI are NOT validated"
+}

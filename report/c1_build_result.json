@@ -1,0 +1,45 @@
+{
+  "stage": "C1: ION 4.14.87 -> Alpine linux 7.3 cross compile after adaptations",
+  "make_result": "MAKE_EXIT=2",
+  "compile_error_lines": 12,
+  "categories": {
+    "undeclared_or_implicit": 7,
+    "type_or_signature_change": 4,
+    "other": 1
+  },
+  "category_samples": {
+    "undeclared_or_implicit": [
+      "drivers/staging/android/ion/ion.c:1387:17: error: implicit declaration of function \u2018zap_page_range\u2019; did you mean \u2018vmap_page_range\u2019? [-Werror=implicit-function-declaration]",
+      "drivers/staging/android/ion/ion.c:1405:15: error: implicit declaration of function \u2018vm_insert_pfn\u2019; did you mean \u2018vmf_insert_pfn\u2019? [-Werror=implicit-function-declaration]",
+      "drivers/staging/android/ion/ion.c:1552:10: error: \u2018const struct dma_buf_ops\u2019 has no member named \u2018map_atomic\u2019",
+      "drivers/staging/android/ion/ion.c:1553:10: error: \u2018const struct dma_buf_ops\u2019 has no member named \u2018unmap_atomic\u2019",
+      "drivers/staging/android/ion/ion.c:1554:10: error: \u2018const struct dma_buf_ops\u2019 has no member named \u2018map\u2019; did you mean \u2018mmap\u2019?",
+      "drivers/staging/android/ion/ion.c:1555:10: error: \u2018const struct dma_buf_ops\u2019 has no member named \u2018unmap\u2019; did you mean \u2018vunmap\u2019?",
+      "drivers/staging/android/ion/ion.c:2440:33: error: implicit declaration of function \u2018memblock_alloc_base\u2019; did you mean \u2018memblock_alloc_node\u2019? [-Werror=implicit-function-declaration]"
+    ],
+    "type_or_signature_change": [
+      "drivers/staging/android/ion/ion.c:1452:18: error: initialization of \u2018vm_fault_t (*)(struct vm_fault *)\u2019 {aka \u2018unsigned int (*)(struct vm_fault *)\u2019} from incompatible pointer type \u2018int (*)(struct vm_fault *)\u2019 [-Werror=incompatible-",
+      "drivers/staging/android/ion/ion.c:1552:23: error: initialization of \u2018int (*)(struct dma_buf *, struct vm_area_struct *)\u2019 from incompatible pointer type \u2018void * (*)(struct dma_buf *, long unsigned int)\u2019 [-Werror=incompatible-pointe",
+      "drivers/staging/android/ion/ion.c:1553:25: error: initialization of \u2018int (*)(struct dma_buf *, struct iosys_map *)\u2019 from incompatible pointer type \u2018void (*)(struct dma_buf *, long unsigned int,  void *)\u2019 [-Werror=incompatible-poin",
+      "drivers/staging/android/ion/ion.c:1554:16: error: initialization of \u2018void (*)(struct dma_buf *, struct iosys_map *)\u2019 from incompatible pointer type \u2018void * (*)(struct dma_buf *, long unsigned int)\u2019 [-Werror=incompatible-pointer-ty"
+    ],
+    "other": [
+      "drivers/staging/android/ion/ion.c:1469:31: error: assignment of read-only member \u2018vm_flags\u2019"
+    ]
+  },
+  "errors_per_file": {
+    "ion.c": 12
+  },
+  "c_files": 9,
+  "built_objects": 7,
+  "object_names": [
+    "ion-ioctl.o",
+    "ion_carveout_heap.o",
+    "ion_chunk_heap.o",
+    "ion_cma_heap.o",
+    "ion_heap.o",
+    "ion_page_pool.o",
+    "ion_system_heap.o"
+  ],
+  "success": false
+}
