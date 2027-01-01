@@ -1,0 +1,457 @@
+{
+  "stage": "C3d: C3c regression fixes + IAR display driver portability",
+  "evidence": [
+    {
+      "issue": "devfreq_get_devfreq_by_phandle 4.14(dev,index) -> 7.3(dev,name,index)",
+      "fix": "add \"devfreq\" as phandle_name (official 4.14 devfreq.c:851 uses \"devfreq\")",
+      "evidence": "v7.3 include/linux/devfreq.h:279-280; official 4.14 drivers/devfreq/devfreq.c:851"
+    },
+    {
+      "issue": "iar: struct platform_device undefined / gpio_* / pinctrl_select_state",
+      "fix": "include platform_device.h + pinctrl/consumer.h; compat no-op legacy GPIO shims",
+      "evidence": "v7.3 include/linux/platform_device.h; include/linux/pinctrl/consumer.h; 7.3 removed legacy gpio_request/gpio_direction_output/gpio_free"
+    },
+    {
+      "issue": "DEFINE_TIMER 4 args -> 2",
+      "fix": "DEFINE_TIMER(name, func) + timer_list callback",
+      "evidence": "v7.3 include/linux/timer.h:64-70"
+    },
+    {
+      "issue": "K&R implicit-int parameters",
+      "fix": "explicit int type",
+      "evidence": "-Werror=implicit-int; official 4.14 iar_output_stream_on(layer_no)"
+    },
+    {
+      "issue": "return with value in void remove callbacks",
+      "fix": "bare return",
+      "evidence": "v7.3 include/linux/platform_device.h remove returns void"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "devfreq_get_devfreq_by_phandle(dev, \"devfreq\", index)",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "include <linux/platform_device.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "include <linux/pinctrl/consumer.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/hobot_73_compat.h",
+      "op": "legacy GPIO shims",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "DEFINE_TIMER 4->2 args + callback signature",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "K&R implicit-int -> explicit int",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_simulate.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_base.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_base/bif_api.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_notify.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/vcam/hb_vcam.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifspi/hobot_bifspi.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bifsd/hobot_bifsd.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cr5_service/cr5_service.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/cpu_cal/hobot_cpu_cal_cdev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/mipi_dsi.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_mmap.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/fusa/hobot_fusa.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_ethernet/bif_ether.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/socinfo/socinfo.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_fiq_debugger.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_sched_logger.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/debug/hobot_coresight_v8.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpufreq-qos.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/devfreq-qos.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/performance/cpuhp-qos.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/pm/hobot_pm.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_lite.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_lite.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_eth.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/hbipc_eth.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_platform.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/bif_tty.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/ringbuf.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/test_bif_tty.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bif_sio/debug.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_apb_timeout.c",
+      "op": "void callback bare return",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_axictrl.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_mpu.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_ecc.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/ddr_monitor/hobot_ddr_monitor.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_dev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/diag/diag_inject.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/sscg/hobot_sscg.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/mcu_irq/mcu_irq.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/hmipc/hmipc.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dphy.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_osd_process.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_osd_mem.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/osd/hobot_dev_osd.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_ctl.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_pm.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/jpg/hobot_jpu_dev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_dev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_ctl.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/vpu/hobot_vpu_pm.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_ips_hw_reg.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_dev_ips.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/hobot_pym_hw_reg.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/pym/hobot_dev_pym.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_hw_common_api.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_framemgr.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_group_api.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_hw_reg.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/gdc/gdc_dev.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/hobot_dev_sif.c",
+      "op": "void callback bare return",
+      "applied": false
+    },
+    {
+      "file": "drivers/media/platform/hobot/sif/hobot_sif_hw_reg.c",
+      "op": "void callback bare return",
+      "applied": false
+    }
+  ],
+  "functional_downgrades": [
+    "legacy GPIO operations in IAR are no-op compile shims",
+    "devfreq-qos phandle name sourced from official 4.14 devfreq.c"
+  ],
+  "caveat": "compile-level only; display/GPIO runtime must be validated on hardware"
+}

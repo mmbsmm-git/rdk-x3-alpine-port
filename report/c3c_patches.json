@@ -4291,7 +4291,7 @@
     {
       "file": "drivers/soc/hobot/iar/hobot_rotation_neon64.c",
       "op": "NEON wrappers",
-      "applied": true
+      "applied": false
     },
     {
       "file": "drivers/soc/hobot/iar/hobot_iar_cdev.c",
@@ -5780,7 +5780,7 @@
     },
     {
       "file": "drivers/soc/hobot/performance/devfreq-qos.c",
-      "op": "devfreq min/max -> scaling_*",
+      "op": "devfreq->min_freq/max_freq -> scaling_* (df pointer only)",
       "applied": true
     },
     {
