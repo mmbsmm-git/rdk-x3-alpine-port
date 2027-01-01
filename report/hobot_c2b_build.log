@@ -1,0 +1,2320 @@
+=== C2b: merge official defconfig symbols ===
+official CONFIG symbols merged: 141
+=== C2b olddefconfig (unknown symbols are EXPECTED) ===
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+.config:12648:warning: override: reassigning to symbol PARTITION_ADVANCED
+.config:12649:warning: override: reassigning to symbol MAC_PARTITION
+.config:12650:warning: override: reassigning to symbol ARCH_HOBOT
+.config:12653:warning: override: reassigning to symbol CMA
+.config:12654:warning: override: reassigning to symbol NETFILTER_XT_TARGET_CLASSIFY
+.config:12655:warning: override: reassigning to symbol NET_SCH_SFB
+.config:12656:warning: override: reassigning to symbol DMA_CMA
+.config:12659:warning: override: reassigning to symbol DM_THIN_PROVISIONING
+.config:12660:warning: override: reassigning to symbol IFB
+.config:12661:warning: override: reassigning to symbol INPUT_CMA3000
+.config:12666:warning: override: reassigning to symbol I2C_ROBOTFUZZ_OSIF
+.config:12671:warning: override: reassigning to symbol PINCTRL_SINGLE
+.config:12672:warning: override: reassigning to symbol HOBOT_PINCTRL_CDEV
+.config:12679:warning: override: reassigning to symbol MEDIA_SUPPORT
+.config:12680:warning: override: reassigning to symbol MEDIA_CAMERA_SUPPORT
+.config:12681:warning: override: reassigning to symbol MEDIA_CONTROLLER
+.config:12682:warning: override: reassigning to symbol VIDEO_V4L2_SUBDEV_API
+.config:12683:warning: override: reassigning to symbol MEDIA_USB_SUPPORT
+.config:12684:warning: override: reassigning to symbol USB_VIDEO_CLASS
+.config:12686:warning: override: reassigning to symbol VIDEO_USBTV
+.config:12687:warning: override: reassigning to symbol VIDEO_EM28XX
+.config:12688:warning: override: reassigning to symbol VIDEO_EM28XX_V4L2
+.config:12689:warning: override: reassigning to symbol VIDEO_EM28XX_ALSA
+.config:12692:warning: override: reassigning to symbol V4L_PLATFORM_DRIVERS
+.config:12694:warning: override: reassigning to symbol HOBOT_VIO
+.config:12696:warning: override: reassigning to symbol HOBOT_MIPI_CSI
+.config:12700:warning: override: reassigning to symbol V4L_TEST_DRIVERS
+.config:12703:warning: override: reassigning to symbol DRM
+.config:12704:warning: override: reassigning to symbol DRM_LOAD_EDID_FIRMWARE
+.config:12705:warning: override: reassigning to symbol DRM_UDL
+.config:12706:warning: override: reassigning to symbol DRM_PANEL_SIMPLE
+.config:12709:warning: override: reassigning to symbol FB_UDL
+.config:12710:warning: override: reassigning to symbol FB_SIMPLE
+.config:12711:warning: override: reassigning to symbol FB_SSD1307
+.config:12714:warning: override: reassigning to symbol FRAMEBUFFER_CONSOLE_ROTATION
+.config:12715:warning: override: reassigning to symbol SND
+.config:12716:warning: override: reassigning to symbol SND_DYNAMIC_MINORS
+.config:12717:warning: override: reassigning to symbol SND_USB_AUDIO
+.config:12718:warning: override: reassigning to symbol SND_USB_UA101
+.config:12719:warning: override: reassigning to symbol SND_USB_CAIAQ
+.config:12720:warning: override: reassigning to symbol SND_USB_CAIAQ_INPUT
+.config:12721:warning: override: reassigning to symbol SND_USB_6FIRE
+.config:12722:warning: override: reassigning to symbol SND_USB_HIFACE
+.config:12723:warning: override: reassigning to symbol SND_USB_TONEPORT
+.config:12724:warning: override: reassigning to symbol SND_SOC
+.config:12725:warning: override: reassigning to symbol HOBOT_AUDIO
+.config:12726:warning: override: reassigning to symbol HOBOT_1977
+.config:12727:warning: override: reassigning to symbol HOBOT_102
+.config:12728:warning: override: reassigning to symbol HOBOT_DUMMY
+.config:12729:warning: override: reassigning to symbol HOBOT_101
+.config:12730:warning: override: reassigning to symbol HOBOT_96BOARD
+.config:12731:warning: override: reassigning to symbol HOBOT_AUDIO_ES7210
+.config:12732:warning: override: reassigning to symbol HOBOT_AUDIO_WM8960
+.config:12733:warning: override: reassigning to symbol SND_SOC_ADAU1977_I2C
+.config:12734:warning: override: reassigning to symbol SND_SOC_WM8960
+.config:12742:warning: override: reassigning to symbol HID_GYRATION
+.config:12743:warning: override: reassigning to symbol USB_SERIAL_OPTION
+.config:12744:warning: override: reassigning to symbol USB_APPLEDISPLAY
+.config:12745:warning: override: reassigning to symbol USB_FUNCTIONFS
+.config:12750:warning: override: reassigning to symbol DMADEVICES
+.config:12752:warning: override: reassigning to symbol ION
+.config:12753:warning: override: reassigning to symbol ION_SYSTEM_HEAP
+.config:12754:warning: override: reassigning to symbol ION_CARVEOUT_HEAP
+.config:12755:warning: override: reassigning to symbol ION_CHUNK_HEAP
+.config:12756:warning: override: reassigning to symbol ION_CMA_HEAP
+.config:12757:warning: override: reassigning to symbol ION_DUMMY
+.config:12758:warning: override: reassigning to symbol HOBOT_COMMON_CLK
+.config:12759:warning: override: reassigning to symbol HOBOT_CPU_CLK_X3
+.config:12760:warning: override: reassigning to symbol HOBOT_CNN_CLK_X3
+.config:12761:warning: override: reassigning to symbol HOBOT_DMC_CLK
+.config:12763:warning: override: reassigning to symbol HOBOT_SOC_DRIVERS
+.config:12764:warning: override: reassigning to symbol HOBOT_SOCINFO
+.config:12779:warning: override: reassigning to symbol HOBOT_CR5_SERVICE
+.config:12786:warning: override: reassigning to symbol FS_ENCRYPTION
+.config:12787:warning: override: reassigning to symbol NFS_V4_1_MIGRATION
+.config:12788:warning: override: reassigning to symbol FUNCTION_PROFILER
+#
+# configuration written to .config
+#
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+OLDDEFCONFIG_EXIT=0
+unknown-symbol warnings: 76
+=== effective hobot config ===
+CONFIG_ARCH_HOBOT=y
+CONFIG_NET_VENDOR_HOBOT=y
+CONFIG_HOBOT_PINCTRL_CDEV=y
+CONFIG_HOBOT_VIO=m
+CONFIG_HOBOT_MIPI_CSI=y
+CONFIG_HOBOT_MIPI_HOST=y
+CONFIG_HOBOT_MIPI_HOST_MAX_NUM=4
+CONFIG_HOBOT_MIPI_DEV=y
+CONFIG_HOBOT_MIPI_DEV_MAX_NUM=2
+CONFIG_HOBOT_MIPI_PHY=y
+CONFIG_HOBOT_AUDIO=m
+CONFIG_HOBOT_1977=m
+CONFIG_HOBOT_102=m
+CONFIG_HOBOT_DUMMY=m
+CONFIG_HOBOT_101=m
+CONFIG_HOBOT_96BOARD=m
+CONFIG_HOBOT_AUDIO_ES7210=m
+CONFIG_HOBOT_AUDIO_WM8960=m
+CONFIG_ION=y
+CONFIG_ION_SYSTEM_HEAP=y
+CONFIG_ION_CARVEOUT_HEAP=y
+CONFIG_ION_CHUNK_HEAP=y
+CONFIG_ION_CMA_HEAP=y
+CONFIG_ION_DUMMY=y
+CONFIG_HOBOT_COMMON_CLK=y
+CONFIG_HOBOT_CPU_CLK_X3=y
+CONFIG_HOBOT_CNN_CLK_X3=y
+CONFIG_HOBOT_DMC_CLK=y
+CONFIG_HOBOT_SOC_DRIVERS=y
+CONFIG_HOBOT_SOCINFO=y
+CONFIG_HOBOT_FUSA=y
+CONFIG_HOBOT_BPU=y
+CONFIG_HOBOT_RAMDUMP=y
+CONFIG_HOBOT_DIAG=y
+CONFIG_HOBOT_BIF_CP=m
+CONFIG_HOBOT_BIFSPI_DEV=m
+CONFIG_HOBOT_BIFSD_DEV=m
+CONFIG_HOBOT_BIF_BASE=m
+CONFIG_HOBOT_BIF_SIO=m
+CONFIG_HOBOT_BIF_LITE_CORE=m
+CONFIG_HOBOT_BIF_LITE_SPI=m
+CONFIG_HOBOT_BIF_LITE_SD=m
+CONFIG_HOBOT_DDR_MON=y
+CONFIG_HOBOT_APB_TIMEOUT=y
+CONFIG_HOBOT_SSCG=m
+CONFIG_HOBOT_IAR=y
+CONFIG_HOBOT_VCAM=y
+CONFIG_HOBOT_PM_PERF=y
+CONFIG_HOBOT_SOC_DEBUG=y
+CONFIG_HOBOT_HARDLOCKUP_DETECTOR=y
+CONFIG_HOBOT_CORESIGHT=y
+CONFIG_HOBOT_SCHED_LOGGER=m
+CONFIG_HOBOT_CR5_SERVICE=y
+CONFIG_HOBOT_CPU_CAL=y
+=== C2b representative compile (keep-going) ===
+--- TARGET drivers/soc/hobot/bpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  SYNC    include/config/auto.conf.cmd
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+  AR      drivers/soc/hobot/bpu/built-in.a
+  CC [M]  drivers/soc/hobot/bpu/bpu_drv.o
+In file included from drivers/soc/hobot/bpu/bpu_drv.c:23:
+drivers/soc/hobot/bpu/bpu.h:21:10: fatal error: uapi/hobot/bpu.h: No such file or directory
+   21 | #include <uapi/hobot/bpu.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bpu/bpu_drv.o] Error 1
+  CC [M]  drivers/soc/hobot/bpu/bpu_ctrl.o
+In file included from drivers/soc/hobot/bpu/bpu_core.h:20,
+                 from drivers/soc/hobot/bpu/bpu_ctrl.h:11,
+                 from drivers/soc/hobot/bpu/bpu_ctrl.c:17:
+drivers/soc/hobot/bpu/bpu.h:21:10: fatal error: uapi/hobot/bpu.h: No such file or directory
+   21 | #include <uapi/hobot/bpu.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bpu/bpu_ctrl.o] Error 1
+  CC [M]  drivers/soc/hobot/bpu/bpu_debug.o
+In file included from drivers/soc/hobot/bpu/bpu_debug.c:11:
+drivers/soc/hobot/bpu/bpu.h:21:10: fatal error: uapi/hobot/bpu.h: No such file or directory
+   21 | #include <uapi/hobot/bpu.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bpu/bpu_debug.o] Error 1
+  CC [M]  drivers/soc/hobot/bpu/bpu_prio.o
+In file included from drivers/soc/hobot/bpu/bpu_core.h:20,
+                 from drivers/soc/hobot/bpu/bpu_prio.h:13,
+                 from drivers/soc/hobot/bpu/bpu_prio.c:12:
+drivers/soc/hobot/bpu/bpu.h:21:10: fatal error: uapi/hobot/bpu.h: No such file or directory
+   21 | #include <uapi/hobot/bpu.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bpu/bpu_prio.o] Error 1
+  CC [M]  drivers/soc/hobot/bpu/bpu_sched.o
+In file included from drivers/soc/hobot/bpu/bpu_sched.c:11:
+drivers/soc/hobot/bpu/bpu.h:21:10: fatal error: uapi/hobot/bpu.h: No such file or directory
+   21 | #include <uapi/hobot/bpu.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bpu/bpu_sched.o] Error 1
+  CC [M]  drivers/soc/hobot/bpu/bpu_stat.o
+In file included from drivers/soc/hobot/bpu/bpu_stat.c:9:
+drivers/soc/hobot/bpu/bpu.h:21:10: fatal error: uapi/hobot/bpu.h: No such file or directory
+   21 | #include <uapi/hobot/bpu.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bpu/bpu_stat.o] Error 1
+make[6]: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make[5]: *** [scripts/Makefile.build:551: drivers/soc/hobot/bpu] Error 2
+make[5]: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/soc/hobot] Error 2
+make[4]: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/soc] Error 2
+make[3]: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/soc/hobot/bpu/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=drivers/soc/hobot/bpu
+--- TARGET drivers/soc/hobot/bif_lite
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC [M]  drivers/soc/hobot/bif_lite/bif_lite.o
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./include/linux/kernel.h:23,
+                 from ./include/linux/interrupt.h:6,
+                 from drivers/soc/hobot/bif_lite/bif_lite.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_lite.c:7:
+drivers/soc/hobot/bif_lite/bif_lite.c: In function ‘bif_rx_get_cache_from_buffer’:
+drivers/soc/hobot/bif_lite/bif_lite.c:935:40: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long unsigned int’ [-Wformat=]
+  935 |                                 printk("malloc %dB fail\n", sizeof(struct bif_frame_cache) + malloc_len);
+      |                                        ^~~~~~~~~~~~~~~~~~~  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                            |
+      |                                                                                            long unsigned int
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+drivers/soc/hobot/bif_lite/bif_lite.c:935:33: note: in expansion of macro ‘printk’
+  935 |                                 printk("malloc %dB fail\n", sizeof(struct bif_frame_cache) + malloc_len);
+      |                                 ^~~~~~
+drivers/soc/hobot/bif_lite/bif_lite.c:935:49: note: format string is defined here
+  935 |                                 printk("malloc %dB fail\n", sizeof(struct bif_frame_cache) + malloc_len);
+      |                                                ~^
+      |                                                 |
+      |                                                 int
+      |                                                %ld
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./include/linux/kernel.h:23,
+                 from ./include/linux/interrupt.h:6,
+                 from drivers/soc/hobot/bif_lite/bif_lite.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_lite.c:7:
+./include/linux/kern_levels.h:5:25: warning: format ‘%ld’ expects argument of type ‘long int’, but argument 3 has type ‘int’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+./include/linux/printk.h:705:17: note: in expansion of macro ‘printk’
+  705 |                 printk(fmt, ##__VA_ARGS__);                             \
+      |                 ^~~~~~
+drivers/soc/hobot/bif_lite/bif_lite.c:959:25: note: in expansion of macro ‘printk_ratelimited’
+  959 |                         printk_ratelimited(KERN_INFO "bif_err: %s %ld\n", __func__, __LINE__);
+      |                         ^~~~~~~~~~~~~~~~~~
+./include/linux/kern_levels.h:14:25: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
+      |                         ^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_lite.c:959:44: note: in expansion of macro ‘KERN_INFO’
+  959 |                         printk_ratelimited(KERN_INFO "bif_err: %s %ld\n", __func__, __LINE__);
+      |                                            ^~~~~~~~~
+  CC [M]  drivers/soc/hobot/bif_lite/bif_platform.o
+  CC [M]  drivers/soc/hobot/bif_lite/hbipc_lite.o
+drivers/soc/hobot/bif_lite/hbipc_lite.c:343:5: warning: no previous prototype for ‘find_pid’ [-Wmissing-prototypes]
+  343 | int find_pid(struct pid_providerid_map *map, int provider_id)
+      |     ^~~~~~~~
+drivers/soc/hobot/bif_lite/hbipc_lite.c:352:5: warning: no previous prototype for ‘is_valid’ [-Wmissing-prototypes]
+  352 | int is_valid(struct pid_providerid_map *map, int i)
+      |     ^~~~~~~~
+  CC [M]  drivers/soc/hobot/bif_lite/bif_dev_spi.o
+drivers/soc/hobot/bif_lite/bif_dev_spi.c: In function ‘init_bif_dev_spi_debug_port’:
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:459:34: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  459 |         0777, bif_dev_spi_entry, &bif_dev_spi_statistics_proc_ops);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                  |
+      |                                  const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:28:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:467:34: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  467 |         0777, bif_dev_spi_entry, &bif_dev_spi_info_proc_ops);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                  |
+      |                                  const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:28:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:475:34: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  475 |         0777, bif_dev_spi_entry, &bif_dev_spi_server_info_proc_ops);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                  |
+      |                                  const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:28:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:483:34: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  483 |         0777, bif_dev_spi_entry, &bif_dev_spi_error_statistics_proc_ops);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                  |
+      |                                  const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:28:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:491:34: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  491 |         0777, bif_dev_spi_entry, &bif_dev_spi_channel_sleep_proc_ops);
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                  |
+      |                                  const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:28:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from drivers/soc/hobot/bif_lite/bif_dev_spi.c:7:
+drivers/soc/hobot/bif_lite/bif_dev_spi.c: In function ‘bif_lite_probe’:
+./include/linux/init.h:174:22: error: passing argument 1 of ‘class_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  174 | #define THIS_MODULE (&__this_module)
+      |                     ~^~~~~~~~~~~~~~~
+      |                      |
+      |                      struct module *
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:1582:36: note: in expansion of macro ‘THIS_MODULE’
+ 1582 |         g_bif_class = class_create(THIS_MODULE, "x2_bif");
+      |                                    ^~~~~~~~~~~
+In file included from ./include/linux/device.h:30,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:9:
+./include/linux/device/class.h:226:54: note: expected ‘const char *’ but argument is of type ‘struct module *’
+  226 | struct class * __must_check class_create(const char *name);
+      |                                          ~~~~~~~~~~~~^~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:1582:23: error: too many arguments to function ‘class_create’
+ 1582 |         g_bif_class = class_create(THIS_MODULE, "x2_bif");
+      |                       ^~~~~~~~~~~~
+In file included from ./include/linux/device.h:30,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:9:
+./include/linux/device/class.h:226:29: note: declared here
+  226 | struct class * __must_check class_create(const char *name);
+      |                             ^~~~~~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c: At top level:
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:1942:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+ 1942 |         .remove = bif_lite_remove,
+      |                   ^~~~~~~~~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:1942:19: note: (near initialization for ‘bif_lite_driver.remove’)
+In file included from ./include/linux/seqlock.h:20,
+                 from ./include/linux/mmzone.h:17,
+                 from ./include/linux/gfp.h:7,
+                 from ./include/linux/umh.h:4,
+                 from ./include/linux/kmod.h:9,
+                 from ./include/linux/module.h:18,
+                 from drivers/soc/hobot/bif_lite/bif_dev_spi.c:8:
+drivers/soc/hobot/bif_lite/bif_dev_spi.c:1027:21: warning: ‘read_mutex’ defined but not used [-Wunused-variable]
+ 1027 | static DEFINE_MUTEX(read_mutex);
+      |                     ^~~~~~~~~~
+./include/linux/mutex.h:87:22: note: in definition of macro ‘DEFINE_MUTEX’
+   87 |         struct mutex mutexname = __MUTEX_INITIALIZER(mutexname)
+      |                      ^~~~~~~~~
+cc1: some warnings being treated as errors
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bif_lite/bif_dev_spi.o] Error 1
+  CC [M]  drivers/soc/hobot/bif_lite/bif_dev_sd.o
+drivers/soc/hobot/bif_lite/bif_dev_sd.c: In function ‘init_bif_dev_sd_debug_port’:
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:559:33: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  559 |         0777, bif_dev_sd_entry, &bif_dev_sd_statistics_proc_ops);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:27:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:567:33: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  567 |         0777, bif_dev_sd_entry, &bif_dev_sd_info_proc_ops);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:27:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:575:33: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  575 |         0777, bif_dev_sd_entry, &bif_dev_sd_server_info_proc_ops);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:27:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:583:33: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  583 |         0777, bif_dev_sd_entry, &bif_dev_sd_error_statistics_proc_ops);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:27:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:591:33: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  591 |         0777, bif_dev_sd_entry, &bif_dev_sd_channel_sleep_proc_ops);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:27:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:599:33: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  599 |         0777, bif_dev_sd_entry, &bif_dev_sd_int_debug_proc_ops);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 const struct file_operations *
+In file included from ./include/linux/efi.h:19,
+                 from ./arch/arm64/include/asm/acpi.h:13,
+                 from ./include/acpi/acpi_io.h:7,
+                 from ./include/linux/acpi.h:40,
+                 from ./include/linux/spi/spi.h:9,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:27:
+./include/linux/proc_fs.h:116:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘const struct file_operations *’
+  116 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+In file included from drivers/soc/hobot/bif_lite/bif_dev_sd.c:7:
+drivers/soc/hobot/bif_lite/bif_dev_sd.c: In function ‘bif_lite_probe’:
+./include/linux/init.h:174:22: error: passing argument 1 of ‘class_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  174 | #define THIS_MODULE (&__this_module)
+      |                     ~^~~~~~~~~~~~~~~
+      |                      |
+      |                      struct module *
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:1684:36: note: in expansion of macro ‘THIS_MODULE’
+ 1684 |         g_bif_class = class_create(THIS_MODULE, "x2_sd");
+      |                                    ^~~~~~~~~~~
+In file included from ./include/linux/device.h:30,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:9:
+./include/linux/device/class.h:226:54: note: expected ‘const char *’ but argument is of type ‘struct module *’
+  226 | struct class * __must_check class_create(const char *name);
+      |                                          ~~~~~~~~~~~~^~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:1684:23: error: too many arguments to function ‘class_create’
+ 1684 |         g_bif_class = class_create(THIS_MODULE, "x2_sd");
+      |                       ^~~~~~~~~~~~
+In file included from ./include/linux/device.h:30,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:9:
+./include/linux/device/class.h:226:29: note: declared here
+  226 | struct class * __must_check class_create(const char *name);
+      |                             ^~~~~~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c: At top level:
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:2051:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+ 2051 |         .remove = bif_lite_remove,
+      |                   ^~~~~~~~~~~~~~~
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:2051:19: note: (near initialization for ‘bif_lite_driver.remove’)
+In file included from ./include/linux/seqlock.h:20,
+                 from ./include/linux/mmzone.h:17,
+                 from ./include/linux/gfp.h:7,
+                 from ./include/linux/umh.h:4,
+                 from ./include/linux/kmod.h:9,
+                 from ./include/linux/module.h:18,
+                 from drivers/soc/hobot/bif_lite/bif_dev_sd.c:8:
+drivers/soc/hobot/bif_lite/bif_dev_sd.c:1121:21: warning: ‘read_mutex’ defined but not used [-Wunused-variable]
+ 1121 | static DEFINE_MUTEX(read_mutex);
+      |                     ^~~~~~~~~~
+./include/linux/mutex.h:87:22: note: in definition of macro ‘DEFINE_MUTEX’
+   87 |         struct mutex mutexname = __MUTEX_INITIALIZER(mutexname)
+      |                      ^~~~~~~~~
+cc1: some warnings being treated as errors
+make[6]: *** [scripts/Makefile.build:290: drivers/soc/hobot/bif_lite/bif_dev_sd.o] Error 1
+make[6]: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make[5]: *** [scripts/Makefile.build:551: drivers/soc/hobot/bif_lite] Error 2
+make[5]: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/soc/hobot] Error 2
+make[4]: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/soc] Error 2
+make[3]: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/soc/hobot/bif_lite/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=drivers/soc/hobot/bif_lite
+--- TARGET drivers/media/platform/hobot/vpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/vpu/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu
+--- TARGET drivers/media/platform/hobot/jpg
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/jpg/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg
+--- TARGET drivers/media/platform/hobot/ipu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC [M]  drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.o
+In file included from drivers/media/platform/hobot/ipu/hobot_dev_ipu.h:19,
+                 from drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.h:11,
+                 from drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.c:14:
+drivers/media/platform/hobot/common_api/vio_framemgr.h:113:24: error: field ‘tv’ has incomplete type
+  113 |         struct timeval tv;
+      |                        ^~
+drivers/media/platform/hobot/common_api/vio_framemgr.h:126:24: error: field ‘tv’ has incomplete type
+  126 |         struct timeval tv;
+      |                        ^~
+In file included from drivers/media/platform/hobot/ipu/hobot_dev_ipu.h:20,
+                 from drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.h:11,
+                 from drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.c:14:
+drivers/media/platform/hobot/common_api/vio_group_api.h:214:24: error: field ‘g_tv’ has incomplete type
+  214 |         struct timeval g_tv;
+      |                        ^~~~
+drivers/media/platform/hobot/common_api/vio_group_api.h:235:24: error: field ‘tv’ has incomplete type
+  235 |         struct timeval tv;
+      |                        ^~
+make[7]: *** [scripts/Makefile.build:290: drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.o] Error 1
+  CC [M]  drivers/media/platform/hobot/ipu/./hobot_dev_ipu.o
+In file included from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.h:19,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:40:
+drivers/media/platform/hobot/common_api/vio_framemgr.h:113:24: error: field ‘tv’ has incomplete type
+  113 |         struct timeval tv;
+      |                        ^~
+drivers/media/platform/hobot/common_api/vio_framemgr.h:126:24: error: field ‘tv’ has incomplete type
+  126 |         struct timeval tv;
+      |                        ^~
+In file included from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.h:20,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:40:
+drivers/media/platform/hobot/common_api/vio_group_api.h:214:24: error: field ‘g_tv’ has incomplete type
+  214 |         struct timeval g_tv;
+      |                        ^~~~
+drivers/media/platform/hobot/common_api/vio_group_api.h:235:24: error: field ‘tv’ has incomplete type
+  235 |         struct timeval tv;
+      |                        ^~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:83:8: error: unknown type name ‘__kernel_time_t’
+   83 | static __kernel_time_t g_ipu_fps_lasttime[VIO_MAX_STREAM][7] = {0, };
+      |        ^~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘x3_ipu_try_release_process_ion’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:178:9: error: implicit declaration of function ‘vfree’; did you mean ‘kvfree’? [-Werror=implicit-function-declaration]
+  178 |         vfree(frame_start);
+      |         ^~~~~
+      |         kvfree
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:548:5: warning: no previous prototype for ‘ipu_check_phyaddr’ [-Wmissing-prototypes]
+  548 | int ipu_check_phyaddr(struct frame_info *frameinfo)
+      |     ^~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:748:6: warning: no previous prototype for ‘ipu_skip_frame_ndone’ [-Wmissing-prototypes]
+  748 | void ipu_skip_frame_ndone(struct ipu_subdev *subdev)
+      |      ^~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:768:6: warning: no previous prototype for ‘ipu_frame_work’ [-Wmissing-prototypes]
+  768 | void ipu_frame_work(struct vio_group *group)
+      |      ^~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘ipu_frame_work’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:16: error: variable ‘src_tv’ has initializer but incomplete type
+  789 |         struct timeval src_tv = {0, 0};
+      |                ^~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:34: warning: excess elements in struct initializer
+  789 |         struct timeval src_tv = {0, 0};
+      |                                  ^
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:34: note: (near initialization for ‘src_tv’)
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:37: warning: excess elements in struct initializer
+  789 |         struct timeval src_tv = {0, 0};
+      |                                     ^
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:37: note: (near initialization for ‘src_tv’)
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:24: error: storage size of ‘src_tv’ isn’t known
+  789 |         struct timeval src_tv = {0, 0};
+      |                        ^~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:789:24: warning: unused variable ‘src_tv’ [-Wunused-variable]
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1116:6: warning: no previous prototype for ‘ipu_set_group_leader’ [-Wmissing-prototypes]
+ 1116 | void ipu_set_group_leader(struct vio_group *group, enum group_id id)
+      |      ^~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1136:6: warning: no previous prototype for ‘ipu_clear_group_leader’ [-Wmissing-prototypes]
+ 1136 | void ipu_clear_group_leader(struct vio_group *group)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1150:5: warning: no previous prototype for ‘ipu_update_scale_info’ [-Wmissing-prototypes]
+ 1150 | int ipu_update_scale_info(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1177:5: warning: no previous prototype for ‘ipu_update_src_info’ [-Wmissing-prototypes]
+ 1177 | int ipu_update_src_info(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1204:5: warning: no previous prototype for ‘ipu_update_osd_color_map’ [-Wmissing-prototypes]
+ 1204 | int ipu_update_osd_color_map(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1234:5: warning: no previous prototype for ‘ipu_update_osd_addr’ [-Wmissing-prototypes]
+ 1234 | int ipu_update_osd_addr(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1264:5: warning: no previous prototype for ‘ipu_update_osd_roi’ [-Wmissing-prototypes]
+ 1264 | int ipu_update_osd_roi(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1295:6: warning: no previous prototype for ‘ipu_hw_set_osd_cfg’ [-Wmissing-prototypes]
+ 1295 | void ipu_hw_set_osd_cfg(struct ipu_subdev *subdev, u32 shadow_index)
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1392:6: warning: no previous prototype for ‘ipu_set_roi_enable’ [-Wmissing-prototypes]
+ 1392 | void ipu_set_roi_enable(struct ipu_subdev *subdev, u32 shadow_index,
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1410:6: warning: no previous prototype for ‘ipu_set_sc_enable’ [-Wmissing-prototypes]
+ 1410 | void ipu_set_sc_enable(struct ipu_subdev *subdev, u32 shadow_index,
+      |      ^~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1485:6: warning: no previous prototype for ‘ipu_disable_output’ [-Wmissing-prototypes]
+ 1485 | void ipu_disable_output(void __iomem *base_reg, struct vio_group *group)
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1518:6: warning: no previous prototype for ‘ipu_hw_set_roi_cfg’ [-Wmissing-prototypes]
+ 1518 | void ipu_hw_set_roi_cfg(struct ipu_subdev *subdev, u32 shadow_index,
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1539:6: warning: no previous prototype for ‘ipu_hw_set_scale_cfg’ [-Wmissing-prototypes]
+ 1539 | void ipu_hw_set_scale_cfg(struct ipu_subdev *subdev, u32 shadow_index,
+      |      ^~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1567:6: warning: no previous prototype for ‘ipu_hw_set_wdma_stride’ [-Wmissing-prototypes]
+ 1567 | void ipu_hw_set_wdma_stride(struct ipu_subdev *subdev, u32 shadow_index,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1587:6: warning: no previous prototype for ‘ipu_hw_set_info_cfg’ [-Wmissing-prototypes]
+ 1587 | void ipu_hw_set_info_cfg(struct ipu_subdev *subdev, u32 shadow_index)
+      |      ^~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1632:6: warning: no previous prototype for ‘ipu_hw_set_src_cfg’ [-Wmissing-prototypes]
+ 1632 | void ipu_hw_set_src_cfg(struct ipu_subdev *subdev, u32 shadow_index)
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1689:5: warning: no previous prototype for ‘ipu_update_osd_sta_roi’ [-Wmissing-prototypes]
+ 1689 | int ipu_update_osd_sta_roi(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1714:5: warning: no previous prototype for ‘ipu_update_osd_sta_level’ [-Wmissing-prototypes]
+ 1714 | int ipu_update_osd_sta_level(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1739:5: warning: no previous prototype for ‘ipu_get_osd_bin’ [-Wmissing-prototypes]
+ 1739 | int ipu_get_osd_bin(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1776:5: warning: no previous prototype for ‘ipu_get_osd_bin_by_subdev’ [-Wmissing-prototypes]
+ 1776 | int ipu_get_osd_bin_by_subdev(void *subdev, uint16_t (*sta_bin)[4])
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1807:5: warning: no previous prototype for ‘ipu_channel_wdma_enable’ [-Wmissing-prototypes]
+ 1807 | int ipu_channel_wdma_enable(struct ipu_subdev *subdev, bool enable)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1868:5: warning: no previous prototype for ‘ipu_update_ds_ch_param’ [-Wmissing-prototypes]
+ 1868 | int ipu_update_ds_ch_param(struct ipu_subdev *subdev, u8 ds_ch,
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1935:5: warning: no previous prototype for ‘ipu_update_ds_param’ [-Wmissing-prototypes]
+ 1935 | int ipu_update_ds_param(struct ipu_subdev *subdev, ipu_ds_info_t *ds_config)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:1962:5: warning: no previous prototype for ‘ipu_update_us_param’ [-Wmissing-prototypes]
+ 1962 | int ipu_update_us_param(struct ipu_subdev *subdev, ipu_us_info_t *us_config)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2014:5: warning: no previous prototype for ‘ipu_set_path_attr’ [-Wmissing-prototypes]
+ 2014 | int ipu_set_path_attr(struct ipu_subdev *subdev, ipu_cfg_t *ipu_cfg)
+      |     ^~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2069:5: warning: no previous prototype for ‘ipu_update_common_param’ [-Wmissing-prototypes]
+ 2069 | int ipu_update_common_param(struct ipu_subdev *subdev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2197:5: warning: no previous prototype for ‘ipu_video_init’ [-Wmissing-prototypes]
+ 2197 | int ipu_video_init(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:8:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘ipu_video_init’:
+./include/linux/kern_levels.h:5:25: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘atomic_t’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+./include/linux/printk.h:584:9: note: in expansion of macro ‘printk’
+  584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+./include/linux/kern_levels.h:14:25: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
+      |                         ^~~~~~~~
+./include/linux/printk.h:584:16: note: in expansion of macro ‘KERN_INFO’
+  584 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~~
+drivers/media/platform/hobot/common_api/vio_config.h:13:33: note: in expansion of macro ‘pr_info’
+   13 | #define vio_info(fmt, ...)      pr_info(fmt, ##__VA_ARGS__)
+      |                                 ^~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2231:17: note: in expansion of macro ‘vio_info’
+ 2231 |                 vio_info("reuse_shadow0_count = %d\n", ipu->reuse_shadow0_count);
+      |                 ^~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2306:5: warning: no previous prototype for ‘ipu_bind_chain_group’ [-Wmissing-prototypes]
+ 2306 | int ipu_bind_chain_group(struct ipu_video_ctx *ipu_ctx, int instance)
+      |     ^~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2386:5: warning: no previous prototype for ‘ipu_video_streamon’ [-Wmissing-prototypes]
+ 2386 | int ipu_video_streamon(struct ipu_video_ctx *ipu_ctx)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2598:5: warning: no previous prototype for ‘ipu_video_s_stream’ [-Wmissing-prototypes]
+ 2598 | int ipu_video_s_stream(struct ipu_video_ctx *ipu_ctx, bool enable)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2610:5: warning: no previous prototype for ‘ipu_video_reqbufs’ [-Wmissing-prototypes]
+ 2610 | int ipu_video_reqbufs(struct ipu_video_ctx *ipu_ctx, u32 buffers)
+      |     ^~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2653:5: warning: no previous prototype for ‘ipu_video_getindex’ [-Wmissing-prototypes]
+ 2653 | int ipu_video_getindex(struct ipu_video_ctx *ipu_ctx)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2677:6: warning: no previous prototype for ‘ipu_frame_prepare’ [-Wmissing-prototypes]
+ 2677 | void ipu_frame_prepare(struct ipu_subdev *subdev, struct vio_frame *frame)
+      |      ^~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2706:5: warning: no previous prototype for ‘ipu_video_qbuf’ [-Wmissing-prototypes]
+ 2706 | int ipu_video_qbuf(struct ipu_video_ctx *ipu_ctx, struct frame_info *frameinfo)
+      |     ^~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:2932:5: warning: no previous prototype for ‘ipu_video_dqbuf’ [-Wmissing-prototypes]
+ 2932 | int ipu_video_dqbuf(struct ipu_video_ctx *ipu_ctx, struct frame_info *frameinfo)
+      |     ^~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3107:6: warning: no previous prototype for ‘ipu_video_user_stats’ [-Wmissing-prototypes]
+ 3107 | void ipu_video_user_stats(struct ipu_video_ctx *ipu_ctx,
+      |      ^~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3201:5: warning: no previous prototype for ‘ipu_alloc_ion_bufffer’ [-Wmissing-prototypes]
+ 3201 | int ipu_alloc_ion_bufffer(struct ipu_video_ctx *ipu_ctx,
+      |     ^~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3368:5: warning: no previous prototype for ‘ipu_wait_init’ [-Wmissing-prototypes]
+ 3368 | int ipu_wait_init(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3424:5: warning: no previous prototype for ‘ipu_init_end’ [-Wmissing-prototypes]
+ 3424 | int ipu_init_end(struct ipu_video_ctx *ipu_ctx, int instance)
+      |     ^~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘ipu_init_end’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3464:62: error: passing argument 2 of ‘send_sig_info’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+ 3464 |                                 ret = send_sig_info(SIGPOLL, &info, current_task);
+      |                                                              ^~~~~
+      |                                                              |
+      |                                                              struct siginfo *
+In file included from ./include/linux/rcuwait.h:6,
+                 from ./include/linux/percpu-rwsem.h:7,
+                 from ./include/linux/fs/super_types.h:13,
+                 from ./include/linux/fs/super.h:5,
+                 from ./include/linux/fs.h:5,
+                 from ./arch/arm64/include/asm/elf.h:141,
+                 from ./include/linux/elf.h:6,
+                 from ./include/linux/module.h:20,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:8:
+./include/linux/sched/signal.h:332:31: note: expected ‘struct kernel_siginfo *’ but argument is of type ‘struct siginfo *’
+  332 | extern int send_sig_info(int, struct kernel_siginfo *, struct task_struct *);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3482:6: warning: no previous prototype for ‘ipu_recalc_addr_by_roi’ [-Wmissing-prototypes]
+ 3482 | void ipu_recalc_addr_by_roi(struct vio_frame *frame,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3496:5: warning: no previous prototype for ‘ipu_set_splice_info’ [-Wmissing-prototypes]
+ 3496 | int ipu_set_splice_info(struct ipu_video_ctx *ipu_ctx, unsigned long arg)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘x3_ipu_ioctl’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3682:48: error: implicit declaration of function ‘vmalloc’; did you mean ‘kvmalloc’? [-Werror=implicit-function-declaration]
+ 3682 |                 ipu_ion = (struct kernel_ion *)vmalloc(sizeof(struct kernel_ion));
+      |                                                ^~~~~~~
+      |                                                kvmalloc
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3682:27: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 3682 |                 ipu_ion = (struct kernel_ion *)vmalloc(sizeof(struct kernel_ion));
+      |                           ^
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3749:5: warning: no previous prototype for ‘x3_ipu_mmap’ [-Wmissing-prototypes]
+ 3749 | int x3_ipu_mmap(struct file *file, struct vm_area_struct *vma)
+      |     ^~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘x3_ipu_mmap’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3802:23: error: assignment of read-only member ‘vm_flags’
+ 3802 |         vma->vm_flags |= VM_IO | VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP;
+      |                       ^~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3832:6: warning: no previous prototype for ‘ipu_set_iar_output’ [-Wmissing-prototypes]
+ 3832 | void ipu_set_iar_output(struct ipu_subdev *subdev, struct vio_frame *frame)
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3870:6: warning: no previous prototype for ‘ipu_osd_frame_done’ [-Wmissing-prototypes]
+ 3870 | void ipu_osd_frame_done(struct vio_osd_info *osd_info, struct vio_frame *frame)
+      |      ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘ipu_frame_done’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3911:40: error: storage size of ‘tmp_tv’ isn’t known
+ 3911 |                         struct timeval tmp_tv;
+      |                                        ^~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3912:25: error: implicit declaration of function ‘do_gettimeofday’; did you mean ‘do_settimeofday64’? [-Werror=implicit-function-declaration]
+ 3912 |                         do_gettimeofday(&tmp_tv);
+      |                         ^~~~~~~~~~~~~~~
+      |                         do_settimeofday64
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3911:40: warning: unused variable ‘tmp_tv’ [-Wunused-variable]
+ 3911 |                         struct timeval tmp_tv;
+      |                                        ^~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4003:6: warning: no previous prototype for ‘ipu_increase_done_count’ [-Wmissing-prototypes]
+ 4003 | void ipu_increase_done_count(struct ipu_subdev *subdev)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./include/linux/build_bug.h:5,
+                 from ./include/linux/container_of.h:5,
+                 from ./include/linux/list.h:5,
+                 from ./include/linux/module.h:12,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:8:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘ipu_isr’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4479:68: error: ‘struct semaphore’ has no member named ‘wait_list’
+ 4479 |                         if (unlikely(list_empty(&gtask->hw_resource.wait_list)) &&
+      |                                                                    ^
+./include/linux/compiler.h:77:45: note: in definition of macro ‘unlikely’
+   77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+      |                                             ^
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4627:5: warning: no previous prototype for ‘ipu_subdev_init’ [-Wmissing-prototypes]
+ 4627 | int ipu_subdev_init(struct ipu_subdev *subdev)
+      |     ^~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4640:5: warning: no previous prototype for ‘x3_ipu_subdev_init’ [-Wmissing-prototypes]
+ 4640 | int x3_ipu_subdev_init(struct x3_ipu_dev *ipu)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4672:5: warning: no previous prototype for ‘x3_ipu_device_node_init’ [-Wmissing-prototypes]
+ 4672 | int x3_ipu_device_node_init(struct x3_ipu_dev *ipu)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./arch/arm64/include/asm/alternative.h:9,
+                 from ./arch/arm64/include/asm/lse.h:12,
+                 from ./arch/arm64/include/asm/cmpxchg.h:14,
+                 from ./arch/arm64/include/asm/atomic.h:16,
+                 from ./include/linux/atomic.h:7,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:8:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘x3_ipu_device_node_init’:
+./include/linux/init.h:174:22: error: passing argument 1 of ‘class_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  174 | #define THIS_MODULE (&__this_module)
+      |                     ~^~~~~~~~~~~~~~~
+      |                      |
+      |                      struct module *
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4696:43: note: in expansion of macro ‘THIS_MODULE’
+ 4696 |                 ipu->class = class_create(THIS_MODULE, X3_IPU_NAME); /* PRQA S ALL */
+      |                                           ^~~~~~~~~~~
+In file included from ./include/linux/device.h:30,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:13:
+./include/linux/device/class.h:226:54: note: expected ‘const char *’ but argument is of type ‘struct module *’
+  226 | struct class * __must_check class_create(const char *name);
+      |                                          ~~~~~~~~~~~~^~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4696:30: error: too many arguments to function ‘class_create’
+ 4696 |                 ipu->class = class_create(THIS_MODULE, X3_IPU_NAME); /* PRQA S ALL */
+      |                              ^~~~~~~~~~~~
+In file included from ./include/linux/device.h:30,
+                 from drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:13:
+./include/linux/device/class.h:226:29: note: declared here
+  226 | struct class * __must_check class_create(const char *name);
+      |                             ^~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: In function ‘x3_ipu_probe’:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:5206:25: error: implicit declaration of function ‘devm_ioremap_nocache’; did you mean ‘devm_ioremap_resource’? [-Werror=implicit-function-declaration]
+ 5206 |         ipu->base_reg = devm_ioremap_nocache(&pdev->dev,
+      |                         ^~~~~~~~~~~~~~~~~~~~
+      |                         devm_ioremap_resource
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:5206:23: warning: assignment to ‘u32 *’ {aka ‘unsigned int *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+ 5206 |         ipu->base_reg = devm_ioremap_nocache(&pdev->dev,
+      |                       ^
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c: At top level:
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:5378:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+ 5378 |         .remove = x3_ipu_remove,
+      |                   ^~~~~~~~~~~~~
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:5378:19: note: (near initialization for ‘x3_ipu_driver.remove’)
+drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:74:30: warning: ‘ipu_pm_qos_req’ defined but not used [-Wunused-variable]
+   74 | static struct pm_qos_request ipu_pm_qos_req;
+      |                              ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[7]: *** [scripts/Makefile.build:290: drivers/media/platform/hobot/ipu/./hobot_dev_ipu.o] Error 1
+make[7]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make[6]: *** [scripts/Makefile.build:551: drivers/media/platform/hobot/ipu] Error 2
+make[6]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make[5]: *** [scripts/Makefile.build:551: drivers/media/platform/hobot] Error 2
+make[5]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/media/platform] Error 2
+make[4]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/media] Error 2
+make[3]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/media/platform/hobot/ipu/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=drivers/media/platform/hobot/ipu
+--- TARGET drivers/clk/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC      drivers/clk/hobot/common.o
+drivers/clk/hobot/common.c:20:16: warning: no previous prototype for ‘clk_get_register_base’ [-Wmissing-prototypes]
+   20 | void __iomem * clk_get_register_base(struct device_node *np)
+      |                ^~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/common.c:40:16: warning: no previous prototype for ‘clk_get_ipsregister_base’ [-Wmissing-prototypes]
+   40 | void __iomem * clk_get_ipsregister_base(struct device_node *np)
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~
+  CC      drivers/clk/hobot/fixed-clk.o
+  CC      drivers/clk/hobot/laintpll.o
+drivers/clk/hobot/laintpll.c: In function ‘clk_lainpll_wait_lock’:
+drivers/clk/hobot/laintpll.c:110:19: error: implicit declaration of function ‘readl_relaxed’ [-Werror=implicit-function-declaration]
+  110 |         u32 val = readl_relaxed(pll->reg.pd_reg) & BIT(PLL_PD_CTRL_PD_BIT);
+      |                   ^~~~~~~~~~~~~
+drivers/clk/hobot/laintpll.c: In function ‘laintpll_recalc_rate’:
+drivers/clk/hobot/laintpll.c:142:15: error: implicit declaration of function ‘readl’ [-Werror=implicit-function-declaration]
+  142 |         val = readl(clk->reg.pd_reg);
+      |               ^~~~~
+drivers/clk/hobot/laintpll.c: In function ‘laintpll_set_rate’:
+drivers/clk/hobot/laintpll.c:309:25: error: implicit declaration of function ‘writel’; did you mean ‘write_vl’? [-Werror=implicit-function-declaration]
+  309 |                         writel(val, clk->reg.pd_reg);
+      |                         ^~~~~~
+      |                         write_vl
+drivers/clk/hobot/laintpll.c: At top level:
+drivers/clk/hobot/laintpll.c:343:5: warning: no previous prototype for ‘laintpll_clk_enable’ [-Wmissing-prototypes]
+  343 | int laintpll_clk_enable(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/laintpll.c:441:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  441 |         .round_rate = &laintpll_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/laintpll.c:441:23: error: initialization of ‘int (*)(struct clk_hw *, struct clk_rate_request *)’ from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  441 |         .round_rate = &laintpll_round_rate,
+      |                       ^
+drivers/clk/hobot/laintpll.c:441:23: note: (near initialization for ‘laintpll_clk_ops.determine_rate’)
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/laintpll.o] Error 1
+  CC      drivers/clk/hobot/fracpll.o
+drivers/clk/hobot/fracpll.c:78:5: warning: no previous prototype for ‘fracpll_clk_enable’ [-Wmissing-prototypes]
+   78 | int fracpll_clk_enable(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/fracpll.c: In function ‘fracpll_recalc_rate’:
+drivers/clk/hobot/fracpll.c:137:15: error: implicit declaration of function ‘readl’ [-Werror=implicit-function-declaration]
+  137 |         val = readl(clk->reg.pd_reg);
+      |               ^~~~~
+drivers/clk/hobot/fracpll.c: In function ‘fracpll_set_rate’:
+drivers/clk/hobot/fracpll.c:269:25: error: implicit declaration of function ‘writel’; did you mean ‘write_vl’? [-Werror=implicit-function-declaration]
+  269 |                         writel(val, clk->reg.pd_reg);
+      |                         ^~~~~~
+      |                         write_vl
+drivers/clk/hobot/fracpll.c: At top level:
+drivers/clk/hobot/fracpll.c:305:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  305 |         .round_rate = &fracpll_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/fracpll.c:305:23: error: initialization of ‘int (*)(struct clk_hw *, struct clk_rate_request *)’ from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  305 |         .round_rate = &fracpll_round_rate,
+      |                       ^
+drivers/clk/hobot/fracpll.c:305:23: note: (near initialization for ‘fracpll_clk_ops.determine_rate’)
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/fracpll.o] Error 1
+  CC      drivers/clk/hobot/mux.o
+  CC      drivers/clk/hobot/divider.o
+  CC      drivers/clk/hobot/gate.o
+drivers/clk/hobot/gate.c:44:5: warning: no previous prototype for ‘gate_clk_enable’ [-Wmissing-prototypes]
+   44 | int gate_clk_enable(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~
+drivers/clk/hobot/gate.c: In function ‘gate_clk_enable’:
+drivers/clk/hobot/gate.c:59:15: error: implicit declaration of function ‘readl’ [-Werror=implicit-function-declaration]
+   59 |         val = readl(clk->reg.clken_sta_reg);
+      |               ^~~~~
+drivers/clk/hobot/gate.c:70:25: error: implicit declaration of function ‘writel’; did you mean ‘write_vl’? [-Werror=implicit-function-declaration]
+   70 |                         writel(reg_val, clk->reg.enable_reg);
+      |                         ^~~~~~
+      |                         write_vl
+drivers/clk/hobot/gate.c: At top level:
+drivers/clk/hobot/gate.c:94:6: warning: no previous prototype for ‘gate_clk_disable’ [-Wmissing-prototypes]
+   94 | void gate_clk_disable(struct clk_hw *hw)
+      |      ^~~~~~~~~~~~~~~~
+drivers/clk/hobot/gate.c:144:5: warning: no previous prototype for ‘gate_clk_is_enabled’ [-Wmissing-prototypes]
+  144 | int gate_clk_is_enabled(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/gate.c: In function ‘gate_clk_register’:
+drivers/clk/hobot/gate.c:184:30: error: ‘CLK_IS_BASIC’ undeclared (first use in this function)
+  184 |         init.flags = flags | CLK_IS_BASIC;
+      |                              ^~~~~~~~~~~~
+drivers/clk/hobot/gate.c:184:30: note: each undeclared identifier is reported only once for each function it appears in
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/gate.o] Error 1
+  CC      drivers/clk/hobot/fixed-factor.o
+drivers/clk/hobot/fixed-factor.c: In function ‘_of_hobot_fixed_factor_clk_setup’:
+drivers/clk/hobot/fixed-factor.c:71:23: error: implicit declaration of function ‘clk_readl’ [-Werror=implicit-function-declaration]
+   71 |                 val = clk_readl(reg);
+      |                       ^~~~~~~~~
+drivers/clk/hobot/fixed-factor.c:74:17: error: implicit declaration of function ‘clk_writel’; did you mean ‘writel’? [-Werror=implicit-function-declaration]
+   74 |                 clk_writel(val, reg);
+      |                 ^~~~~~~~~~
+      |                 writel
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/fixed-factor.o] Error 1
+  CC      drivers/clk/hobot/gpio.o
+drivers/clk/hobot/gpio.c:29:5: warning: no previous prototype for ‘gpio_clk_enable’ [-Wmissing-prototypes]
+   29 | int gpio_clk_enable(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~
+drivers/clk/hobot/gpio.c: In function ‘gpio_clk_enable’:
+drivers/clk/hobot/gpio.c:42:15: error: implicit declaration of function ‘readl’ [-Werror=implicit-function-declaration]
+   42 |         val = readl(clk->reg);
+      |               ^~~~~
+drivers/clk/hobot/gpio.c:47:17: error: implicit declaration of function ‘writel’; did you mean ‘write_vl’? [-Werror=implicit-function-declaration]
+   47 |                 writel(val, clk->reg);
+      |                 ^~~~~~
+      |                 write_vl
+drivers/clk/hobot/gpio.c: At top level:
+drivers/clk/hobot/gpio.c:58:6: warning: no previous prototype for ‘gpio_clk_disable’ [-Wmissing-prototypes]
+   58 | void gpio_clk_disable(struct clk_hw *hw)
+      |      ^~~~~~~~~~~~~~~~
+drivers/clk/hobot/gpio.c:88:5: warning: no previous prototype for ‘gpio_clk_is_enabled’ [-Wmissing-prototypes]
+   88 | int gpio_clk_is_enabled(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/gpio.o] Error 1
+  CC      drivers/clk/hobot/div-comm.o
+  CC      drivers/clk/hobot/div-gate.o
+drivers/clk/hobot/div-gate.c:25:5: warning: no previous prototype for ‘div_gate_clk_enable’ [-Wmissing-prototypes]
+   25 | int div_gate_clk_enable(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/div-gate.c:60:6: warning: no previous prototype for ‘div_gate_clk_disable’ [-Wmissing-prototypes]
+   60 | void div_gate_clk_disable(struct clk_hw *hw)
+      |      ^~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/div-gate.c:98:5: warning: no previous prototype for ‘div_gate_clk_is_enabled’ [-Wmissing-prototypes]
+   98 | int div_gate_clk_is_enabled(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/div-gate.c:112:15: warning: no previous prototype for ‘div_gate_clk_recalc_rate’ [-Wmissing-prototypes]
+  112 | unsigned long div_gate_clk_recalc_rate(struct clk_hw *hw,
+      |               ^~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/div-gate.c: In function ‘div_gate_clk_recalc_rate’:
+drivers/clk/hobot/div-gate.c:118:15: error: implicit declaration of function ‘clk_readl’ [-Werror=implicit-function-declaration]
+  118 |         val = clk_readl(clk->div_reg.divider_reg) >> (clk->div_reg.div_bits);
+      |               ^~~~~~~~~
+drivers/clk/hobot/div-gate.c: In function ‘div_gate_clk_set_rate’:
+drivers/clk/hobot/div-gate.c:166:9: error: implicit declaration of function ‘clk_writel’; did you mean ‘writel’? [-Werror=implicit-function-declaration]
+  166 |         clk_writel(val, clk->div_reg.divider_reg);
+      |         ^~~~~~~~~~
+      |         writel
+drivers/clk/hobot/div-gate.c: In function ‘div_gate_clk_round_rate’:
+drivers/clk/hobot/div-gate.c:204:16: error: implicit declaration of function ‘divider_round_rate’; did you mean ‘divider_recalc_rate’? [-Werror=implicit-function-declaration]
+  204 |         return divider_round_rate(hw, rate, prate, NULL,
+      |                ^~~~~~~~~~~~~~~~~~
+      |                divider_recalc_rate
+drivers/clk/hobot/div-gate.c: At top level:
+drivers/clk/hobot/div-gate.c:214:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  214 |         .round_rate = &div_gate_clk_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/div-gate.c:214:23: error: initialization of ‘int (*)(struct clk_hw *, struct clk_rate_request *)’ from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  214 |         .round_rate = &div_gate_clk_round_rate,
+      |                       ^
+drivers/clk/hobot/div-gate.c:214:23: note: (near initialization for ‘div_gate_clk_ops.determine_rate’)
+drivers/clk/hobot/div-gate.c: In function ‘div_gate_clk_register’:
+drivers/clk/hobot/div-gate.c:240:30: error: ‘CLK_IS_BASIC’ undeclared (first use in this function)
+  240 |         init.flags = flags | CLK_IS_BASIC;
+      |                              ^~~~~~~~~~~~
+drivers/clk/hobot/div-gate.c:240:30: note: each undeclared identifier is reported only once for each function it appears in
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/div-gate.o] Error 1
+  CC      drivers/clk/hobot/endiv.o
+drivers/clk/hobot/endiv.c:40:5: warning: no previous prototype for ‘endiv_clk_enable’ [-Wmissing-prototypes]
+   40 | int endiv_clk_enable(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./arch/arm64/include/asm/processor.h:31,
+                 from ./include/linux/sched.h:13,
+                 from ./include/linux/delay.h:13,
+                 from drivers/clk/hobot/endiv.c:13:
+drivers/clk/hobot/endiv.c: In function ‘endiv_clk_enable’:
+./include/linux/kern_levels.h:5:25: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 2 has type ‘void *’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+./include/linux/printk.h:554:9: note: in expansion of macro ‘printk’
+  554 |         printk(KERN_ERR pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+./include/linux/kern_levels.h:11:25: note: in expansion of macro ‘KERN_SOH’
+   11 | #define KERN_ERR        KERN_SOH "3"    /* error conditions */
+      |                         ^~~~~~~~
+./include/linux/printk.h:554:16: note: in expansion of macro ‘KERN_ERR’
+  554 |         printk(KERN_ERR pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~
+drivers/clk/hobot/endiv.c:69:25: note: in expansion of macro ‘pr_err’
+   69 |                         pr_err("cnt <= 0,reg:0x%x\n", clk->gate_reg.gt_reg.clken_sta_reg);
+      |                         ^~~~~~
+drivers/clk/hobot/endiv.c: At top level:
+drivers/clk/hobot/endiv.c:80:6: warning: no previous prototype for ‘endiv_clk_disable’ [-Wmissing-prototypes]
+   80 | void endiv_clk_disable(struct clk_hw *hw)
+      |      ^~~~~~~~~~~~~~~~~
+drivers/clk/hobot/endiv.c:121:5: warning: no previous prototype for ‘endiv_clk_is_enabled’ [-Wmissing-prototypes]
+  121 | int endiv_clk_is_enabled(struct clk_hw *hw)
+      |     ^~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/endiv.c:146:15: warning: no previous prototype for ‘endiv_clk_recalc_rate’ [-Wmissing-prototypes]
+  146 | unsigned long endiv_clk_recalc_rate(struct clk_hw *hw,
+      |               ^~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/endiv.c: In function ‘endiv_clk_recalc_rate’:
+drivers/clk/hobot/endiv.c:152:15: error: implicit declaration of function ‘clk_readl’ [-Werror=implicit-function-declaration]
+  152 |         val = clk_readl(clk->div_reg.divider_reg) >> (clk->div_reg.div_bits);
+      |               ^~~~~~~~~
+drivers/clk/hobot/endiv.c: In function ‘endiv_clk_set_rate’:
+drivers/clk/hobot/endiv.c:209:9: error: implicit declaration of function ‘clk_writel’; did you mean ‘writel’? [-Werror=implicit-function-declaration]
+  209 |         clk_writel(val, clk->div_reg.divider_reg);
+      |         ^~~~~~~~~~
+      |         writel
+drivers/clk/hobot/endiv.c: In function ‘endiv_clk_round_rate’:
+drivers/clk/hobot/endiv.c:245:16: error: implicit declaration of function ‘divider_round_rate’; did you mean ‘divider_recalc_rate’? [-Werror=implicit-function-declaration]
+  245 |         return divider_round_rate(hw, rate, prate, NULL,
+      |                ^~~~~~~~~~~~~~~~~~
+      |                divider_recalc_rate
+drivers/clk/hobot/endiv.c: At top level:
+drivers/clk/hobot/endiv.c:269:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  269 |         .round_rate = &endiv_clk_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/endiv.c:269:23: error: initialization of ‘int (*)(struct clk_hw *, struct clk_rate_request *)’ from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  269 |         .round_rate = &endiv_clk_round_rate,
+      |                       ^
+drivers/clk/hobot/endiv.c:269:23: note: (near initialization for ‘endiv_clk_ops.determine_rate’)
+drivers/clk/hobot/endiv.c: In function ‘endiv_clk_register’:
+drivers/clk/hobot/endiv.c:297:30: error: ‘CLK_IS_BASIC’ undeclared (first use in this function)
+  297 |         init.flags = flags | CLK_IS_BASIC;
+      |                              ^~~~~~~~~~~~
+drivers/clk/hobot/endiv.c:297:30: note: each undeclared identifier is reported only once for each function it appears in
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/endiv.o] Error 1
+  CC      drivers/clk/hobot/cpu-clk-x3.o
+drivers/clk/hobot/cpu-clk-x3.c:154:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  154 |         .round_rate = cpuclk_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/cpu-clk-x3.c:154:23: error: initialization of ‘int (*)(struct clk_hw *, struct clk_rate_request *)’ from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  154 |         .round_rate = cpuclk_round_rate,
+      |                       ^~~~~~~~~~~~~~~~~
+drivers/clk/hobot/cpu-clk-x3.c:154:23: note: (near initialization for ‘cpuclk_ops.determine_rate’)
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/cpu-clk-x3.o] Error 1
+  CC      drivers/clk/hobot/cnn-clk-x3.o
+drivers/clk/hobot/cnn-clk-x3.c:151:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  151 |         .round_rate = cnnclk_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/cnn-clk-x3.c:151:23: error: initialization of ‘int (*)(struct clk_hw *, struct clk_rate_request *)’ from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  151 |         .round_rate = cnnclk_round_rate,
+      |                       ^~~~~~~~~~~~~~~~~
+drivers/clk/hobot/cnn-clk-x3.c:151:23: note: (near initialization for ‘cnnclk_ops.determine_rate’)
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/cnn-clk-x3.o] Error 1
+  CC      drivers/clk/hobot/dmc-clk.o
+drivers/clk/hobot/dmc-clk.c:89:6: warning: no previous prototype for ‘dmc_lock’ [-Wmissing-prototypes]
+   89 | void dmc_lock(void)
+      |      ^~~~~~~~
+drivers/clk/hobot/dmc-clk.c:95:6: warning: no previous prototype for ‘dmc_unlock’ [-Wmissing-prototypes]
+   95 | void dmc_unlock(void)
+      |      ^~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:238:6: warning: no previous prototype for ‘register_cr5_send_ipi_func’ [-Wmissing-prototypes]
+  238 | void register_cr5_send_ipi_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:245:6: warning: no previous prototype for ‘register_cr5_start_func’ [-Wmissing-prototypes]
+  245 | void register_cr5_start_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:252:6: warning: no previous prototype for ‘register_cr5_stop_func’ [-Wmissing-prototypes]
+  252 | void register_cr5_stop_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:260:6: warning: no previous prototype for ‘register_cr5_get_msginfo_base’ [-Wmissing-prototypes]
+  260 | void register_cr5_get_msginfo_base(CR5_GET_BASE_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘get_invoke_func’:
+drivers/clk/hobot/dmc-clk.c:354:9: error: implicit declaration of function ‘strncpy’ [-Werror=implicit-function-declaration]
+  354 |         strncpy(ddr_method, method, sizeof(ddr_method));
+      |         ^~~~~~~
+drivers/clk/hobot/dmc-clk.c:40:1: note: include ‘<string.h>’ or provide a declaration of ‘strncpy’
+   39 | #include "common.h"
+  +++ |+#include <string.h>
+   40 | 
+drivers/clk/hobot/dmc-clk.c:354:9: warning: incompatible implicit declaration of built-in function ‘strncpy’ [-Wbuiltin-declaration-mismatch]
+  354 |         strncpy(ddr_method, method, sizeof(ddr_method));
+      |         ^~~~~~~
+drivers/clk/hobot/dmc-clk.c:354:9: note: include ‘<string.h>’ or provide a declaration of ‘strncpy’
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:370:5: warning: no previous prototype for ‘dmc_clk_set_method’ [-Wmissing-prototypes]
+  370 | int dmc_clk_set_method(char *method)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_clk_set_method’:
+drivers/clk/hobot/dmc-clk.c:393:9: warning: incompatible implicit declaration of built-in function ‘strncpy’ [-Wbuiltin-declaration-mismatch]
+  393 |         strncpy(ddr_method, method, sizeof(ddr_method));
+      |         ^~~~~~~
+drivers/clk/hobot/dmc-clk.c:393:9: note: include ‘<string.h>’ or provide a declaration of ‘strncpy’
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:400:7: warning: no previous prototype for ‘dmc_clk_get_method’ [-Wmissing-prototypes]
+  400 | char *dmc_clk_get_method(void)
+      |       ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_set_rate’:
+drivers/clk/hobot/dmc-clk.c:470:18: error: ‘DEVFREQ_NAME_LEN’ undeclared (first use in this function); did you mean ‘DEVFREQ_PARENT_DEV’?
+  470 |         char buf[DEVFREQ_NAME_LEN] = {0};
+      |                  ^~~~~~~~~~~~~~~~
+      |                  DEVFREQ_PARENT_DEV
+drivers/clk/hobot/dmc-clk.c:470:18: note: each undeclared identifier is reported only once for each function it appears in
+drivers/clk/hobot/dmc-clk.c:470:14: warning: unused variable ‘buf’ [-Wunused-variable]
+  470 |         char buf[DEVFREQ_NAME_LEN] = {0};
+      |              ^~~
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:548:15: warning: no previous prototype for ‘hobot_dmc_cur_rate’ [-Wmissing-prototypes]
+  548 | unsigned long hobot_dmc_cur_rate(void)
+      |               ^~~~~~~~~~~~~~~~~~
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/slab.h:15,
+                 from ./include/linux/clkdev.h:12,
+                 from drivers/clk/hobot/dmc-clk.c:26:
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_recalc_rate’:
+drivers/clk/hobot/dmc-clk.c:578:16: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘long unsigned int’ [-Wformat=]
+  578 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  579 |                 parent_rate, dclk->rate, cur_ddr_rate, res.a1);
+      |                                                        ~~~~~~
+      |                                                           |
+      |                                                           long unsigned int
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+drivers/clk/hobot/dmc-clk.c:578:9: note: in expansion of macro ‘printk’
+  578 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |         ^~~~~~
+drivers/clk/hobot/dmc-clk.c:578:78: note: format string is defined here
+  578 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |                                                                             ~^
+      |                                                                              |
+      |                                                                              int
+      |                                                                             %ld
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:597:10: error: ‘const struct clk_ops’ has no member named ‘round_rate’
+  597 |         .round_rate = dmc_round_rate,
+      |          ^~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:597:23: error: initialization of ‘int (*)(struct clk_hw *, long unsigned int,  long unsigned int,  u8)’ {aka ‘int (*)(struct clk_hw *, long unsigned int,  long unsigned int,  unsigned char)’} from incompatible pointer type ‘long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)’ [-Werror=incompatible-pointer-types]
+  597 |         .round_rate = dmc_round_rate,
+      |                       ^~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:597:23: note: (near initialization for ‘dmc_clk_ops.set_rate_and_parent’)
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/clk/hobot/dmc-clk.o] Error 1
+make[5]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/clk/hobot] Error 2
+make[4]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/clk] Error 2
+make[3]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/clk/hobot/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/clk/hobot/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/clk/hobot/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=drivers/clk/hobot
+--- TARGET drivers/net/ethernet/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/net/ethernet/hobot
+--- TARGET sound/soc/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC [M]  sound/soc/hobot/hobot-cpudai.o
+sound/soc/hobot/hobot-cpudai.c:21:10: fatal error: linux/of_gpio.h: No such file or directory
+   21 | #include <linux/of_gpio.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-cpudai.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-i2s-dma.o
+sound/soc/hobot/hobot-i2s-dma.c:131:25: error: array type has incomplete element type ‘struct timespec’
+  131 |         struct timespec tstamp[4];
+      |                         ^~~~~~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘hobot_copy_usr’:
+sound/soc/hobot/hobot-i2s-dma.c:269:36: error: ‘struct snd_pcm_substream’ has no member named ‘buf’
+  269 |         xfer_off = (buf - substream->buf) / dma_ctrl->periodsz;
+      |                                    ^~
+sound/soc/hobot/hobot-i2s-dma.c:274:91: error: invalid application of ‘sizeof’ to incomplete type ‘struct timespec’
+  274 |                                 if (copy_to_user((void __user *)buf + (xfer_off+i)*sizeof(struct timespec)
+      |                                                                                           ^~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:276:84: error: invalid application of ‘sizeof’ to incomplete type ‘struct timespec’
+  276 |                                                 &dma_ctrl->tstamp[count+i], sizeof(struct timespec)))
+      |                                                                                    ^~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:279:67: error: invalid application of ‘sizeof’ to incomplete type ‘struct timespec’
+  279 |                                         buf+(xfer_off+i+1)*sizeof(struct timespec)+i*period_bytes,
+      |                                                                   ^~~~~~
+In file included from ./include/sound/soc.h:1405,
+                 from sound/soc/hobot/hobot-i2s-dma.c:39:
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘hobot_dai_get_dma_data’:
+sound/soc/hobot/hobot-i2s-dma.c:309:52: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+  309 |         return snd_soc_dai_get_dma_data(soc_runtime->cpu_dai, substream);
+      |                                                    ^~
+./include/sound/soc-dai.h:517:74: note: in definition of macro ‘snd_soc_dai_get_dma_data’
+  517 | #define snd_soc_dai_get_dma_data(dai, ss)       snd_soc_dai_dma_data_get(dai, ss->stream)
+      |                                                                          ^~~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_hw_params’:
+sound/soc/hobot/hobot-i2s-dma.c:433:17: error: implicit declaration of function ‘snd_soc_platform_get_drvdata’; did you mean ‘snd_soc_card_get_drvdata’? [-Werror=implicit-function-declaration]
+  433 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 snd_soc_card_get_drvdata
+sound/soc/hobot/hobot-i2s-dma.c:433:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  433 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_prepare’:
+sound/soc/hobot/hobot-i2s-dma.c:526:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  526 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_trigger’:
+sound/soc/hobot/hobot-i2s-dma.c:596:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  596 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_pointer’:
+sound/soc/hobot/hobot-i2s-dma.c:662:33: error: storage size of ‘curr_tstamp’ isn’t known
+  662 |                 struct timespec curr_tstamp;
+      |                                 ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:662:33: warning: unused variable ‘curr_tstamp’ [-Wunused-variable]
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_open’:
+sound/soc/hobot/hobot-i2s-dma.c:956:68: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+  956 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(soc_runtime->cpu_dai);
+      |                                                                    ^~
+sound/soc/hobot/hobot-i2s-dma.c:958:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+  958 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_close’:
+sound/soc/hobot/hobot-i2s-dma.c:1051:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+ 1051 |                 snd_soc_platform_get_drvdata(soc_runtime->platform);
+      |                                                         ^~
+sound/soc/hobot/hobot-i2s-dma.c: At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1100:10: error: ‘struct snd_pcm_ops’ has no member named ‘copy_user’
+ 1100 |         .copy_user = hobot_copy_usr,
+      |          ^~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1100:22: error: initialization of ‘int (*)(struct snd_pcm_substream *, int)’ from incompatible pointer type ‘int (*)(struct snd_pcm_substream *, int,  long unsigned int,  void *, long unsigned int)’ [-Werror=incompatible-pointer-types]
+ 1100 |         .copy_user = hobot_copy_usr,
+      |                      ^~~~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1100:22: note: (near initialization for ‘i2sidma_ops.trigger’)
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘i2sidma_new’:
+sound/soc/hobot/hobot-i2s-dma.c:1178:58: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘platform’
+ 1178 |                 (struct idma_info_s *)dev_get_drvdata(rtd->platform->dev);
+      |                                                          ^~
+sound/soc/hobot/hobot-i2s-dma.c: At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1188:39: error: array type has incomplete element type ‘struct snd_soc_platform_driver’
+ 1188 | static struct snd_soc_platform_driver asoc_i2sidma_platform[10] = {
+      |                                       ^~~~~~~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘asoc_i2sidma_platform_probe’:
+sound/soc/hobot/hobot-i2s-dma.c:1328:16: error: implicit declaration of function ‘devm_snd_soc_register_platform’; did you mean ‘devm_snd_soc_register_card’? [-Werror=implicit-function-declaration]
+ 1328 |         ret =  devm_snd_soc_register_platform(&pdev->dev,
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                devm_snd_soc_register_card
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘asoc_i2sidma_platform_remove’:
+sound/soc/hobot/hobot-i2s-dma.c:1352:9: error: implicit declaration of function ‘snd_soc_unregister_platform’; did you mean ‘snd_soc_unregister_card’? [-Werror=implicit-function-declaration]
+ 1352 |         snd_soc_unregister_platform(&pdev->dev);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         snd_soc_unregister_card
+sound/soc/hobot/hobot-i2s-dma.c: At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1461:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+ 1461 |         .remove = asoc_i2sidma_platform_remove,
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1461:19: note: (near initialization for ‘i2s_idma_driver.remove’)
+sound/soc/hobot/hobot-i2s-dma.c:1188:39: warning: ‘asoc_i2sidma_platform’ defined but not used [-Wunused-variable]
+ 1188 | static struct snd_soc_platform_driver asoc_i2sidma_platform[10] = {
+      |                                       ^~~~~~~~~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-i2s-dma.o] Error 1
+  CC [M]  sound/soc/hobot/hobot_codec.o
+sound/soc/hobot/hobot_codec.c:19:10: fatal error: linux/of_gpio.h: No such file or directory
+   19 | #include <linux/of_gpio.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot_codec.o] Error 1
+  CC [M]  sound/soc/hobot/dummy-cpudai.o
+sound/soc/hobot/dummy-cpudai.c:21:10: fatal error: linux/of_gpio.h: No such file or directory
+   21 | #include <linux/of_gpio.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/dummy-cpudai.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-1977.o
+sound/soc/hobot/hobot-snd-1977.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-1977.c:43:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   43 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-1977.c:56:45: error: ‘SND_SOC_DAIFMT_CBS_CFS’ undeclared (first use in this function); did you mean ‘SND_SOC_DAIFMT_CBP_CFP’?
+   56 |                 if(rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_CBS_CFS){
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+      |                                             SND_SOC_DAIFMT_CBP_CFP
+sound/soc/hobot/hobot-snd-1977.c:56:45: note: each undeclared identifier is reported only once for each function it appears in
+sound/soc/hobot/hobot-snd-1977.c:66:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   66 |                         ret = snd_soc_dai_set_clkdiv(rtd->cpu_dai, 0, sample_rate);
+      |                                                         ^~
+sound/soc/hobot/hobot-snd-1977.c:74:16: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   74 |         if (rtd->codec_dai->component) {
+      |                ^~
+sound/soc/hobot/hobot-snd-1977.c:75:55: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   75 |                 ret = snd_soc_component_set_sysclk(rtd->codec_dai->component, 0,
+      |                                                       ^~
+sound/soc/hobot/hobot-snd-1977.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-1977.c:153:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  153 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-1977.c:154:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  154 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-1977.c:13:
+sound/soc/hobot/hobot-snd-1977.c:159:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  159 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-1977.c:159:25: note: in expansion of macro ‘pr_debug’
+  159 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-1977.c:173:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  173 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-1977.c:174:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  174 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-1977.c:13:
+sound/soc/hobot/hobot-snd-1977.c:179:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  179 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-1977.c:178:33: note: in expansion of macro ‘pr_debug’
+  178 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-1977.c:187:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  187 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-1977.c: At top level:
+sound/soc/hobot/hobot-snd-1977.c:228:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  228 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-1977.c:228:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-1977.c:237:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  237 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-1977.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-102.o
+sound/soc/hobot/hobot-snd-102.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-102.c:32:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   32 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-102.c:45:45: error: ‘SND_SOC_DAIFMT_CBS_CFS’ undeclared (first use in this function); did you mean ‘SND_SOC_DAIFMT_CBP_CFP’?
+   45 |                 if(rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_CBS_CFS){
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+      |                                             SND_SOC_DAIFMT_CBP_CFP
+sound/soc/hobot/hobot-snd-102.c:45:45: note: each undeclared identifier is reported only once for each function it appears in
+sound/soc/hobot/hobot-snd-102.c:55:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   55 |                         ret = snd_soc_dai_set_clkdiv(rtd->cpu_dai, 0, sample_rate);
+      |                                                         ^~
+sound/soc/hobot/hobot-snd-102.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-102.c:133:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  133 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-102.c:134:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  134 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-102.c:13:
+sound/soc/hobot/hobot-snd-102.c:139:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  139 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-102.c:139:25: note: in expansion of macro ‘pr_debug’
+  139 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-102.c:153:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  153 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-102.c:154:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  154 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-102.c:13:
+sound/soc/hobot/hobot-snd-102.c:159:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  159 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-102.c:158:33: note: in expansion of macro ‘pr_debug’
+  158 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-102.c:167:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  167 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-102.c: At top level:
+sound/soc/hobot/hobot-snd-102.c:208:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  208 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-102.c:208:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-102.c:217:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  217 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-102.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-dummy.o
+sound/soc/hobot/hobot-snd-dummy.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-dummy.c:42:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   42 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-dummy.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-dummy.c:133:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  133 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-dummy.c:134:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  134 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-dummy.c:13:
+sound/soc/hobot/hobot-snd-dummy.c:139:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  139 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:139:25: note: in expansion of macro ‘pr_debug’
+  139 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:141:65: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_dai_name’
+  141 |                         ret = snd_soc_of_get_dai_name(cpu, &link->cpu_dai_name);
+      |                                                                 ^~
+sound/soc/hobot/hobot-snd-dummy.c:141:31: error: too few arguments to function ‘snd_soc_of_get_dai_name’
+  141 |                         ret = snd_soc_of_get_dai_name(cpu, &link->cpu_dai_name);
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from sound/soc/hobot/hobot-snd-dummy.c:14:
+./include/sound/soc.h:1370:5: note: declared here
+ 1370 | int snd_soc_of_get_dai_name(struct device_node *of_node,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-dummy.c:13:
+sound/soc/hobot/hobot-snd-dummy.c:146:60: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_dai_name’
+  146 |                         pr_debug("cpu_dai_name: %s\n", link->cpu_dai_name);
+      |                                                            ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:146:25: note: in expansion of macro ‘pr_debug’
+  146 |                         pr_debug("cpu_dai_name: %s\n", link->cpu_dai_name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:160:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  160 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-dummy.c:161:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  161 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-dummy.c:13:
+sound/soc/hobot/hobot-snd-dummy.c:166:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  166 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:165:33: note: in expansion of macro ‘pr_debug’
+  165 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:174:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  174 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-dummy.c: At top level:
+sound/soc/hobot/hobot-snd-dummy.c:221:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  221 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-dummy.c:221:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-dummy.c:230:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  230 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-dummy.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-101.o
+sound/soc/hobot/hobot-snd-101.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-101.c:39:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   39 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-101.c:68:45: error: ‘SND_SOC_DAIFMT_CBS_CFS’ undeclared (first use in this function); did you mean ‘SND_SOC_DAIFMT_CBP_CFP’?
+   68 |                 if(rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_CBS_CFS){
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+      |                                             SND_SOC_DAIFMT_CBP_CFP
+sound/soc/hobot/hobot-snd-101.c:68:45: note: each undeclared identifier is reported only once for each function it appears in
+sound/soc/hobot/hobot-snd-101.c:78:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   78 |                         ret = snd_soc_dai_set_clkdiv(rtd->cpu_dai, 0, sample_rate);
+      |                                                         ^~
+sound/soc/hobot/hobot-snd-101.c:86:16: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   86 |         if (rtd->codec_dai) {
+      |                ^~
+sound/soc/hobot/hobot-snd-101.c:87:49: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   87 |                 ret = snd_soc_dai_set_sysclk(rtd->codec_dai, AC101_MCLK1, clk,
+      |                                                 ^~
+sound/soc/hobot/hobot-snd-101.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-101.c:165:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  165 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-101.c:166:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  166 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+sound/soc/hobot/hobot-snd-101.c:171:56: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  171 |                         ret = of_property_read_u32(link->cpu_of_node,
+      |                                                        ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-101.c:13:
+sound/soc/hobot/hobot-snd-101.c:173:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  173 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-101.c:173:25: note: in expansion of macro ‘pr_debug’
+  173 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-101.c:187:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  187 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-101.c:188:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  188 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-101.c:13:
+sound/soc/hobot/hobot-snd-101.c:193:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  193 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-101.c:192:33: note: in expansion of macro ‘pr_debug’
+  192 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-101.c:201:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  201 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-101.c: At top level:
+sound/soc/hobot/hobot-snd-101.c:242:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  242 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-101.c:242:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-101.c:251:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  251 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-101.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-96.o
+sound/soc/hobot/hobot-snd-96.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-96.c:45:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   45 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-96.c:72:45: error: ‘SND_SOC_DAIFMT_CBS_CFS’ undeclared (first use in this function); did you mean ‘SND_SOC_DAIFMT_CBP_CFP’?
+   72 |                 if(rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_CBS_CFS){
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+      |                                             SND_SOC_DAIFMT_CBP_CFP
+sound/soc/hobot/hobot-snd-96.c:72:45: note: each undeclared identifier is reported only once for each function it appears in
+sound/soc/hobot/hobot-snd-96.c:82:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   82 |                         ret = snd_soc_dai_set_clkdiv(rtd->cpu_dai, 0, sample_rate);
+      |                                                         ^~
+sound/soc/hobot/hobot-snd-96.c:90:16: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   90 |         if (rtd->codec_dai->driver && rtd->codec_dai->driver->ops->set_sysclk) {
+      |                ^~
+sound/soc/hobot/hobot-snd-96.c:90:42: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   90 |         if (rtd->codec_dai->driver && rtd->codec_dai->driver->ops->set_sysclk) {
+      |                                          ^~
+sound/soc/hobot/hobot-snd-96.c:91:49: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   91 |                 ret = snd_soc_dai_set_sysclk(rtd->codec_dai, AC101_MCLK1, mclk,
+      |                                                 ^~
+sound/soc/hobot/hobot-snd-96.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-96.c:169:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  169 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-96.c:170:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  170 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+sound/soc/hobot/hobot-snd-96.c:175:56: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  175 |                         ret = of_property_read_u32(link->cpu_of_node,
+      |                                                        ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-96.c:13:
+sound/soc/hobot/hobot-snd-96.c:178:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  178 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-96.c:178:25: note: in expansion of macro ‘pr_debug’
+  178 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-96.c:192:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  192 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-96.c:193:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  193 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-96.c:13:
+sound/soc/hobot/hobot-snd-96.c:198:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  198 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-96.c:197:33: note: in expansion of macro ‘pr_debug’
+  197 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-96.c:206:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  206 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-96.c: At top level:
+sound/soc/hobot/hobot-snd-96.c:247:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  247 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-96.c:247:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-96.c:256:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  256 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-96.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-7210.o
+sound/soc/hobot/hobot-snd-7210.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-7210.c:45:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   45 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-7210.c:72:45: error: ‘SND_SOC_DAIFMT_CBS_CFS’ undeclared (first use in this function); did you mean ‘SND_SOC_DAIFMT_CBP_CFP’?
+   72 |                 if(rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_CBS_CFS){
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+      |                                             SND_SOC_DAIFMT_CBP_CFP
+sound/soc/hobot/hobot-snd-7210.c:72:45: note: each undeclared identifier is reported only once for each function it appears in
+sound/soc/hobot/hobot-snd-7210.c:82:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   82 |                         ret = snd_soc_dai_set_clkdiv(rtd->cpu_dai, 0, sample_rate);
+      |                                                         ^~
+sound/soc/hobot/hobot-snd-7210.c:90:16: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   90 |         if (rtd->codec_dai->driver && rtd->codec_dai->driver->ops->set_sysclk) {
+      |                ^~
+sound/soc/hobot/hobot-snd-7210.c:90:42: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   90 |         if (rtd->codec_dai->driver && rtd->codec_dai->driver->ops->set_sysclk) {
+      |                                          ^~
+sound/soc/hobot/hobot-snd-7210.c:91:49: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   91 |                 ret = snd_soc_dai_set_sysclk(rtd->codec_dai, AC101_MCLK1, mclk,
+      |                                                 ^~
+sound/soc/hobot/hobot-snd-7210.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-7210.c:169:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  169 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-7210.c:170:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  170 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+sound/soc/hobot/hobot-snd-7210.c:175:56: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  175 |                         ret = of_property_read_u32(link->cpu_of_node,
+      |                                                        ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-7210.c:13:
+sound/soc/hobot/hobot-snd-7210.c:178:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  178 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-7210.c:178:25: note: in expansion of macro ‘pr_debug’
+  178 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-7210.c:192:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  192 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-7210.c:193:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  193 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-7210.c:13:
+sound/soc/hobot/hobot-snd-7210.c:198:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  198 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-7210.c:197:33: note: in expansion of macro ‘pr_debug’
+  197 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-7210.c:206:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  206 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-7210.c: At top level:
+sound/soc/hobot/hobot-snd-7210.c:247:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  247 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-7210.c:247:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-7210.c:256:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  256 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-7210.o] Error 1
+  CC [M]  sound/soc/hobot/hobot-snd-wm8960.o
+sound/soc/hobot/hobot-snd-wm8960.c: In function ‘hobot_snd_hw_params’:
+sound/soc/hobot/hobot-snd-wm8960.c:41:60: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   41 |         struct hobot_i2s *i2s = snd_soc_dai_get_drvdata(rtd->cpu_dai);
+      |                                                            ^~
+sound/soc/hobot/hobot-snd-wm8960.c:68:45: error: ‘SND_SOC_DAIFMT_CBS_CFS’ undeclared (first use in this function); did you mean ‘SND_SOC_DAIFMT_CBP_CFP’?
+   68 |                 if(rtd->dai_link->dai_fmt & SND_SOC_DAIFMT_CBS_CFS){
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+      |                                             SND_SOC_DAIFMT_CBP_CFP
+sound/soc/hobot/hobot-snd-wm8960.c:68:45: note: each undeclared identifier is reported only once for each function it appears in
+sound/soc/hobot/hobot-snd-wm8960.c:78:57: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘cpu_dai’
+   78 |                         ret = snd_soc_dai_set_clkdiv(rtd->cpu_dai, 0, sample_rate);
+      |                                                         ^~
+sound/soc/hobot/hobot-snd-wm8960.c:86:16: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   86 |         if (rtd->codec_dai->driver && rtd->codec_dai->driver->ops->set_sysclk) {
+      |                ^~
+sound/soc/hobot/hobot-snd-wm8960.c:86:42: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   86 |         if (rtd->codec_dai->driver && rtd->codec_dai->driver->ops->set_sysclk) {
+      |                                          ^~
+sound/soc/hobot/hobot-snd-wm8960.c:87:49: error: ‘struct snd_soc_pcm_runtime’ has no member named ‘codec_dai’
+   87 |                 ret = snd_soc_dai_set_sysclk(rtd->codec_dai, WM8960_SYSCLK_PLL, clk,
+      |                                                 ^~
+sound/soc/hobot/hobot-snd-wm8960.c: In function ‘hobot_snd_probe’:
+sound/soc/hobot/hobot-snd-wm8960.c:165:29: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  165 |                         link->cpu_of_node = of_parse_phandle(cpu, "sound-dai", 0);
+      |                             ^~
+sound/soc/hobot/hobot-snd-wm8960.c:166:34: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  166 |                         if (!link->cpu_of_node) {
+      |                                  ^~
+sound/soc/hobot/hobot-snd-wm8960.c:171:56: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  171 |                         ret = of_property_read_u32(link->cpu_of_node,
+      |                                                        ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-wm8960.c:13:
+sound/soc/hobot/hobot-snd-wm8960.c:174:74: error: ‘struct snd_soc_dai_link’ has no member named ‘cpu_of_node’
+  174 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                                                                          ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-wm8960.c:174:25: note: in expansion of macro ‘pr_debug’
+  174 |                         pr_debug("Name of link->cpu_of_node : %s\n", link->cpu_of_node->name);
+      |                         ^~~~~~~~
+sound/soc/hobot/hobot-snd-wm8960.c:188:37: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  188 |                                 link->platform_of_node = of_parse_phandle(platform, "sound-dai", 0);
+      |                                     ^~
+sound/soc/hobot/hobot-snd-wm8960.c:189:42: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  189 |                                 if (!link->platform_of_node) {
+      |                                          ^~
+In file included from ./include/linux/printk.h:620,
+                 from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/instrumented.h:10,
+                 from ./include/linux/atomic/atomic-instrumented.h:17,
+                 from ./include/linux/atomic.h:82,
+                 from ./include/asm-generic/bitops/atomic.h:5,
+                 from ./arch/arm64/include/asm/bitops.h:25,
+                 from ./include/linux/bitops.h:67,
+                 from ./arch/arm64/include/asm/cache.h:40,
+                 from ./include/vdso/cache.h:5,
+                 from ./include/linux/cache.h:6,
+                 from ./include/linux/time.h:5,
+                 from ./arch/arm64/include/asm/stat.h:12,
+                 from ./include/linux/stat.h:6,
+                 from ./include/linux/module.h:13,
+                 from sound/soc/hobot/hobot-snd-wm8960.c:13:
+sound/soc/hobot/hobot-snd-wm8960.c:194:45: error: ‘struct snd_soc_dai_link’ has no member named ‘platform_of_node’
+  194 |                                         link->platform_of_node->name);
+      |                                             ^~
+./include/linux/dynamic_debug.h:231:29: note: in definition of macro ‘__dynamic_func_call_cls’
+  231 |                 func(&id, ##__VA_ARGS__);                       \
+      |                             ^~~~~~~~~~~
+./include/linux/dynamic_debug.h:261:9: note: in expansion of macro ‘_dynamic_func_call_cls’
+  261 |         _dynamic_func_call_cls(_DPRINTK_CLASS_DFLT, fmt, func, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:280:9: note: in expansion of macro ‘_dynamic_func_call’
+  280 |         _dynamic_func_call(fmt, __dynamic_pr_debug,             \
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:635:9: note: in expansion of macro ‘dynamic_pr_debug’
+  635 |         dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |         ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-wm8960.c:193:33: note: in expansion of macro ‘pr_debug’
+  193 |                                 pr_debug("Name of link->platform_of_node : %s\n",
+      |                                 ^~~~~~~~
+sound/soc/hobot/hobot-snd-wm8960.c:202:41: error: implicit declaration of function ‘snd_soc_of_parse_daifmt’; did you mean ‘snd_soc_of_parse_tdm_slot’? [-Werror=implicit-function-declaration]
+  202 |                         link->dai_fmt = snd_soc_of_parse_daifmt(np, NULL, NULL, NULL);
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                         snd_soc_of_parse_tdm_slot
+sound/soc/hobot/hobot-snd-wm8960.c: At top level:
+sound/soc/hobot/hobot-snd-wm8960.c:243:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  243 |         .remove = hobot_snd_remove,
+      |                   ^~~~~~~~~~~~~~~~
+sound/soc/hobot/hobot-snd-wm8960.c:243:19: note: (near initialization for ‘hobot_snd_driver.remove’)
+sound/soc/hobot/hobot-snd-wm8960.c:252:12: warning: no previous prototype for ‘hobot_snd_init’ [-Wmissing-prototypes]
+  252 | int __init hobot_snd_init(void)
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-snd-wm8960.o] Error 1
+make[5]: Target 'sound/soc/hobot/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: sound/soc/hobot] Error 2
+make[4]: Target 'sound/soc/hobot/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: sound/soc] Error 2
+make[3]: Target 'sound/soc/hobot/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: sound] Error 2
+make[2]: Target 'sound/soc/hobot/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'sound/soc/hobot/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'sound/soc/hobot/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=sound/soc/hobot
+=== produced objects ===
+bsp/linux-7.3/drivers/clk/hobot/common.o 82928
+bsp/linux-7.3/drivers/clk/hobot/div-comm.o 12360
+bsp/linux-7.3/drivers/clk/hobot/divider.o 114336
+bsp/linux-7.3/drivers/clk/hobot/fixed-clk.o 99432
+bsp/linux-7.3/drivers/clk/hobot/mux.o 116296
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_lite.o 185272
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_platform.o 25336
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/hbipc_lite.o 232456
