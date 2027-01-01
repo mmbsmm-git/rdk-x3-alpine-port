@@ -104,9 +104,13 @@ static inline void do_gettimeofday(struct timeval *tv)
 }
 #endif
 
-/* arch/arm64/include/asm/neon.h:16-17 added a state argument */
+/* arch/arm64/include/asm/neon.h:16-17 added a state argument.
+ * C3b's hobot_73_compat.h already defines the SOC-side wrappers; only add
+ * them here for the media tree where that header is not injected. */
+#ifndef _HOBOT_SOC_73_COMPAT_H
 static inline void hobot_kernel_neon_begin(void) { kernel_neon_begin(NULL); }
 static inline void hobot_kernel_neon_end(void) { kernel_neon_end(NULL); }
+#endif
 
 /* asm-generic/io.h:1157 needs this in generic ioremap inline */
 #ifndef _PAGE_IOREMAP
@@ -128,7 +132,7 @@ static inline void hobot_kernel_neon_end(void) { kernel_neon_end(NULL); }
 static inline int hobot_pm_qos_add_notifier(int cls, struct notifier_block *nb) { return 0; }
 static inline int hobot_pm_qos_class_register(int cls) { return 0; }
 #define pm_qos_add_notifier(c, n) hobot_pm_qos_add_notifier(c, n)
-#define pm_qos_class_register(c) hobot_pm_qos_class_register(c)
+#define pm_qos_class_register(...) hobot_pm_qos_class_register(0)
 
 #define get_online_cpus() cpus_read_lock()
 #define put_online_cpus() cpus_read_unlock()
@@ -187,19 +191,18 @@ batch(GLOBS, lambda s: re.sub(r'(\b\w+)->vm_flags \|= ([^;]+);',
 batch(GLOBS, lambda s: re.sub(r'list_empty\(&([^)]+)\.wait_list\)',
                               lambda m: '(!' + m.group(1) + '.first_waiter)', s),
       "semaphore wait_list -> first_waiter")
-batch(GLOBS, lambda s: s.replace("kernel_neon_begin();", "hobot_kernel_neon_begin();")
-                        .replace("kernel_neon_end();", "hobot_kernel_neon_end();"),
+batch(GLOBS, lambda s: re.sub(r'(?<![\w])kernel_neon_begin\(\);', 'hobot_kernel_neon_begin();',
+                               re.sub(r'(?<![\w])kernel_neon_end\(\);', 'hobot_kernel_neon_end();', s)),
       "NEON wrappers")
 batch(GLOBS, lambda s: re.sub(r'(static int (\w*remove\w*)\s*\([^)]*\)\s*\{)(.*?)\n\}',
       lambda m: m.group(1).replace('static int','static void') +
-                m.group(3).replace('return 0;','return;') + '\n}', s, flags=re.S),
+                re.sub(r'\breturn\s+[^;]+;', 'return;', m.group(3)) + '\n}', s, flags=re.S),
       "remove callback int->void")
 # Only devfreq-qos.c uses devfreq->min_freq/max_freq; a global "->min_freq"
 # substitution would corrupt cpufreq cpuinfo.min_freq fields.
 ed("drivers/soc/hobot/performance/devfreq-qos.c",
-   lambda s: s.replace("->min_freq", "->scaling_min_freq")
-              .replace("->max_freq", "->scaling_max_freq"),
-   "devfreq min/max -> scaling_*")
+   lambda s: re.sub(r'(->df)->(min_freq|max_freq)', r'\1->scaling_\2', s),
+   "devfreq->min_freq/max_freq -> scaling_* (df pointer only)")
 batch(GLOBS, lambda s: s.replace("#include <asm/unaligned.h>", "#include <linux/unaligned.h>"),
       "asm/unaligned.h -> linux/unaligned.h")
 batch(GLOBS, lambda s: re.sub(r'vm_map_ram\(([^,]+),\s*([^,]+),\s*-1,\s*([^)]+)\)',
