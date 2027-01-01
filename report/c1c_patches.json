@@ -1,0 +1,73 @@
+{
+  "stage": "C1 finish: real shrinker port + zap fix",
+  "evidence": [
+    {
+      "from": "register_shrinker(&heap->shrinker) [embedded struct]",
+      "to": "shrinker_alloc(0, \"ion-%s\", ...) + shrinker_register() + private_data=heap",
+      "evidence": "v7.3 mm/shrinker.c:690,751,782; include/linux/shrinker.h (private_data)"
+    },
+    {
+      "from": "container_of(shrinker, struct ion_heap, shrinker)",
+      "to": "shrinker->private_data",
+      "evidence": "v7.3 include/linux/shrinker.h"
+    },
+    {
+      "from": "zap_page_range()",
+      "to": "zap_special_vma_range()",
+      "evidence": "v7.3 include/linux/mm.h:3217, mm/memory.c:2391 (VM_PFNMAP|VM_MIXEDMAP)"
+    }
+  ],
+  "patches": [
+    {
+      "file": "drivers/staging/android/ion/ion.c",
+      "pattern": "zap_page_range(vma, vma->vm_start, vma->vm_end - vma->vm_start)",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "file": "drivers/staging/android/ion/ion.c",
+      "pattern": "heap->shrinker.count_objects(&heap->shrinker, &sc)",
+      "expected": 2,
+      "found": 2,
+      "applied": true
+    },
+    {
+      "file": "drivers/staging/android/ion/ion.c",
+      "pattern": "heap->shrinker.scan_objects(&heap->shrinker, &sc)",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "file": "drivers/staging/android/ion/ion.c",
+      "pattern": "if (heap->shrinker.count_objects && heap->shrinker.scan_objects) {",
+      "expected": 2,
+      "found": 2,
+      "applied": true
+    },
+    {
+      "file": "include/linux/ion.h",
+      "pattern": "\tstruct shrinker shrinker;",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_heap.c",
+      "pattern": "\tstruct ion_heap *heap = container_of(shrinker, struct ion_heap,\n\t\t\t\t\t",
+      "expected": 2,
+      "found": 0,
+      "applied": false
+    },
+    {
+      "file": "drivers/staging/android/ion/ion_heap.c",
+      "pattern": "void ion_heap_init_shrinker(struct ion_heap *heap)\n{\n\theap->shrinker.c",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    }
+  ],
+  "dummy_driver_enabled": "CONFIG_ION_DUMMY=y",
+  "caveat": "compiled but not runtime-verified on hardware"
+}

@@ -13,12 +13,6 @@ drivers/staging/android/ion/ion.c:680:20: warning: no previous prototype for ‘
 drivers/staging/android/ion/ion.c:1299:18: warning: no previous prototype for ‘ion_sg_table’ [-Wmissing-prototypes]
  1299 | struct sg_table *ion_sg_table(struct ion_client *client,
       |                  ^~~~~~~~~~~~
-drivers/staging/android/ion/ion.c: In function ‘ion_buffer_sync_for_device’:
-drivers/staging/android/ion/ion.c:1387:17: error: implicit declaration of function ‘zap_page_range’; did you mean ‘vmap_page_range’? [-Werror=implicit-function-declaration]
- 1387 |                 zap_page_range(vma, vma->vm_start, vma->vm_end - vma->vm_start);
-      |                 ^~~~~~~~~~~~~~
-      |                 vmap_page_range
-drivers/staging/android/ion/ion.c: At top level:
 drivers/staging/android/ion/ion.c:1569:17: warning: no previous prototype for ‘ion_share_dma_buf’ [-Wmissing-prototypes]
  1569 | struct dma_buf *ion_share_dma_buf(struct ion_client *client,
       |                 ^~~~~~~~~~~~~~~~~
@@ -28,18 +22,53 @@ drivers/staging/android/ion/ion.c:1603:5: warning: no previous prototype for ‘
 drivers/staging/android/ion/ion.c:1624:20: warning: no previous prototype for ‘ion_import_dma_buf’ [-Wmissing-prototypes]
  1624 | struct ion_handle *ion_import_dma_buf(struct ion_client *client, int fd)
       |                    ^~~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:2380:20: warning: no previous prototype for ‘ion_device_create’ [-Wmissing-prototypes]
- 2380 | struct ion_device *ion_device_create(long (*custom_ioctl)
+drivers/staging/android/ion/ion.c:2382:20: warning: no previous prototype for ‘ion_device_create’ [-Wmissing-prototypes]
+ 2382 | struct ion_device *ion_device_create(long (*custom_ioctl)
       |                    ^~~~~~~~~~~~~~~~~
-cc1: some warnings being treated as errors
-make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion.o] Error 1
   CC      drivers/staging/android/ion/ion-ioctl.o
   CC      drivers/staging/android/ion/ion_heap.o
+In file included from ./include/linux/container_of.h:5,
+                 from ./include/linux/plist.h:76,
+                 from ././drivers/staging/android/ion/ion_73_compat.h:5,
+                 from <command-line>:
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_shrink_count’:
+./include/linux/build_bug.h:80:41: error: static assertion failed: "pointer type mismatch in container_of()"
+   80 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
+      |                                         ^~~~~~~~~~~~~~
+./include/linux/build_bug.h:79:34: note: in expansion of macro ‘__static_assert’
+   79 | #define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)
+      |                                  ^~~~~~~~~~~~~~~
+./include/linux/container_of.h:20:9: note: in expansion of macro ‘static_assert’
+   20 |         static_assert(__same_type(*(ptr), typeof_member(type, member)) || \
+      |         ^~~~~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c:347:33: note: in expansion of macro ‘container_of’
+  347 |         struct ion_heap *heap = container_of(shrinker, struct ion_heap,
+      |                                 ^~~~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_shrink_scan’:
+./include/linux/build_bug.h:80:41: error: static assertion failed: "pointer type mismatch in container_of()"
+   80 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
+      |                                         ^~~~~~~~~~~~~~
+./include/linux/build_bug.h:79:34: note: in expansion of macro ‘__static_assert’
+   79 | #define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)
+      |                                  ^~~~~~~~~~~~~~~
+./include/linux/container_of.h:20:9: note: in expansion of macro ‘static_assert’
+   20 |         static_assert(__same_type(*(ptr), typeof_member(type, member)) || \
+      |         ^~~~~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c:360:33: note: in expansion of macro ‘container_of’
+  360 |         struct ion_heap *heap = container_of(shrinker, struct ion_heap,
+      |                                 ^~~~~~~~~~~~
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_heap.o] Error 1
   CC      drivers/staging/android/ion/ion_system_heap.o
   CC      drivers/staging/android/ion/ion_page_pool.o
   CC      drivers/staging/android/ion/ion_carveout_heap.o
   CC      drivers/staging/android/ion/ion_chunk_heap.o
   CC      drivers/staging/android/ion/ion_cma_heap.o
+  CC      drivers/staging/android/ion/ion_dummy_driver.o
+drivers/staging/android/ion/ion_dummy_driver.c:21:10: fatal error: linux/bootmem.h: No such file or directory
+   21 | #include <linux/bootmem.h>
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_dummy_driver.o] Error 1
 make[5]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2
 make[4]: Target 'drivers/staging/android/ion/' not remade because of errors.
@@ -55,9 +84,9 @@ make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port
 MAKE_EXIT=2
 === produced objects ===
 ion-ioctl.o 9952 bytes
-ion_carveout_heap.o 221248 bytes
-ion_chunk_heap.o 217192 bytes
-ion_cma_heap.o 214648 bytes
-ion_heap.o 244192 bytes
+ion.o 706392 bytes
+ion_carveout_heap.o 221160 bytes
+ion_chunk_heap.o 217176 bytes
+ion_cma_heap.o 214632 bytes
 ion_page_pool.o 262336 bytes
-ion_system_heap.o 241712 bytes
+ion_system_heap.o 241688 bytes
