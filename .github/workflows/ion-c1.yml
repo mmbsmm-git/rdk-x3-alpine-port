@@ -42,6 +42,7 @@ jobs:
           python3 tools/ion_patch_c1b.py
           python3 tools/ion_patch_c1c.py
           python3 tools/ion_patch_c1d.py
+          python3 tools/ion_patch_c1e.py
       - name: Real cross compile (keep-going, all errors captured)
         run: |
           bash tools/ion_c1_build.sh || true
@@ -54,10 +55,10 @@ jobs:
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
           for f in report/C1_ION.md report/c1_patches.json report/c1b_patches.json \
-                   report/c1c_patches.json report/c1d_patches.json report/c1_build_result.json \
+                   report/c1c_patches.json report/c1d_patches.json report/c1e_patches.json report/c1_build_result.json \
                    report/ion_c1_build.log report/c1_graft.log; do
             [ -f "$f" ] && git add -f "$f" || true
           done
-          git add tools/ion_patch_c1.py tools/ion_patch_c1b.py tools/ion_patch_c1c.py tools/ion_patch_c1d.py \
+          git add tools/ion_patch_c1.py tools/ion_patch_c1b.py tools/ion_patch_c1c.py tools/ion_patch_c1d.py tools/ion_patch_c1e.py \
             tools/ion_c1_build.sh tools/ion_c1_report.py .github/workflows/ion-c1.yml || true
           git diff --cached --quiet || { git commit -m "portability C1: compile official ION on Alpine 7.3 kernel"; git push; }
