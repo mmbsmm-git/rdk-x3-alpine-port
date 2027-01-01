@@ -1,0 +1,160 @@
+=== 0. facts
+# SPDX-License-Identifier: GPL-2.0
+VERSION = 4
+PATCHLEVEL = 14
+SUBLEVEL = 87
+EXTRAVERSION =
+NAME = Petit Gorille
+# SPDX-License-Identifier: GPL-2.0
+VERSION = 7
+PATCHLEVEL = 3
+SUBLEVEL = 0
+EXTRAVERSION =
+NAME = Baby Opossum Posse
+cross: aarch64-linux-gnu-  jobs: 4
+aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+=== 1. graft official ION files (verbatim, no edits)
+Kconfig
+Makefile
+ion-ioctl.c
+ion.c
+ion_carveout_heap.c
+ion_chunk_heap.c
+ion_cma_heap.c
+ion_dummy_driver.c
+ion_heap.c
+ion_page_pool.c
+ion_system_heap.c
+=== 2. Kconfig / Makefile wiring (the ONLY new lines)
+6:help
+=== 3. base config = Alpine lts.aarch64.config, enable ION heaps
+CONFIG_CMA=y
+CONFIG_CMA_AREAS=7
+CONFIG_DMA_SHARED_BUFFER=y
+CONFIG_ION=y
+CONFIG_ION_SYSTEM_HEAP=y
+CONFIG_ION_CARVEOUT_HEAP=y
+CONFIG_ION_CHUNK_HEAP=y
+CONFIG_ION_CMA_HEAP=y
+CONFIG_GENERIC_ALLOCATOR=y
+CONFIG_DMA_CMA=y
+CONFIG_CMA_SIZE_MBYTES=16
+CONFIG_CMA_SIZE_SEL_MBYTES=y
+CONFIG_CMA_ALIGNMENT=8
+=== 4. prepare (real, required by Kbuild)
+=== 5. REAL cross compile of the 11 official ION files
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC      drivers/staging/android/ion/ion.o
+drivers/staging/android/ion/ion.c:46:10: fatal error: linux/dma-contiguous.h: No such file or directory
+   46 | #include <linux/dma-contiguous.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion.o] Error 1
+  CC      drivers/staging/android/ion/ion-ioctl.o
+  CC      drivers/staging/android/ion/ion_heap.o
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_clear_pages’:
+drivers/staging/android/ion/ion_heap.c:114:22: error: too many arguments to function ‘vm_map_ram’
+  114 |         void *addr = vm_map_ram(pages, num, -1, pgprot);
+      |                      ^~~~~~~~~~
+In file included from drivers/staging/android/ion/ion_heap.c:25:
+./include/linux/vmalloc.h:147:14: note: declared here
+  147 | extern void *vm_map_ram(struct page **pages, unsigned int count, int node);
+      |              ^~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_buffer_zero_ex’:
+drivers/staging/android/ion/ion_heap.c:197:32: error: too many arguments to function ‘vm_map_ram’
+  197 |                         addr = vm_map_ram(pages, p, -1, pgprot);
+      |                                ^~~~~~~~~~
+In file included from drivers/staging/android/ion/ion_heap.c:25:
+./include/linux/vmalloc.h:147:14: note: declared here
+  147 | extern void *vm_map_ram(struct page **pages, unsigned int count, int node);
+      |              ^~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c:206:24: error: too many arguments to function ‘vm_map_ram’
+  206 |                 addr = vm_map_ram(pages, p, -1, pgprot);
+      |                        ^~~~~~~~~~
+In file included from drivers/staging/android/ion/ion_heap.c:25:
+./include/linux/vmalloc.h:147:14: note: declared here
+  147 | extern void *vm_map_ram(struct page **pages, unsigned int count, int node);
+      |              ^~~~~~~~~~
+drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_init_shrinker’:
+drivers/staging/android/ion/ion_heap.c:391:9: error: implicit declaration of function ‘register_shrinker’; did you mean ‘register_chrdev’? [-Werror=implicit-function-declaration]
+  391 |         register_shrinker(&heap->shrinker);
+      |         ^~~~~~~~~~~~~~~~~
+      |         register_chrdev
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_heap.o] Error 1
+  CC      drivers/staging/android/ion/ion_system_heap.o
+drivers/staging/android/ion/ion_system_heap.c: In function ‘ion_system_heap_allocate’:
+drivers/staging/android/ion/ion_system_heap.c:140:47: error: invalid operands to binary / (have ‘long unsigned int (*)(void)’ and ‘int’)
+  140 |         if (size / PAGE_SIZE > totalram_pages / 2)
+      |                              ~                ^
+      |                              |
+      |                              long unsigned int (*)(void)
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_system_heap.o] Error 1
+  CC      drivers/staging/android/ion/ion_page_pool.o
+drivers/staging/android/ion/ion_page_pool.c: In function ‘ion_page_pool_create’:
+drivers/staging/android/ion/ion_page_pool.c:163:9: error: implicit declaration of function ‘plist_node_init’; did you mean ‘hlist_del_init’? [-Werror=implicit-function-declaration]
+  163 |         plist_node_init(&pool->list, order);
+      |         ^~~~~~~~~~~~~~~
+      |         hlist_del_init
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_page_pool.o] Error 1
+  CC      drivers/staging/android/ion/ion_carveout_heap.o
+drivers/staging/android/ion/ion_carveout_heap.c: In function ‘ion_carveout_heap_free’:
+drivers/staging/android/ion/ion_carveout_heap.c:134:17: error: implicit declaration of function ‘__flush_dcache_area’; did you mean ‘flush_dcache_page’? [-Werror=implicit-function-declaration]
+  134 |                 __flush_dcache_area(phys_to_virt(paddr), buffer->size);
+      |                 ^~~~~~~~~~~~~~~~~~~
+      |                 flush_dcache_page
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_carveout_heap.o] Error 1
+  CC      drivers/staging/android/ion/ion_chunk_heap.o
+  CC      drivers/staging/android/ion/ion_cma_heap.o
+drivers/staging/android/ion/ion_cma_heap.c: In function ‘ion_cma_allocate’:
+drivers/staging/android/ion/ion_cma_heap.c:66:9: error: implicit declaration of function ‘__inval_dcache_area’ [-Werror=implicit-function-declaration]
+   66 |         __inval_dcache_area(page_address(pages), size);
+      |         ^~~~~~~~~~~~~~~~~~~
+drivers/staging/android/ion/ion_cma_heap.c:84:9: error: implicit declaration of function ‘__flush_dcache_area’; did you mean ‘flush_dcache_page’? [-Werror=implicit-function-declaration]
+   84 |         __flush_dcache_area(page_address(pages), size);
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         flush_dcache_page
+drivers/staging/android/ion/ion_cma_heap.c: In function ‘ion_cma_get_info’:
+drivers/staging/android/ion/ion_cma_heap.c:188:9: error: implicit declaration of function ‘plist_for_each_entry’; did you mean ‘llist_for_each_entry’? [-Werror=implicit-function-declaration]
+  188 |         plist_for_each_entry(heap, &dev->heaps, node) {
+      |         ^~~~~~~~~~~~~~~~~~~~
+      |         llist_for_each_entry
+drivers/staging/android/ion/ion_cma_heap.c:188:49: error: ‘node’ undeclared (first use in this function); did you mean ‘inode’?
+  188 |         plist_for_each_entry(heap, &dev->heaps, node) {
+      |                                                 ^~~~
+      |                                                 inode
+drivers/staging/android/ion/ion_cma_heap.c:188:49: note: each undeclared identifier is reported only once for each function it appears in
+drivers/staging/android/ion/ion_cma_heap.c:188:54: error: expected ‘;’ before ‘{’ token
+  188 |         plist_for_each_entry(heap, &dev->heaps, node) {
+      |                                                      ^~
+      |                                                      ;
+drivers/staging/android/ion/ion_cma_heap.c:178:30: warning: unused variable ‘cma_heap’ [-Wunused-variable]
+  178 |         struct ion_cma_heap *cma_heap;
+      |                              ^~~~~~~~
+drivers/staging/android/ion/ion_cma_heap.c: In function ‘__ion_del_cma_heaps’:
+drivers/staging/android/ion/ion_cma_heap.c:239:57: error: ‘node’ undeclared (first use in this function); did you mean ‘inode’?
+  239 |         plist_for_each_entry(heap, &cma_ion_dev->heaps, node) {
+      |                                                         ^~~~
+      |                                                         inode
+drivers/staging/android/ion/ion_cma_heap.c:239:62: error: expected ‘;’ before ‘{’ token
+  239 |         plist_for_each_entry(heap, &cma_ion_dev->heaps, node) {
+      |                                                              ^~
+      |                                                              ;
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_cma_heap.o] Error 1
+make[5]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2
+make[4]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: drivers/staging] Error 2
+make[3]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: drivers] Error 2
+make[2]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'drivers/staging/android/ion/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'drivers/staging/android/ion/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+MAKE_EXIT=2
+=== 6. done; python report generator classifies the log ===

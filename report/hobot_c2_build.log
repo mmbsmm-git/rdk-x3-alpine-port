@@ -1,0 +1,45 @@
+=== C2 Kconfig parse (olddefconfig) ===
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+#
+# configuration written to .config
+#
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+OLDDEFCONFIG_EXIT=0
+=== C2 prepare ===
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  SYNC    include/config/auto.conf.cmd
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+=== C2 representative compile (keep-going) ===
+--- TARGET drivers/soc/hobot/bpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[4]: Nothing to be done for 'drivers/soc/hobot/bpu/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bpu
+--- TARGET drivers/media/platform/hobot/vpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[5]: Nothing to be done for 'drivers/media/platform/hobot/vpu/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu
+--- TARGET drivers/media/platform/hobot/jpg
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[5]: Nothing to be done for 'drivers/media/platform/hobot/jpg/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg
+--- TARGET drivers/clk/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[4]: Nothing to be done for 'drivers/clk/hobot/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/clk/hobot
+--- TARGET drivers/net/ethernet/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  AR      drivers/net/ethernet/hobot/built-in.a
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/net/ethernet/hobot
+--- TARGET sound/soc/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[4]: Nothing to be done for 'sound/soc/hobot/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=sound/soc/hobot
+=== produced objects ===

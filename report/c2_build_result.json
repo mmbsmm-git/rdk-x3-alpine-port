@@ -1,0 +1,18 @@
+{
+  "stage": "C2 step1: official hobot BSP Kconfig wiring + representative compile",
+  "olddefconfig": "OLDDEFCONFIG_EXIT=0",
+  "targets": [
+    "TARGET_EXIT=0 dir=drivers/soc/hobot/bpu",
+    "TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu",
+    "TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg",
+    "TARGET_EXIT=0 dir=drivers/clk/hobot",
+    "TARGET_EXIT=0 dir=drivers/net/ethernet/hobot",
+    "TARGET_EXIT=0 dir=sound/soc/hobot"
+  ],
+  "compile_error_lines": 0,
+  "categories": {},
+  "category_samples": {},
+  "errors_per_file": {},
+  "built_objects": 0,
+  "object_sample": []
+}

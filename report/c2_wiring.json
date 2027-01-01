@@ -1,0 +1,115 @@
+{
+  "stage": "C2 wiring: official hobot BSP sub-trees -> Linux 7.3",
+  "copied": [
+    {
+      "dir": "drivers/soc/hobot",
+      "files": 254
+    },
+    {
+      "dir": "drivers/media/platform/hobot",
+      "files": 394
+    },
+    {
+      "dir": "drivers/clk/hobot",
+      "files": 22
+    },
+    {
+      "dir": "drivers/pinctrl/hobot",
+      "files": 5
+    },
+    {
+      "dir": "sound/soc/hobot",
+      "files": 16
+    },
+    {
+      "dir": "drivers/net/ethernet/hobot",
+      "files": 10
+    },
+    {
+      "dir": "include/soc/hobot",
+      "files": 16
+    },
+    {
+      "dir": "arch/arm64/boot/dts/hobot",
+      "files": 22
+    },
+    {
+      "dir": "drivers/md/hobot",
+      "files": 3
+    }
+  ],
+  "kconfig_obsolete_keyword_fixed": [
+    {
+      "file": "drivers/soc/hobot/Kconfig",
+      "count": 3
+    },
+    {
+      "file": "drivers/media/platform/hobot/Kconfig",
+      "count": 2
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/Kconfig",
+      "count": 7
+    },
+    {
+      "file": "drivers/media/platform/hobot/isp/Kconfig",
+      "count": 1
+    },
+    {
+      "file": "drivers/net/ethernet/hobot/Kconfig",
+      "count": 3
+    }
+  ],
+  "arch_hobot_shim": "arch/arm64/Kconfig: config ARCH_HOBOT / bool / default y if ARM64",
+  "wiring": [
+    {
+      "parent_kconfig": "drivers/soc/Kconfig",
+      "source": "drivers/soc/hobot/Kconfig",
+      "config_symbol": "HOBOT_SOC_DRIVERS",
+      "makefile": "drivers/soc/Makefile",
+      "kconfig_inserted": true,
+      "makefile_inserted": true
+    },
+    {
+      "parent_kconfig": "drivers/media/platform/Kconfig",
+      "source": "drivers/media/platform/hobot/Kconfig",
+      "config_symbol": "HOBOT_VIO",
+      "makefile": "drivers/media/platform/Makefile",
+      "kconfig_inserted": true,
+      "makefile_inserted": true
+    },
+    {
+      "parent_kconfig": "drivers/clk/Kconfig",
+      "source": "drivers/clk/hobot/Kconfig",
+      "config_symbol": "HOBOT_COMMON_CLK",
+      "makefile": "drivers/clk/Makefile",
+      "kconfig_inserted": true,
+      "makefile_inserted": true
+    },
+    {
+      "parent_kconfig": "drivers/pinctrl/Kconfig",
+      "source": "drivers/pinctrl/hobot/Kconfig",
+      "config_symbol": "PINCTRL_HOBOT_X2",
+      "makefile": "drivers/pinctrl/Makefile",
+      "kconfig_inserted": true,
+      "makefile_inserted": true
+    },
+    {
+      "parent_kconfig": "sound/soc/Kconfig",
+      "source": "sound/soc/hobot/Kconfig",
+      "config_symbol": "HOBOT_AUDIO",
+      "makefile": "sound/soc/Makefile",
+      "kconfig_inserted": true,
+      "makefile_inserted": true
+    },
+    {
+      "parent_kconfig": "drivers/net/ethernet/Kconfig",
+      "source": "drivers/net/ethernet/hobot/Kconfig",
+      "config_symbol": "NET_VENDOR_HOBOT",
+      "makefile": "drivers/net/ethernet/Makefile",
+      "kconfig_inserted": true,
+      "makefile_inserted": true
+    }
+  ],
+  "caveat": "wiring only; no official C source was modified"
+}
