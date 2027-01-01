@@ -1,12 +1,42 @@
 {
   "stage": "C3: full-tree Linux 7.3 build with ported hobot BSP",
   "olddefconfig": "OLDDEFCONFIG_EXIT=0",
-  "build": "BUILD_EXIT=2",
-  "compile_error_lines": 0,
-  "categories": {},
-  "category_samples": {},
-  "errors_per_file": {},
-  "hobot_objects": 149,
+  "build": "BUILD_EXIT=0",
+  "compile_error_lines": 37,
+  "categories": {
+    "symbol_or_linkage": 37
+  },
+  "category_samples": {
+    "symbol_or_linkage": [
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/mipi_dsi.c:410: undefined reference to `mipi_dphy_set_lanemode'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/mipi_dsi.c:411: undefined reference to `mipi_dphy_set_freqrange'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/mipi_dsi.c:413: undefined reference to `mipi_dphy_set_freqrange'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/mipi_dsi.c:415: undefined reference to `mipi_dphy_set_freqrange'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/mipi_dsi.c:419: undefined reference to `mipi_dphy_set_freqrange'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2499: undefined reference to `trans_frame'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2844: undefined reference to `trans_frame'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2879: undefined reference to `trans_frame'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2528: undefined reference to `peek_frame'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2531: undefined reference to `trans_frame'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2793: undefined reference to `peek_frame'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2796: undefined reference to `trans_frame'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:5218: undefined reference to `iar_register_get_frame_cnt_callback'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2444: undefined reference to `frame_manager_flush'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2445: undefined reference to `frame_manager_close'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2765: undefined reference to `frame_manager_flush'",
+      "aarch64-linux-gnu-ld: /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2766: undefined reference to `frame_manager_close'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2468: undefined reference to `frame_manager_open'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2900: undefined reference to `frame_manager_open'",
+      "/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/drivers/soc/hobot/iar/hobot_iar.c:2180: undefined reference to `frame_manager_close'"
+    ]
+  },
+  "errors_per_file": {
+    "build-system": 18,
+    "hobot_iar.c": 16,
+    "hobot_iar_cdev.c": 2,
+    "mipi_dsi.c": 1
+  },
+  "hobot_objects": 150,
   "artefacts": [
     "MISS bsp/linux-7.3/arch/arm64/boot/Image",
     "MISS bsp/linux-7.3/vmlinux",

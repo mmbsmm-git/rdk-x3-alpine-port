@@ -1,0 +1,19 @@
+{
+  "stage": "C3f: official ARM CRC ISA flag port",
+  "evidence": [
+    {
+      "issue": "78 assembler errors: 'selected processor does not support crc32b/crc32cx ...'",
+      "fix": "add -march=armv8-a+crc to KBUILD_CPPFLAGS (exact official flag)",
+      "evidence": "official D-Robotics/kernel Makefile:855 `KBUILD_CPPFLAGS += $(ARCH_CPPFLAGS) $(KCPPFLAGS) -march=armv8-a+crc`; official a53_stl_core_p010_n001.S:97+ uses crc32b/crc32h/crc32w/crc32x/crc32cb/crc32ch/crc32cw/crc32cx"
+    }
+  ],
+  "operations": [
+    {
+      "file": "bsp/linux-7.3/Makefile",
+      "op": "KBUILD_CPPFLAGS += -march=armv8-a+crc",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [],
+  "caveat": "compile-level only"
+}
