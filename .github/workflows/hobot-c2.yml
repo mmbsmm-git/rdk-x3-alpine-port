@@ -40,19 +40,23 @@ jobs:
         run: |
           bash tools/hobot_c2_build.sh || true
           python3 tools/hobot_c2_report.py || true
+          bash tools/hobot_c2b.sh || true
+          python3 tools/hobot_c2b_report.py || true
           echo "=== C2 REPORT ==="; cat report/C2_HOBOT.md || true
+          echo "=== C2B REPORT ==="; cat report/C2B_HOBOT.md || true
           echo "=== LOG TAIL ==="; tail -60 report/hobot_c2_build.log || true
       - name: Commit C2 results
         if: always()
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          for f in report/C2_HOBOT.md report/c2_wiring.json report/c2_build_result.json \
-                   report/hobot_c2_build.log report/c2_graft.log; do
+          for f in report/C2_HOBOT.md report/C2B_HOBOT.md report/c2_wiring.json \
+                   report/c2_build_result.json report/c2b_build_result.json \
+                   report/hobot_c2_build.log report/hobot_c2b_build.log report/c2_graft.log; do
             [ -f "$f" ] && git add -f "$f" || true
           done
           git add tools/hobot_c2_wire.py tools/hobot_c2_build.sh tools/hobot_c2_report.py \
-            .github/workflows/hobot-c2.yml || true
+            tools/hobot_c2b.sh tools/hobot_c2b_report.py .github/workflows/hobot-c2.yml || true
           git diff --cached --quiet || {
             git commit -m "portability C2: wire official hobot BSP into Alpine 7.3 kernel"
             git pull --rebase --autostash origin main || true
