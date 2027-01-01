@@ -1,0 +1,60 @@
+{
+  "stage": "C2d: repair C2c regression + BPU evidence-based adaptations",
+  "evidence": [
+    {
+      "issue": "C2c proc_ops structs lost '= {' (my bug)",
+      "fix": "restore from official source, re-convert correctly",
+      "evidence": "v7.3 include/linux/proc_fs.h:35-51 struct proc_ops"
+    },
+    {
+      "issue": "struct timeval incomplete in 7.3 kernel headers",
+      "fix": "#include <uapi/linux/time.h> (UABI layout unchanged)",
+      "evidence": "v7.3 include/uapi/linux/time.h:17 struct timeval; include/linux/time.h has none"
+    },
+    {
+      "issue": "FC_SIZE/BPU_PRIO_NUM/FC_PRIO undeclared",
+      "fix": "config HOBOT_XJ3 shim (official defconfig =y)",
+      "evidence": "4.14 hw_io.h:15-35 gates on CONFIG_X2_BPU/X3_BPU then CONFIG_HOBOT_XJ3; official xj3_perf_ubuntu_defconfig has CONFIG_HOBOT_XJ3=y"
+    },
+    {
+      "issue": "do_gettimeofday removed",
+      "fix": "compat bridge via ktime_get_real_ts64()",
+      "evidence": "v7.3 include/linux/timekeeping.h:44"
+    },
+    {
+      "issue": "vmalloc/vfree implicit",
+      "fix": "include linux/vmalloc.h",
+      "evidence": "v7.3 include/linux/vmalloc.h:151,214"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_spi.c",
+      "op": "restore + correct proc_ops conversion",
+      "proc_ops_structs": 5,
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "op": "restore + correct proc_ops conversion",
+      "proc_ops_structs": 6,
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/Makefile",
+      "op": "ccflags-y compat header",
+      "applied": true
+    },
+    {
+      "file": "arch/arm64/Kconfig",
+      "op": "config HOBOT_XJ3 shim",
+      "applied": true
+    },
+    {
+      "file": ".config",
+      "op": "CONFIG_HOBOT_XJ3=y",
+      "applied": true
+    }
+  ],
+  "caveat": "compat bridge is compile-level; BPU UABI/ioctl and runtime semantics unverified"
+}

@@ -1,0 +1,205 @@
+{
+  "stage": "C2d: C2b -> C2c -> C2d error inventory",
+  "c2b": {
+    "errors": 200,
+    "fatal_or_missing_header": 9,
+    "categories": {
+      "missing_header": 9,
+      "type_or_signature_change": 38,
+      "undeclared_or_implicit": 147,
+      "other": 6
+    },
+    "per_file": {
+      "hobot-i2s-dma.c": 21,
+      "hobot-snd-96.c": 15,
+      "hobot-snd-7210.c": 15,
+      "hobot-snd-wm8960.c": 15,
+      "hobot-snd-101.c": 14,
+      "hobot_dev_ipu.c": 13,
+      "hobot-snd-1977.c": 13,
+      "hobot-snd-dummy.c": 12,
+      "hobot-snd-102.c": 11,
+      "bif_dev_sd.c": 8,
+      "bif_dev_spi.c": 7,
+      "bpu.h": 6,
+      "div-gate.c": 6,
+      "endiv.c": 6,
+      "laintpll.c": 5,
+      "vio_framemgr.h": 4,
+      "vio_group_api.h": 4,
+      "fracpll.c": 4,
+      "dmc-clk.c": 4,
+      "init.h": 3
+    },
+    "objects": [
+      "drivers/clk/hobot/common.o",
+      "drivers/clk/hobot/div-comm.o",
+      "drivers/clk/hobot/divider.o",
+      "drivers/clk/hobot/fixed-clk.o",
+      "drivers/clk/hobot/mux.o",
+      "drivers/soc/hobot/bif_lite/bif_dev_spi.o",
+      "drivers/soc/hobot/bif_lite/bif_lite.o",
+      "drivers/soc/hobot/bif_lite/bif_platform.o",
+      "drivers/soc/hobot/bif_lite/hbipc_lite.o"
+    ],
+    "targets": [
+      "TARGET_EXIT=2 dir=drivers/soc/hobot/bpu",
+      "TARGET_EXIT=2 dir=drivers/soc/hobot/bif_lite",
+      "TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu",
+      "TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg",
+      "TARGET_EXIT=2 dir=drivers/media/platform/hobot/ipu",
+      "TARGET_EXIT=2 dir=drivers/clk/hobot",
+      "TARGET_EXIT=0 dir=drivers/net/ethernet/hobot",
+      "TARGET_EXIT=2 dir=sound/soc/hobot"
+    ]
+  },
+  "c2c": {
+    "errors": 376,
+    "fatal_or_missing_header": 0,
+    "categories": {
+      "undeclared_or_implicit": 235,
+      "type_or_signature_change": 111,
+      "other": 30
+    },
+    "per_file": {
+      "kfifo.h": 75,
+      "dummy-cpudai.c": 41,
+      "bpu_core.h": 24,
+      "hobot-i2s-dma.c": 16,
+      "hobot-snd-96.c": 15,
+      "hobot-snd-7210.c": 15,
+      "hobot-snd-wm8960.c": 15,
+      "hobot-cpudai.c": 14,
+      "hobot-snd-101.c": 14,
+      "bif_dev_sd.c": 13,
+      "hobot-snd-1977.c": 13,
+      "bpu.h": 12,
+      "hobot-snd-dummy.c": 12,
+      "hobot-snd-102.c": 11,
+      "bpu_stat.c": 10,
+      "bif_dev_spi.c": 10,
+      "bpu_drv.c": 6,
+      "hobot_dev_ipu.c": 6,
+      "div-gate.c": 6,
+      "endiv.c": 6
+    },
+    "objects": [
+      "drivers/clk/hobot/common.o",
+      "drivers/clk/hobot/div-comm.o",
+      "drivers/clk/hobot/divider.o",
+      "drivers/clk/hobot/fixed-clk.o",
+      "drivers/clk/hobot/mux.o",
+      "drivers/soc/hobot/bif_lite/bif_dev_spi.o",
+      "drivers/soc/hobot/bif_lite/bif_lite.o",
+      "drivers/soc/hobot/bif_lite/bif_platform.o",
+      "drivers/soc/hobot/bif_lite/hbipc_lite.o"
+    ],
+    "targets": [
+      "TARGET_EXIT=2 dir=drivers/soc/hobot/bpu",
+      "TARGET_EXIT=2 dir=drivers/soc/hobot/bif_lite",
+      "TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu",
+      "TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg",
+      "TARGET_EXIT=2 dir=drivers/media/platform/hobot/ipu",
+      "TARGET_EXIT=2 dir=drivers/clk/hobot",
+      "TARGET_EXIT=0 dir=drivers/net/ethernet/hobot",
+      "TARGET_EXIT=2 dir=sound/soc/hobot"
+    ]
+  },
+  "c2d": {
+    "errors": 269,
+    "fatal_or_missing_header": 0,
+    "categories": {
+      "undeclared_or_implicit": 214,
+      "type_or_signature_change": 36,
+      "other": 19
+    },
+    "per_file": {
+      "dummy-cpudai.c": 41,
+      "hobot-i2s-dma.c": 16,
+      "hobot-snd-96.c": 15,
+      "hobot-snd-7210.c": 15,
+      "hobot-snd-wm8960.c": 15,
+      "hobot-cpudai.c": 14,
+      "hobot-snd-101.c": 14,
+      "hobot-snd-1977.c": 13,
+      "bpu_73_compat.h": 12,
+      "bpu.h": 12,
+      "bpu_core.h": 12,
+      "hobot-snd-dummy.c": 12,
+      "hobot-snd-102.c": 11,
+      "bpu_stat.c": 8,
+      "hobot_dev_ipu.c": 6,
+      "div-gate.c": 6,
+      "endiv.c": 6,
+      "bpu_sched.c": 4,
+      "vio_framemgr.h": 4,
+      "vio_group_api.h": 4
+    },
+    "objects": [
+      "drivers/clk/hobot/common.o",
+      "drivers/clk/hobot/div-comm.o",
+      "drivers/clk/hobot/divider.o",
+      "drivers/clk/hobot/fixed-clk.o",
+      "drivers/clk/hobot/mux.o",
+      "drivers/soc/hobot/bif_lite/bif_dev_spi.o",
+      "drivers/soc/hobot/bif_lite/bif_lite.o",
+      "drivers/soc/hobot/bif_lite/bif_platform.o",
+      "drivers/soc/hobot/bif_lite/hbipc_lite.o"
+    ],
+    "targets": [
+      "TARGET_EXIT=2 dir=drivers/soc/hobot/bpu",
+      "TARGET_EXIT=2 dir=drivers/soc/hobot/bif_lite",
+      "TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu",
+      "TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg",
+      "TARGET_EXIT=2 dir=drivers/media/platform/hobot/ipu",
+      "TARGET_EXIT=2 dir=drivers/clk/hobot",
+      "TARGET_EXIT=0 dir=drivers/net/ethernet/hobot",
+      "TARGET_EXIT=2 dir=sound/soc/hobot"
+    ]
+  },
+  "c2c_minus_c2d": 107,
+  "c2d_category_samples": {
+    "undeclared_or_implicit": [
+      "././drivers/soc/hobot/bpu/bpu_73_compat.h:16:11: error: invalid use of undefined type \u2018struct timeval\u2019",
+      "././drivers/soc/hobot/bpu/bpu_73_compat.h:17:11: error: invalid use of undefined type \u2018struct timeval\u2019",
+      "drivers/soc/hobot/bpu/bpu.h:65:24: error: field \u2018start_point\u2019 has incomplete type",
+      "drivers/soc/hobot/bpu/bpu.h:66:24: error: field \u2018end_point\u2019 has incomplete type",
+      "drivers/soc/hobot/bpu/bpu_core.h:151:24: error: field \u2018last_done_point\u2019 has incomplete type",
+      "drivers/soc/hobot/bpu/bpu_core.h:153:24: error: field \u2018p_start_point\u2019 has incomplete type",
+      "././drivers/soc/hobot/bpu/bpu_73_compat.h:16:11: error: invalid use of undefined type \u2018struct timeval\u2019",
+      "././drivers/soc/hobot/bpu/bpu_73_compat.h:17:11: error: invalid use of undefined type \u2018struct timeval\u2019",
+      "drivers/soc/hobot/bpu/bpu.h:65:24: error: field \u2018start_point\u2019 has incomplete type",
+      "drivers/soc/hobot/bpu/bpu.h:66:24: error: field \u2018end_point\u2019 has incomplete type",
+      "drivers/soc/hobot/bpu/bpu_core.h:151:24: error: field \u2018last_done_point\u2019 has incomplete type",
+      "drivers/soc/hobot/bpu/bpu_core.h:153:24: error: field \u2018p_start_point\u2019 has incomplete type"
+    ],
+    "type_or_signature_change": [
+      "drivers/soc/hobot/bpu/bpu_sched.c:159:36: error: assignment to \u2018void (*)(struct timer_list *)\u2019 from incompatible pointer type \u2018void (*)(long unsigned int)\u2019 [-Werror=incompatible-pointer-types]",
+      "./include/linux/init.h:174:22: error: passing argument 1 of \u2018class_create\u2019 from incompatible pointer type [-Werror=incompatible-pointer-types]",
+      "drivers/soc/hobot/bif_lite/bif_dev_sd.c:1678:23: error: too many arguments to function \u2018class_create\u2019",
+      "drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:3467:62: error: passing argument 2 of \u2018send_sig_info\u2019 from incompatible pointer type [-Werror=incompatible-pointer-types]",
+      "./include/linux/init.h:174:22: error: passing argument 1 of \u2018class_create\u2019 from incompatible pointer type [-Werror=incompatible-pointer-types]",
+      "drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:4700:30: error: too many arguments to function \u2018class_create\u2019",
+      "drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:5382:19: error: initialization of \u2018void (*)(struct platform_device *)\u2019 from incompatible pointer type \u2018int (*)(struct platform_device *)\u2019 [-Werror=incompatible-pointer-types]",
+      "drivers/clk/hobot/fracpll.c:306:23: error: initialization of \u2018int (*)(struct clk_hw *, struct clk_rate_request *)\u2019 from incompatible pointer type \u2018long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)\u2019 [-Werror=in",
+      "drivers/clk/hobot/div-gate.c:214:23: error: initialization of \u2018int (*)(struct clk_hw *, struct clk_rate_request *)\u2019 from incompatible pointer type \u2018long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)\u2019 [-Werror=i",
+      "drivers/clk/hobot/endiv.c:269:23: error: initialization of \u2018int (*)(struct clk_hw *, struct clk_rate_request *)\u2019 from incompatible pointer type \u2018long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)\u2019 [-Werror=inco",
+      "drivers/clk/hobot/cpu-clk-x3.c:154:23: error: initialization of \u2018int (*)(struct clk_hw *, struct clk_rate_request *)\u2019 from incompatible pointer type \u2018long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)\u2019 [-Werror",
+      "drivers/clk/hobot/cnn-clk-x3.c:151:23: error: initialization of \u2018int (*)(struct clk_hw *, struct clk_rate_request *)\u2019 from incompatible pointer type \u2018long int (*)(struct clk_hw *, long unsigned int,  long unsigned int *)\u2019 [-Werror"
+    ],
+    "other": [
+      "drivers/soc/hobot/bpu/bpu_stat.c:33:24: error: storage size of \u2018tmp_start_point\u2019 isn\u2019t known",
+      "drivers/soc/hobot/bpu/bpu_stat.c:88:24: error: storage size of \u2018tmp_start_point\u2019 isn\u2019t known",
+      "drivers/soc/hobot/bpu/bpu_stat.c:184:24: error: storage size of \u2018tmp_point\u2019 isn\u2019t known",
+      "drivers/soc/hobot/bpu/bpu_stat.c:211:24: error: storage size of \u2018tmp_point\u2019 isn\u2019t known",
+      "drivers/soc/hobot/bpu/bpu_stat.c:246:24: error: storage size of \u2018tmp_point\u2019 isn\u2019t known",
+      "drivers/soc/hobot/bpu/bpu_stat.c:311:24: error: storage size of \u2018tmp_point\u2019 isn\u2019t known",
+      "drivers/media/platform/hobot/ipu/./hobot_dev_ipu.c:792:24: error: storage size of \u2018src_tv\u2019 isn\u2019t known",
+      "sound/soc/hobot/hobot-cpudai.c:680:27: error: initializer element is not computable at load time",
+      "sound/soc/hobot/hobot-cpudai.c:704:27: error: initializer element is not computable at load time",
+      "sound/soc/hobot/hobot-i2s-dma.c:1189:39: error: array type has incomplete element type \u2018struct snd_soc_platform_driver\u2019",
+      "sound/soc/hobot/hobot_codec.c:127:42: error: storage size of \u2018soc_dummy_codec\u2019 isn\u2019t known",
+      "sound/soc/hobot/dummy-cpudai.c:50:23: error: initializer element is not computable at load time"
+    ]
+  }
+}
