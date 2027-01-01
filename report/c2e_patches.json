@@ -1,0 +1,114 @@
+{
+  "stage": "C2e: timeval bridge fix + class_create + clk wrappers + signal",
+  "evidence": [
+    {
+      "issue": "C2d bridge used uapi/linux/time.h (timeval hidden by __KERNEL__)",
+      "fix": "#define timeval __kernel_old_timeval via <uapi/linux/time_types.h>",
+      "evidence": "v7.3 include/uapi/linux/time_types.h:24-29 struct __kernel_old_timeval; include/uapi/linux/time.h:8,17 timeval is !__KERNEL__ only"
+    },
+    {
+      "issue": "class_create(THIS_MODULE, ...) remaining sites",
+      "fix": "class_create(name)",
+      "evidence": "v7.3 include/linux/device/class.h:226; official bif_dev_sd.c uses \"x2_sd\", hobot_dev_ipu.c uses X3_IPU_NAME"
+    },
+    {
+      "issue": "clk_ops.round_rate in 5 more clk files",
+      "fix": "per-file determine_rate wrapper (like C2c laintpll)",
+      "evidence": "v7.3 include/linux/clk-provider.h:71-78,563; clk_hw_round_rate still exported"
+    },
+    {
+      "issue": "send_sig_info / struct siginfo removed",
+      "fix": "do_send_sig_info(..., PIDTYPE_PID) + kernel_siginfo_t",
+      "evidence": "v7.3 include/linux/signal.h:282; include/linux/signal_types.h:12-14"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_73_compat.h",
+      "op": "replace with __kernel_old_timeval bridge",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bif_lite/bif_dev_sd.c",
+      "pattern": "class_create(THIS_MODULE, \"x2_sd\")",
+      "occurrences": 2,
+      "matches_expected": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "class_create(THIS_MODULE, X3_IPU_NAME)",
+      "occurrences": 1,
+      "matches_expected": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "remove callback int->void",
+      "function": "x3_ipu_remove",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/fracpll.c",
+      "op": "determine_rate wrapper",
+      "function": "fracpll_round_rate",
+      "opsline_found": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/div-gate.c",
+      "op": "determine_rate wrapper",
+      "function": "div_gate_clk_round_rate",
+      "opsline_found": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/endiv.c",
+      "op": "determine_rate wrapper",
+      "function": "endiv_clk_round_rate",
+      "opsline_found": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/cpu-clk-x3.c",
+      "op": "determine_rate wrapper",
+      "function": "cpuclk_round_rate",
+      "opsline_found": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/cnn-clk-x3.c",
+      "op": "determine_rate wrapper",
+      "function": "cnnclk_round_rate",
+      "opsline_found": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "struct siginfo info;",
+      "occurrences": 1,
+      "matches_expected": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "sizeof(struct siginfo)",
+      "occurrences": 1,
+      "matches_expected": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "pattern": "send_sig_info(SIGPOLL, &info, current_task)",
+      "occurrences": 1,
+      "matches_expected": true,
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ipu/hobot_dev_ipu.c",
+      "op": "include <linux/signal_types.h>",
+      "applied": true
+    }
+  ],
+  "caveat": "compile-level; determine_rate wrappers are semantic approximations; UABI/runtime unverified"
+}
