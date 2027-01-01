@@ -1,0 +1,404 @@
+{
+  "stage": "C2f: non-ASoC fixes + ASoC mechanical migration",
+  "evidence": [
+    {
+      "issue": "vio_* headers use struct timeval (7.3 kernel-hidden)",
+      "fix": "struct __kernel_old_timeval + <uapi/linux/time_types.h>",
+      "evidence": "v7.3 include/uapi/linux/time_types.h:25; include/uapi/linux/time.h:8,17"
+    },
+    {
+      "issue": "clk_readl/clk_writel/CLK_IS_BASIC removed",
+      "fix": "compat macros to readl/writel/0",
+      "evidence": "v7.3 include/asm-generic/io.h:223; clk-provider.h has no CLK_IS_BASIC/clk_readl"
+    },
+    {
+      "issue": "divider_round_rate removed",
+      "fix": "inline bridge to divider_determine_rate()",
+      "evidence": "v7.3 include/linux/clk-provider.h:777 divider_determine_rate(hw, req, table, width, flags)"
+    },
+    {
+      "issue": "del_timer_sync removed",
+      "fix": "timer_delete_sync",
+      "evidence": "v7.3 include/linux/timer.h:166"
+    },
+    {
+      "issue": "bus_type.dev_root removed",
+      "fix": "bus_get_dev_root()",
+      "evidence": "v7.3 include/linux/device/bus.h:293; drivers/base/bus.c:1459 EXPORT_SYMBOL_GPL"
+    },
+    {
+      "issue": "devfreq.min_freq/max_freq removed",
+      "fix": "scaling_min_freq/scaling_max_freq",
+      "evidence": "v7.3 include/linux/devfreq.h:206-207 (SEMANTIC APPROXIMATION)"
+    },
+    {
+      "issue": "platform_driver.remove returns void",
+      "fix": "int->void + return 0 -> return",
+      "evidence": "v7.3 include/linux/platform_device.h"
+    },
+    {
+      "issue": "snd_soc_pcm_runtime.cpu_dai/codec_dai removed",
+      "fix": "snd_soc_rtd_to_cpu(rtd,0) / snd_soc_rtd_to_codec(rtd,0)",
+      "evidence": "v7.3 include/sound/soc.h:1192-1193"
+    },
+    {
+      "issue": "SND_SOC_DAIFMT_CBS_CFS removed (master/slave -> provider/consumer)",
+      "fix": "SND_SOC_DAIFMT_CBC_CFC etc",
+      "evidence": "v7.3 include/sound/soc-dai.h:132-141"
+    },
+    {
+      "issue": "snd_soc_dai_driver.symmetric_rates removed",
+      "fix": "symmetric_rate",
+      "evidence": "v7.3 include/sound/soc.h:434"
+    },
+    {
+      "issue": "snd_soc_dai_driver.probe/remove removed",
+      "fix": "drop initialisers (FUNCTIONAL DOWNGRADE, explicitly recorded)",
+      "evidence": "v7.3 include/sound/soc.h:419-437 has no probe/remove; component_driver has them at soc-component.h:80-82"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_framemgr.h",
+      "op": "timeval -> __kernel_old_timeval",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/common_api/vio_group_api.h",
+      "op": "timeval -> __kernel_old_timeval",
+      "applied": true
+    },
+    {
+      "file": "drivers/clk/hobot/Makefile",
+      "op": "clk compat ccflags-y",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "sub init_timer(bpu->sched_timer);/*PRQA S ALL*/ -> /* C2f: init_timer removed; see report - time",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "sub init_timer(bpu->sched_timer);/*PRQA S ALL*/ -> /* C2f: init_timer removed; see report - time",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "sub init_timer(bpu->sched_timer);/*PRQA S ALL*/ -> /* C2f: init_timer removed; see report - time",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "sub init_timer(bpu->sched_timer);/*PRQA S ALL*/ -> /* C2f: init_timer removed; see report - time",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "sub init_timer(bpu->sched_timer);/*PRQA S ALL*/ -> /* C2f: init_timer removed; see report - time",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "sub init_timer(bpu->sched_timer);/*PRQA S ALL*/ -> /* C2f: init_timer removed; see report - time",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "sub del_timer_sync( -> timer_delete_sync(",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "sub del_timer_sync( -> timer_delete_sync(",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "sub del_timer_sync( -> timer_delete_sync(",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "sub del_timer_sync( -> timer_delete_sync(",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "sub del_timer_sync( -> timer_delete_sync(",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "sub del_timer_sync( -> timer_delete_sync(",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "sub &bpu_subsys.dev_root->kobj -> &bus_get_dev_root(&bpu_subsys)->kobj",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "sub &bpu_subsys.dev_root->kobj -> &bus_get_dev_root(&bpu_subsys)->kobj",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "sub &bpu_subsys.dev_root->kobj -> &bus_get_dev_root(&bpu_subsys)->kobj",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "sub &bpu_subsys.dev_root->kobj -> &bus_get_dev_root(&bpu_subsys)->kobj",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "sub &bpu_subsys.dev_root->kobj -> &bus_get_dev_root(&bpu_subsys)->kobj",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "sub &bpu_subsys.dev_root->kobj -> &bus_get_dev_root(&bpu_subsys)->kobj",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "sub ->min_freq -> ->scaling_min_freq",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "sub ->min_freq -> ->scaling_min_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "sub ->min_freq -> ->scaling_min_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "sub ->min_freq -> ->scaling_min_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "sub ->min_freq -> ->scaling_min_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "sub ->min_freq -> ->scaling_min_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_ctrl.c",
+      "op": "sub ->max_freq -> ->scaling_max_freq",
+      "applied": true
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_debug.c",
+      "op": "sub ->max_freq -> ->scaling_max_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_drv.c",
+      "op": "sub ->max_freq -> ->scaling_max_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_prio.c",
+      "op": "sub ->max_freq -> ->scaling_max_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_sched.c",
+      "op": "sub ->max_freq -> ->scaling_max_freq",
+      "applied": false
+    },
+    {
+      "file": "drivers/soc/hobot/bpu/bpu_stat.c",
+      "op": "sub ->max_freq -> ->scaling_max_freq",
+      "applied": false
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-dummy.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-102.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-101.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot_codec.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-s202.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-1977.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-i2s-dma.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-wm8960.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-96.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-7210.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/dummy-cpudai.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd.c",
+      "op": "remove callback int->void",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-dummy.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-102.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-101.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-s202.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-1977.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-wm8960.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-96.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-7210.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd.c",
+      "op": "rtd->cpu_dai/codec_dai -> snd_soc_rtd_to_*",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-102.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-101.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-s202.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-1977.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-wm8960.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-96.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd-7210.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-snd.c",
+      "op": "DAIFMT master/slave -> provider/consumer",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-cpudai.c",
+      "op": "dai_driver fields",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/dummy-cpudai.c",
+      "op": "dai_driver fields",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [
+    "snd_soc_dai_driver .probe/.remove initialisers dropped (7.3 has no such fields); DAI probe/remove callbacks no longer registered",
+    "devfreq min/max -> scaling_min/max is a semantic approximation",
+    "divider_round_rate bridge is a semantic approximation",
+    "init_timer/timer_list.data/bpu_sched callback NOT ported (needs timer container refactor)"
+  ],
+  "caveat": "compile-level; ASoC dai_link/component structural migration still pending; no hardware validation"
+}
