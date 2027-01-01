@@ -1,0 +1,87 @@
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+#
+# No change to .config
+#
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+OLDDEFCONFIG_EXIT=0
+--- TARGET drivers/soc/hobot/bpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bpu
+--- TARGET drivers/soc/hobot/bif_lite
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bif_lite
+--- TARGET drivers/media/platform/hobot/vpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/vpu/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu
+--- TARGET drivers/media/platform/hobot/jpg
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/jpg/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg
+--- TARGET drivers/media/platform/hobot/ipu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/ipu
+--- TARGET drivers/clk/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/clk/hobot
+--- TARGET drivers/net/ethernet/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/net/ethernet/hobot
+--- TARGET sound/soc/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC [M]  sound/soc/hobot/hobot-i2s-dma.o
+sound/soc/hobot/hobot-i2s-dma.c:248:12: warning: ‘hobot_copy_usr’ defined but not used [-Wunused-function]
+  248 | static int hobot_copy_usr(struct snd_pcm_substream *substream,
+      |            ^~~~~~~~~~~~~~
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=sound/soc/hobot
+=== produced objects ===
+bsp/linux-7.3/drivers/clk/hobot/cnn-clk-x3.o 114928
+bsp/linux-7.3/drivers/clk/hobot/common.o 83104
+bsp/linux-7.3/drivers/clk/hobot/cpu-clk-x3.o 117728
+bsp/linux-7.3/drivers/clk/hobot/div-comm.o 13536
+bsp/linux-7.3/drivers/clk/hobot/div-gate.o 157040
+bsp/linux-7.3/drivers/clk/hobot/divider.o 114504
+bsp/linux-7.3/drivers/clk/hobot/dmc-clk.o 297872
+bsp/linux-7.3/drivers/clk/hobot/endiv.o 169464
+bsp/linux-7.3/drivers/clk/hobot/fixed-clk.o 99600
+bsp/linux-7.3/drivers/clk/hobot/fixed-factor.o 111536
+bsp/linux-7.3/drivers/clk/hobot/fracpll.o 143864
+bsp/linux-7.3/drivers/clk/hobot/gate.o 138248
+bsp/linux-7.3/drivers/clk/hobot/gpio.o 125240
+bsp/linux-7.3/drivers/clk/hobot/laintpll.o 187024
+bsp/linux-7.3/drivers/clk/hobot/mux.o 116464
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_dev_ipu.o 1352944
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_ipu.o 1574816
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.o 226984
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_dev_sd.o 497344
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_dev_spi.o 475072
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_lite.o 185272
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_platform.o 25336
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/hbipc_lite.o 232456
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_ctrl.o 322360
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_debug.o 239096
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_drv.o 484744
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_framework.o 1663672
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_prio.o 217712
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_sched.o 201576
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_stat.o 216880
+bsp/linux-7.3/sound/soc/hobot/dummy-cpudai.o 250968
+bsp/linux-7.3/sound/soc/hobot/hobot-cpudai.o 439984
+bsp/linux-7.3/sound/soc/hobot/hobot-i2s-dma.o 440736
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-101.o 295416
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-102.o 292712
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-1977.o 293512
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-7210.o 295168
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-96.o 295144
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-dummy.o 292792
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-wm8960.o 295664
+bsp/linux-7.3/sound/soc/hobot/hobot_codec.o 247848

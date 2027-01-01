@@ -1,0 +1,11 @@
+{
+  "stage": "C2j: component pcm callbacks + pointer cast",
+  "pcm_new_replaced": 10,
+  "pcm_free_replaced": 10,
+  "cast_fixed": 1,
+  "evidence": [
+    "v7.3 include/sound/soc-component.h:92-95 pcm_new/pcm_free signatures",
+    "v7.3 include/sound/pcm.h:435 dma_area is unsigned char *"
+  ],
+  "caveat": "compile-level; audio runtime semantics unverified"
+}
