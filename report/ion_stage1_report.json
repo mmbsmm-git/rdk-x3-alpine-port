@@ -1,0 +1,256 @@
+{
+  "stage": "ION 4.14.87 -> Alpine linux 7.3.11 stage-1 real cross compile",
+  "kernel_7_3": "linux-7.3.tar.xz (aports 3.25-stable linux-lts 7.3.11-r0)",
+  "source_4_14": "D-Robotics/kernel main, drivers/staging/android/ion (11 files, verbatim)",
+  "wiring_added": [
+    "drivers/staging/Kconfig: source ...ion/Kconfig",
+    "drivers/staging/Makefile: obj-$(CONFIG_ION) += android/ion/",
+    "include/linux/ion.h + include/uapi/ion.h copied verbatim"
+  ],
+  "make_result": "MAKE_EXIT=0",
+  "total_error_lines": 2,
+  "categories": {
+    "symbol_or_linkage": 2
+  },
+  "category_samples": {
+    "symbol_or_linkage": [
+      "HOSTCC  scripts/mod/modpost.o",
+      "HOSTLD  scripts/mod/modpost"
+    ]
+  },
+  "errors_per_file": {
+    "build-system/global": 2
+  },
+  "source_facts": {
+    "ion-ioctl.c": {
+      "lines": 112,
+      "includes": 5,
+      "includes_list": [
+        "linux/file.h",
+        "linux/fs.h",
+        "linux/ion.h",
+        "linux/kernel.h",
+        "linux/uaccess.h"
+      ],
+      "distinct_api_calls": 11,
+      "compile_errors_this_stage": 0
+    },
+    "ion.c": {
+      "lines": 2463,
+      "includes": 28,
+      "includes_list": [
+        "linux/anon_inodes.h",
+        "linux/cma.h",
+        "linux/debugfs.h",
+        "linux/device.h",
+        "linux/dma-buf.h",
+        "linux/dma-contiguous.h",
+        "linux/err.h",
+        "linux/export.h",
+        "linux/file.h",
+        "linux/freezer.h",
+        "linux/fs.h",
+        "linux/idr.h",
+        "linux/io.h",
+        "linux/ion.h",
+        "linux/kthread.h",
+        "linux/list.h",
+        "linux/memblock.h",
+        "linux/miscdevice.h",
+        "linux/mm.h",
+        "linux/mm_types.h",
+        "linux/of.h",
+        "linux/of_address.h",
+        "linux/rbtree.h",
+        "linux/sched/task.h",
+        "linux/seq_file.h",
+        "linux/slab.h",
+        "linux/uaccess.h",
+        "linux/vmalloc.h"
+      ],
+      "distinct_api_calls": 221,
+      "compile_errors_this_stage": 0
+    },
+    "ion_carveout_heap.c": {
+      "lines": 241,
+      "includes": 11,
+      "includes_list": [
+        "asm/cacheflush.h",
+        "linux/dma-mapping.h",
+        "linux/err.h",
+        "linux/genalloc.h",
+        "linux/io.h",
+        "linux/ion.h",
+        "linux/mm.h",
+        "linux/scatterlist.h",
+        "linux/slab.h",
+        "linux/spinlock.h",
+        "linux/vmalloc.h"
+      ],
+      "distinct_api_calls": 36,
+      "compile_errors_this_stage": 0
+    },
+    "ion_chunk_heap.c": {
+      "lines": 192,
+      "includes": 9,
+      "includes_list": [
+        "linux/dma-mapping.h",
+        "linux/err.h",
+        "linux/genalloc.h",
+        "linux/io.h",
+        "linux/ion.h",
+        "linux/mm.h",
+        "linux/scatterlist.h",
+        "linux/slab.h",
+        "linux/vmalloc.h"
+      ],
+      "distinct_api_calls": 31,
+      "compile_errors_this_stage": 0
+    },
+    "ion_cma_heap.c": {
+      "lines": 268,
+      "includes": 8,
+      "includes_list": [
+        "linux/cma.h",
+        "linux/device.h",
+        "linux/err.h",
+        "linux/errno.h",
+        "linux/highmem.h",
+        "linux/ion.h",
+        "linux/scatterlist.h",
+        "linux/slab.h"
+      ],
+      "distinct_api_calls": 44,
+      "compile_errors_this_stage": 0
+    },
+    "ion_dummy_driver.c": {
+      "lines": 652,
+      "includes": 15,
+      "includes_list": [
+        "asm/cacheflush.h",
+        "linux/bootmem.h",
+        "linux/dma-mapping.h",
+        "linux/dmaengine.h",
+        "linux/err.h",
+        "linux/init.h",
+        "linux/io.h",
+        "linux/ion.h",
+        "linux/memblock.h",
+        "linux/of.h",
+        "linux/of_address.h",
+        "linux/platform_device.h",
+        "linux/sizes.h",
+        "linux/slab.h",
+        "linux/uaccess.h"
+      ],
+      "distinct_api_calls": 77,
+      "compile_errors_this_stage": 0
+    },
+    "ion_heap.c": {
+      "lines": 457,
+      "includes": 12,
+      "includes_list": [
+        "asm/pgtable.h",
+        "linux/err.h",
+        "linux/freezer.h",
+        "linux/ion.h",
+        "linux/kthread.h",
+        "linux/mm.h",
+        "linux/rtmutex.h",
+        "linux/scatterlist.h",
+        "linux/sched.h",
+        "linux/slab.h",
+        "linux/vmalloc.h",
+        "uapi/linux/sched/types.h"
+      ],
+      "distinct_api_calls": 67,
+      "compile_errors_this_stage": 0
+    },
+    "ion_page_pool.c": {
+      "lines": 179,
+      "includes": 9,
+      "includes_list": [
+        "linux/debugfs.h",
+        "linux/dma-mapping.h",
+        "linux/err.h",
+        "linux/fs.h",
+        "linux/init.h",
+        "linux/ion.h",
+        "linux/list.h",
+        "linux/slab.h",
+        "linux/swap.h"
+      ],
+      "distinct_api_calls": 27,
+      "compile_errors_this_stage": 0
+    },
+    "ion_system_heap.c": {
+      "lines": 427,
+      "includes": 10,
+      "includes_list": [
+        "asm/page.h",
+        "linux/dma-mapping.h",
+        "linux/err.h",
+        "linux/highmem.h",
+        "linux/ion.h",
+        "linux/mm.h",
+        "linux/scatterlist.h",
+        "linux/seq_file.h",
+        "linux/slab.h",
+        "linux/vmalloc.h"
+      ],
+      "distinct_api_calls": 53,
+      "compile_errors_this_stage": 0
+    }
+  },
+  "api_gap_from_scan": {
+    "ion-ioctl.c": 4,
+    "ion.c": 25,
+    "ion_carveout_heap.c": 14,
+    "ion_chunk_heap.c": 9,
+    "ion_cma_heap.c": 9,
+    "ion_dummy_driver.c": 25,
+    "ion_heap.c": 25,
+    "ion_page_pool.c": 11,
+    "ion_system_heap.c": 23
+  },
+  "effort_model": "1 error\u22480.25h + 1 missing-API\u22480.1h + 100LOC\u22480.5h; estimate only, not a commitment",
+  "per_file_effort": {
+    "ion-ioctl.c": {
+      "estimated_hours": 1.0,
+      "basis": "errors=0\u00d70.25h + api_gap=4\u00d70.1h + 112LOC\u00d70.5h/100"
+    },
+    "ion.c": {
+      "estimated_hours": 14.8,
+      "basis": "errors=0\u00d70.25h + api_gap=25\u00d70.1h + 2463LOC\u00d70.5h/100"
+    },
+    "ion_carveout_heap.c": {
+      "estimated_hours": 2.6,
+      "basis": "errors=0\u00d70.25h + api_gap=14\u00d70.1h + 241LOC\u00d70.5h/100"
+    },
+    "ion_chunk_heap.c": {
+      "estimated_hours": 1.9,
+      "basis": "errors=0\u00d70.25h + api_gap=9\u00d70.1h + 192LOC\u00d70.5h/100"
+    },
+    "ion_cma_heap.c": {
+      "estimated_hours": 2.2,
+      "basis": "errors=0\u00d70.25h + api_gap=9\u00d70.1h + 268LOC\u00d70.5h/100"
+    },
+    "ion_dummy_driver.c": {
+      "estimated_hours": 5.8,
+      "basis": "errors=0\u00d70.25h + api_gap=25\u00d70.1h + 652LOC\u00d70.5h/100"
+    },
+    "ion_heap.c": {
+      "estimated_hours": 4.8,
+      "basis": "errors=0\u00d70.25h + api_gap=25\u00d70.1h + 457LOC\u00d70.5h/100"
+    },
+    "ion_page_pool.c": {
+      "estimated_hours": 2.0,
+      "basis": "errors=0\u00d70.25h + api_gap=11\u00d70.1h + 179LOC\u00d70.5h/100"
+    },
+    "ion_system_heap.c": {
+      "estimated_hours": 4.4,
+      "basis": "errors=0\u00d70.25h + api_gap=23\u00d70.1h + 427LOC\u00d70.5h/100"
+    }
+  },
+  "total_estimated_hours_ion_only": 39.5
+}
