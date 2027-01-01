@@ -1,0 +1,24 @@
+{
+  "stage": "C3g: link closure for IAR display driver",
+  "evidence": [
+    {
+      "issue": "37 undefined references at vmlinux link (IAR -> common_api/mipi)",
+      "fix": "unwrap common_api/Makefile Kbuild branch + set official MIPI symbols",
+      "evidence": "official D-Robotics/kernel drivers/media/platform/hobot/common_api/Makefile `ifneq ($(KERNELRELEASE),) obj-y += hobot_common_api.o`; v7.3 Makefile:382 KERNELRELEASE from include/config/kernel.release; official xj3_perf_ubuntu_defconfig CONFIG_HOBOT_MIPI_CSI/HOST/DEV/PHY=y; official mipi/Kconfig HOBOT_MIPI_HOST/DEV/PHY"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/media/platform/hobot/common_api/Makefile",
+      "op": "unwrap Kbuild branch (7.3 KERNELRELEASE empty on fresh tree)",
+      "applied": true
+    },
+    {
+      "file": "bsp/linux-7.3/.config",
+      "op": "set CONFIG_HOBOT_MIPI_CSI,CONFIG_HOBOT_MIPI_HOST,CONFIG_HOBOT_MIPI_DEV,CONFIG_HOBOT_MIPI_PHY",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [],
+  "caveat": "compile/link-level only; no hardware validation"
+}
