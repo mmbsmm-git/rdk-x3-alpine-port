@@ -1,0 +1,71 @@
+{
+  "stage": "C1b ion.c adaptations",
+  "evidence": [
+    {
+      "issue": ".fault int -> vm_fault_t",
+      "fix": "vm_fault_t + vmf_insert_pfn",
+      "evidence": "v7.3 include/linux/mm.h:4784 vmf_insert_pfn(...)"
+    },
+    {
+      "issue": "vm_insert_pfn removed",
+      "fix": "vmf_insert_pfn",
+      "evidence": "v7.3 include/linux/mm.h:4784"
+    },
+    {
+      "issue": "vma->vm_flags read-only",
+      "fix": "vm_flags_set()",
+      "evidence": "v7.3 include/linux/mm.h:1038"
+    },
+    {
+      "issue": "dma_buf_ops.map_atomic/unmap_atomic/map/unmap removed",
+      "fix": ".vmap/.vunmap + iosys_map adapters",
+      "evidence": "v7.3 include/linux/dma-buf.h (int (*vmap)(struct dma_buf *, struct iosys_map *)); include/linux/iosys-map.h iosys_map_set_vaddr()"
+    },
+    {
+      "issue": "memblock_alloc_base removed",
+      "fix": "memblock_phys_alloc",
+      "evidence": "v7.3 include/linux/memblock.h:409 (wraps memblock_phys_alloc_range(size, align, 0, MEMBLOCK_ALLOC_ANYWHERE))"
+    },
+    {
+      "issue": "zap_page_range removed",
+      "fix": "NOT FIXED (real functional gap)",
+      "evidence": "v7.3 include/linux/mm.h and mm/memory.c contain no zap_page_range/zap_vma_ptes/zap_page_range_single; requires 7.3 mmu_gather rewrite"
+    }
+  ],
+  "patches": [
+    {
+      "desc": "fault callback -> vm_fault_t + vmf_insert_pfn",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "desc": "vm_flags assignment -> vm_flags_set()",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "desc": "insert vmap/vunmap adapters",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "desc": "dma_buf_ops old map fields -> vmap/vunmap",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    },
+    {
+      "desc": "memblock_alloc_base -> memblock_phys_alloc",
+      "expected": 1,
+      "found": 1,
+      "applied": true
+    }
+  ],
+  "deliberately_unfixed": [
+    "zap_page_range() at ion.c:1387"
+  ],
+  "caveat": "compile-level only; runtime dma-buf/mmap/memblock semantics unverified"
+}

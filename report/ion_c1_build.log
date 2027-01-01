@@ -18,68 +18,19 @@ drivers/staging/android/ion/ion.c:1387:17: error: implicit declaration of functi
  1387 |                 zap_page_range(vma, vma->vm_start, vma->vm_end - vma->vm_start);
       |                 ^~~~~~~~~~~~~~
       |                 vmap_page_range
-drivers/staging/android/ion/ion.c: In function ‘ion_vm_fault’:
-drivers/staging/android/ion/ion.c:1405:15: error: implicit declaration of function ‘vm_insert_pfn’; did you mean ‘vmf_insert_pfn’? [-Werror=implicit-function-declaration]
- 1405 |         ret = vm_insert_pfn(vmf->vma, (unsigned long)vmf->address, pfn);
-      |               ^~~~~~~~~~~~~
-      |               vmf_insert_pfn
 drivers/staging/android/ion/ion.c: At top level:
-drivers/staging/android/ion/ion.c:1452:18: error: initialization of ‘vm_fault_t (*)(struct vm_fault *)’ {aka ‘unsigned int (*)(struct vm_fault *)’} from incompatible pointer type ‘int (*)(struct vm_fault *)’ [-Werror=incompatible-pointer-types]
- 1452 |         .fault = ion_vm_fault,
-      |                  ^~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1452:18: note: (near initialization for ‘ion_vma_ops.fault’)
-drivers/staging/android/ion/ion.c: In function ‘ion_mmap’:
-drivers/staging/android/ion/ion.c:1469:31: error: assignment of read-only member ‘vm_flags’
- 1469 |                 vma->vm_flags |= VM_IO | VM_PFNMAP | VM_DONTEXPAND |
-      |                               ^~
-drivers/staging/android/ion/ion.c: At top level:
-drivers/staging/android/ion/ion.c:1552:10: error: ‘const struct dma_buf_ops’ has no member named ‘map_atomic’
- 1552 |         .map_atomic = ion_dma_buf_kmap,
-      |          ^~~~~~~~~~
-drivers/staging/android/ion/ion.c:1552:23: error: initialization of ‘int (*)(struct dma_buf *, struct vm_area_struct *)’ from incompatible pointer type ‘void * (*)(struct dma_buf *, long unsigned int)’ [-Werror=incompatible-pointer-types]
- 1552 |         .map_atomic = ion_dma_buf_kmap,
-      |                       ^~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1552:23: note: (near initialization for ‘dma_buf_ops.mmap’)
-drivers/staging/android/ion/ion.c:1553:10: error: ‘const struct dma_buf_ops’ has no member named ‘unmap_atomic’
- 1553 |         .unmap_atomic = ion_dma_buf_kunmap,
-      |          ^~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1553:25: error: initialization of ‘int (*)(struct dma_buf *, struct iosys_map *)’ from incompatible pointer type ‘void (*)(struct dma_buf *, long unsigned int,  void *)’ [-Werror=incompatible-pointer-types]
- 1553 |         .unmap_atomic = ion_dma_buf_kunmap,
-      |                         ^~~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1553:25: note: (near initialization for ‘dma_buf_ops.vmap’)
-drivers/staging/android/ion/ion.c:1554:10: error: ‘const struct dma_buf_ops’ has no member named ‘map’; did you mean ‘mmap’?
- 1554 |         .map = ion_dma_buf_kmap,
-      |          ^~~
-      |          mmap
-drivers/staging/android/ion/ion.c:1554:16: error: initialization of ‘void (*)(struct dma_buf *, struct iosys_map *)’ from incompatible pointer type ‘void * (*)(struct dma_buf *, long unsigned int)’ [-Werror=incompatible-pointer-types]
- 1554 |         .map = ion_dma_buf_kmap,
-      |                ^~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1554:16: note: (near initialization for ‘dma_buf_ops.vunmap’)
-drivers/staging/android/ion/ion.c:1555:10: error: ‘const struct dma_buf_ops’ has no member named ‘unmap’; did you mean ‘vunmap’?
- 1555 |         .unmap = ion_dma_buf_kunmap,
-      |          ^~~~~
-      |          vunmap
-drivers/staging/android/ion/ion.c:1555:18: warning: excess elements in struct initializer
- 1555 |         .unmap = ion_dma_buf_kunmap,
-      |                  ^~~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1555:18: note: (near initialization for ‘dma_buf_ops’)
-drivers/staging/android/ion/ion.c:1558:17: warning: no previous prototype for ‘ion_share_dma_buf’ [-Wmissing-prototypes]
- 1558 | struct dma_buf *ion_share_dma_buf(struct ion_client *client,
+drivers/staging/android/ion/ion.c:1569:17: warning: no previous prototype for ‘ion_share_dma_buf’ [-Wmissing-prototypes]
+ 1569 | struct dma_buf *ion_share_dma_buf(struct ion_client *client,
       |                 ^~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1592:5: warning: no previous prototype for ‘ion_share_dma_buf_fd’ [-Wmissing-prototypes]
- 1592 | int ion_share_dma_buf_fd(struct ion_client *client, struct ion_handle *handle)
+drivers/staging/android/ion/ion.c:1603:5: warning: no previous prototype for ‘ion_share_dma_buf_fd’ [-Wmissing-prototypes]
+ 1603 | int ion_share_dma_buf_fd(struct ion_client *client, struct ion_handle *handle)
       |     ^~~~~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:1613:20: warning: no previous prototype for ‘ion_import_dma_buf’ [-Wmissing-prototypes]
- 1613 | struct ion_handle *ion_import_dma_buf(struct ion_client *client, int fd)
+drivers/staging/android/ion/ion.c:1624:20: warning: no previous prototype for ‘ion_import_dma_buf’ [-Wmissing-prototypes]
+ 1624 | struct ion_handle *ion_import_dma_buf(struct ion_client *client, int fd)
       |                    ^~~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c:2369:20: warning: no previous prototype for ‘ion_device_create’ [-Wmissing-prototypes]
- 2369 | struct ion_device *ion_device_create(long (*custom_ioctl)
+drivers/staging/android/ion/ion.c:2380:20: warning: no previous prototype for ‘ion_device_create’ [-Wmissing-prototypes]
+ 2380 | struct ion_device *ion_device_create(long (*custom_ioctl)
       |                    ^~~~~~~~~~~~~~~~~
-drivers/staging/android/ion/ion.c: In function ‘ion_reserve’:
-drivers/staging/android/ion/ion.c:2440:33: error: implicit declaration of function ‘memblock_alloc_base’; did you mean ‘memblock_alloc_node’? [-Werror=implicit-function-declaration]
- 2440 |                         paddr = memblock_alloc_base(data->heaps[i].size,
-      |                                 ^~~~~~~~~~~~~~~~~~~
-      |                                 memblock_alloc_node
 cc1: some warnings being treated as errors
 make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion.o] Error 1
   CC      drivers/staging/android/ion/ion-ioctl.o
