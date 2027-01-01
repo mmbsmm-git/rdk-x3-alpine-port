@@ -7,19 +7,33 @@
     "drivers/staging/Makefile: obj-$(CONFIG_ION) += android/ion/",
     "include/linux/ion.h + include/uapi/ion.h copied verbatim"
   ],
-  "make_result": "MAKE_EXIT=0",
-  "total_error_lines": 2,
+  "make_result": "MAKE_EXIT=2",
+  "total_error_lines": 9,
   "categories": {
-    "symbol_or_linkage": 2
+    "symbol_or_linkage": 2,
+    "missing_header": 1,
+    "kconfig_or_build": 6
   },
   "category_samples": {
     "symbol_or_linkage": [
       "HOSTCC  scripts/mod/modpost.o",
       "HOSTLD  scripts/mod/modpost"
+    ],
+    "missing_header": [
+      "drivers/staging/android/ion/ion.c:46:10: fatal error: linux/dma-contiguous.h: No such file or directory"
+    ],
+    "kconfig_or_build": [
+      "make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion.o] Error 1",
+      "make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2",
+      "make[3]: *** [scripts/Makefile.build:551: drivers/staging] Error 2",
+      "make[2]: *** [scripts/Makefile.build:551: drivers] Error 2",
+      "make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2",
+      "make: *** [Makefile:248: __sub-make] Error 2"
     ]
   },
   "errors_per_file": {
-    "build-system/global": 2
+    "build-system/global": 8,
+    "ion.c": 1
   },
   "source_facts": {
     "ion-ioctl.c": {
@@ -69,7 +83,7 @@
         "linux/vmalloc.h"
       ],
       "distinct_api_calls": 221,
-      "compile_errors_this_stage": 0
+      "compile_errors_this_stage": 1
     },
     "ion_carveout_heap.c": {
       "lines": 241,
@@ -220,8 +234,8 @@
       "basis": "errors=0\u00d70.25h + api_gap=4\u00d70.1h + 112LOC\u00d70.5h/100"
     },
     "ion.c": {
-      "estimated_hours": 14.8,
-      "basis": "errors=0\u00d70.25h + api_gap=25\u00d70.1h + 2463LOC\u00d70.5h/100"
+      "estimated_hours": 15.1,
+      "basis": "errors=1\u00d70.25h + api_gap=25\u00d70.1h + 2463LOC\u00d70.5h/100"
     },
     "ion_carveout_heap.c": {
       "estimated_hours": 2.6,
@@ -252,5 +266,5 @@
       "basis": "errors=0\u00d70.25h + api_gap=23\u00d70.1h + 427LOC\u00d70.5h/100"
     }
   },
-  "total_estimated_hours_ion_only": 39.5
+  "total_estimated_hours_ion_only": 39.8
 }
