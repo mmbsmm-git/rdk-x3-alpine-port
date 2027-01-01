@@ -45,9 +45,13 @@ jobs:
           python3 tools/hobot_c2c_patch.py || true
           bash tools/hobot_c2c_build.sh || true
           python3 tools/hobot_c2c_report.py || true
+          python3 tools/hobot_c2d_patch.py || true
+          bash tools/hobot_c2d_build.sh || true
+          python3 tools/hobot_c2d_report.py || true
           echo "=== C2 REPORT ==="; cat report/C2_HOBOT.md || true
           echo "=== C2B REPORT ==="; cat report/C2B_HOBOT.md || true
           echo "=== C2C REPORT ==="; cat report/C2C_HOBOT.md || true
+          echo "=== C2D REPORT ==="; cat report/C2D_HOBOT.md || true
           echo "=== LOG TAIL ==="; tail -60 report/hobot_c2_build.log || true
       - name: Commit C2 results
         if: always()
@@ -55,15 +59,19 @@ jobs:
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
           for f in report/C2_HOBOT.md report/C2B_HOBOT.md report/C2C_HOBOT.md \
-                   report/c2_wiring.json report/c2_build_result.json \
+                   report/C2D_HOBOT.md report/c2_wiring.json report/c2_build_result.json \
                    report/c2b_build_result.json report/c2c_patches.json \
-                   report/c2c_build_result.json report/hobot_c2_build.log \
-                   report/hobot_c2b_build.log report/hobot_c2c_build.log report/c2_graft.log; do
+                   report/c2c_build_result.json report/c2d_patches.json \
+                   report/c2d_build_result.json report/hobot_c2_build.log \
+                   report/hobot_c2b_build.log report/hobot_c2c_build.log \
+                   report/hobot_c2d_build.log report/c2_graft.log; do
             [ -f "$f" ] && git add -f "$f" || true
           done
           git add tools/hobot_c2_wire.py tools/hobot_c2_build.sh tools/hobot_c2_report.py \
             tools/hobot_c2b.sh tools/hobot_c2b_report.py tools/hobot_c2c_patch.py \
-            tools/hobot_c2c_build.sh tools/hobot_c2c_report.py .github/workflows/hobot-c2.yml || true
+            tools/hobot_c2c_build.sh tools/hobot_c2c_report.py \
+            tools/hobot_c2d_patch.py tools/hobot_c2d_build.sh tools/hobot_c2d_report.py \
+            .github/workflows/hobot-c2.yml || true
           git diff --cached --quiet || {
             git commit -m "portability C2: wire official hobot BSP into Alpine 7.3 kernel"
             git pull --rebase --autostash origin main || true
