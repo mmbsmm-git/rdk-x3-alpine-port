@@ -53,4 +53,8 @@ jobs:
           done
           git add tools/hobot_c2_wire.py tools/hobot_c2_build.sh tools/hobot_c2_report.py \
             .github/workflows/hobot-c2.yml || true
-          git diff --cached --quiet || { git commit -m "portability C2: wire official hobot BSP into Alpine 7.3 kernel"; git push; }
+          git diff --cached --quiet || {
+            git commit -m "portability C2: wire official hobot BSP into Alpine 7.3 kernel"
+            git pull --rebase --autostash origin main || true
+            git push || { git pull --rebase --autostash origin main && git push; }
+          }
