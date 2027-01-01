@@ -1,0 +1,74 @@
+{
+  "stage": "C2i: strscpy + ASoC platform/codec -> component migration",
+  "evidence": [
+    {
+      "issue": "strncpy removed in 7.3",
+      "fix": "strscpy",
+      "evidence": "v7.3 include/linux/string.h:110 (#define strscpy); no strncpy declaration"
+    },
+    {
+      "issue": "snd_soc_platform_driver removed",
+      "fix": "snd_soc_component_driver",
+      "evidence": "v7.3 include/sound/soc-component.h:69-160"
+    },
+    {
+      "issue": "devm_snd_soc_register_platform removed",
+      "fix": "devm_snd_soc_register_component(dev, cd, NULL, 0)",
+      "evidence": "v7.3 include/sound/soc.h:460-462"
+    },
+    {
+      "issue": "snd_soc_unregister_platform removed",
+      "fix": "snd_soc_unregister_component",
+      "evidence": "v7.3 include/sound/soc.h:463"
+    },
+    {
+      "issue": "snd_soc_register_codec/unregister_codec removed",
+      "fix": "devm_snd_soc_register_component / snd_soc_unregister_component",
+      "evidence": "v7.3 include/sound/soc.h:460-464"
+    },
+    {
+      "issue": "snd_soc_pcm_runtime.platform removed",
+      "fix": "rtd->dev + dev_get_drvdata (SEMANTIC APPROXIMATION)",
+      "evidence": "v7.3 include/sound/soc.h:1139-1143 (dev), :1192-1193 (rtd_to_cpu/codec)"
+    },
+    {
+      "issue": "snd_pcm_ops.copy_user removed",
+      "fix": "drop (FUNCTIONAL DOWNGRADE)",
+      "evidence": "v7.3 include/sound/pcm.h:55-79 has .copy with iov_iter, not .copy_user"
+    },
+    {
+      "issue": "snd_pcm_substream.buf removed",
+      "fix": "runtime->dma_area (SEMANTIC APPROXIMATION)",
+      "evidence": "v7.3 include/sound/pcm.h:435"
+    },
+    {
+      "issue": "snd_soc_component_driver has no .ops",
+      "fix": "generated forwarding wrappers over the existing snd_pcm_ops",
+      "evidence": "v7.3 include/sound/soc-component.h:80-157 flat callbacks; include/sound/pcm.h:55-79"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/clk/hobot/dmc-clk.c",
+      "op": "sub strncpy(",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot_codec.c",
+      "op": "codec -> component",
+      "applied": true
+    },
+    {
+      "file": "sound/soc/hobot/hobot-i2s-dma.c",
+      "op": "platform -> component + rtd helpers",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [
+    "custom .copy_user PCM path NOT migrated (7.3 uses iov_iter-based .copy)",
+    "rtd->platform -> rtd->dev/dev_get_drvdata is a semantic approximation",
+    "substream->buf -> runtime->dma_area is a semantic approximation",
+    "devm_ registration combined with explicit unregister in remove needs review"
+  ],
+  "caveat": "compile-level only; audio runtime behaviour unverified; no hardware validation"
+}

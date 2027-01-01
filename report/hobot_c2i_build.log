@@ -1,0 +1,249 @@
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+sound/soc/hobot/Kconfig:48:warning: no new line at end of file
+#
+# No change to .config
+#
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+OLDDEFCONFIG_EXIT=0
+--- TARGET drivers/soc/hobot/bpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bpu
+--- TARGET drivers/soc/hobot/bif_lite
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/soc/hobot/bif_lite
+--- TARGET drivers/media/platform/hobot/vpu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/vpu/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/vpu
+--- TARGET drivers/media/platform/hobot/jpg
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make[6]: Nothing to be done for 'drivers/media/platform/hobot/jpg/'.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/jpg
+--- TARGET drivers/media/platform/hobot/ipu
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/media/platform/hobot/ipu
+--- TARGET drivers/clk/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC      drivers/clk/hobot/dmc-clk.o
+drivers/clk/hobot/dmc-clk.c:90:6: warning: no previous prototype for ‘dmc_lock’ [-Wmissing-prototypes]
+   90 | void dmc_lock(void)
+      |      ^~~~~~~~
+drivers/clk/hobot/dmc-clk.c:96:6: warning: no previous prototype for ‘dmc_unlock’ [-Wmissing-prototypes]
+   96 | void dmc_unlock(void)
+      |      ^~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:239:6: warning: no previous prototype for ‘register_cr5_send_ipi_func’ [-Wmissing-prototypes]
+  239 | void register_cr5_send_ipi_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:246:6: warning: no previous prototype for ‘register_cr5_start_func’ [-Wmissing-prototypes]
+  246 | void register_cr5_start_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:253:6: warning: no previous prototype for ‘register_cr5_stop_func’ [-Wmissing-prototypes]
+  253 | void register_cr5_stop_func(CR5_SEND_IPI_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:261:6: warning: no previous prototype for ‘register_cr5_get_msginfo_base’ [-Wmissing-prototypes]
+  261 | void register_cr5_get_msginfo_base(CR5_GET_BASE_HANDLE_T func)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:371:5: warning: no previous prototype for ‘dmc_clk_set_method’ [-Wmissing-prototypes]
+  371 | int dmc_clk_set_method(char *method)
+      |     ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c:401:7: warning: no previous prototype for ‘dmc_clk_get_method’ [-Wmissing-prototypes]
+  401 | char *dmc_clk_get_method(void)
+      |       ^~~~~~~~~~~~~~~~~~
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_set_rate’:
+drivers/clk/hobot/dmc-clk.c:471:14: warning: unused variable ‘buf’ [-Wunused-variable]
+  471 |         char buf[DEVFREQ_NAME_LEN] = {0};
+      |              ^~~
+drivers/clk/hobot/dmc-clk.c: At top level:
+drivers/clk/hobot/dmc-clk.c:549:15: warning: no previous prototype for ‘hobot_dmc_cur_rate’ [-Wmissing-prototypes]
+  549 | unsigned long hobot_dmc_cur_rate(void)
+      |               ^~~~~~~~~~~~~~~~~~
+In file included from ./include/asm-generic/bug.h:31,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./arch/arm64/include/asm/pgtable.h:8,
+                 from ./include/linux/pgtable.h:6,
+                 from ./arch/arm64/include/asm/io.h:12,
+                 from ./include/linux/io.h:12,
+                 from ././drivers/clk/hobot/clk_73_compat.h:5,
+                 from <command-line>:
+drivers/clk/hobot/dmc-clk.c: In function ‘dmc_recalc_rate’:
+drivers/clk/hobot/dmc-clk.c:579:16: warning: format ‘%d’ expects argument of type ‘int’, but argument 5 has type ‘long unsigned int’ [-Wformat=]
+  579 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  580 |                 parent_rate, dclk->rate, cur_ddr_rate, res.a1);
+      |                                                        ~~~~~~
+      |                                                           |
+      |                                                           long unsigned int
+./include/linux/printk.h:483:25: note: in definition of macro ‘printk_index_wrap’
+  483 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+drivers/clk/hobot/dmc-clk.c:579:9: note: in expansion of macro ‘printk’
+  579 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |         ^~~~~~
+drivers/clk/hobot/dmc-clk.c:579:78: note: format string is defined here
+  579 |         printk("parent_rate: %ld,  dclk->rate:%ld, pre_ddr_rate:%ld, res.a0:%d\n",
+      |                                                                             ~^
+      |                                                                              |
+      |                                                                              int
+      |                                                                             %ld
+  AR      drivers/clk/hobot/built-in.a
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/clk/hobot
+--- TARGET drivers/net/ethernet/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=0 dir=drivers/net/ethernet/hobot
+--- TARGET sound/soc/hobot
+make: Entering directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+  CC [M]  sound/soc/hobot/hobot-i2s-dma.o
+sound/soc/hobot/hobot-i2s-dma.c: In function ‘hobot_copy_usr’:
+sound/soc/hobot/hobot-i2s-dma.c:270:25: error: invalid operands to binary - (have ‘void *’ and ‘unsigned char *’)
+  270 |         xfer_off = (buf - substream->runtime->dma_area) / dma_ctrl->periodsz;
+      |                         ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                             |
+      |                                             unsigned char *
+sound/soc/hobot/hobot-i2s-dma.c: At top level:
+sound/soc/hobot/hobot-i2s-dma.c:1226:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1226 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1226:28: note: (near initialization for ‘asoc_i2sidma_component[0].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1227:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1227 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1227:29: note: (near initialization for ‘asoc_i2sidma_component[0].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1239:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1239 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1239:28: note: (near initialization for ‘asoc_i2sidma_component[1].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1240:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1240 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1240:29: note: (near initialization for ‘asoc_i2sidma_component[1].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1252:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1252 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1252:28: note: (near initialization for ‘asoc_i2sidma_component[2].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1253:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1253 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1253:29: note: (near initialization for ‘asoc_i2sidma_component[2].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1265:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1265 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1265:28: note: (near initialization for ‘asoc_i2sidma_component[3].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1266:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1266 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1266:29: note: (near initialization for ‘asoc_i2sidma_component[3].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1278:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1278 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1278:28: note: (near initialization for ‘asoc_i2sidma_component[4].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1279:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1279 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1279:29: note: (near initialization for ‘asoc_i2sidma_component[4].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1291:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1291 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1291:28: note: (near initialization for ‘asoc_i2sidma_component[5].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1292:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1292 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1292:29: note: (near initialization for ‘asoc_i2sidma_component[5].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1304:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1304 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1304:28: note: (near initialization for ‘asoc_i2sidma_component[6].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1305:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1305 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1305:29: note: (near initialization for ‘asoc_i2sidma_component[6].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1317:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1317 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1317:28: note: (near initialization for ‘asoc_i2sidma_component[7].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1318:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1318 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1318:29: note: (near initialization for ‘asoc_i2sidma_component[7].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1330:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1330 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1330:28: note: (near initialization for ‘asoc_i2sidma_component[8].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1331:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1331 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1331:29: note: (near initialization for ‘asoc_i2sidma_component[8].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:1343:28: error: initialization of ‘int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)’ from incompatible pointer type ‘int (*)(struct snd_soc_pcm_runtime *)’ [-Werror=incompatible-pointer-types]
+ 1343 |                 .pcm_new = i2sidma_new,
+      |                            ^~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1343:28: note: (near initialization for ‘asoc_i2sidma_component[9].pcm_new’)
+sound/soc/hobot/hobot-i2s-dma.c:1344:29: error: initialization of ‘void (*)(struct snd_soc_component *, struct snd_pcm *)’ from incompatible pointer type ‘void (*)(struct snd_pcm *)’ [-Werror=incompatible-pointer-types]
+ 1344 |                 .pcm_free = i2sidma_free,
+      |                             ^~~~~~~~~~~~
+sound/soc/hobot/hobot-i2s-dma.c:1344:29: note: (near initialization for ‘asoc_i2sidma_component[9].pcm_free’)
+sound/soc/hobot/hobot-i2s-dma.c:248:12: warning: ‘hobot_copy_usr’ defined but not used [-Wunused-function]
+  248 | static int hobot_copy_usr(struct snd_pcm_substream *substream,
+      |            ^~~~~~~~~~~~~~
+cc1: some warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:290: sound/soc/hobot/hobot-i2s-dma.o] Error 1
+  CC [M]  sound/soc/hobot/hobot_codec.o
+make[5]: Target 'sound/soc/hobot/' not remade because of errors.
+make[4]: *** [scripts/Makefile.build:551: sound/soc/hobot] Error 2
+make[4]: Target 'sound/soc/hobot/' not remade because of errors.
+make[3]: *** [scripts/Makefile.build:551: sound/soc] Error 2
+make[3]: Target 'sound/soc/hobot/' not remade because of errors.
+make[2]: *** [scripts/Makefile.build:551: sound] Error 2
+make[2]: Target 'sound/soc/hobot/' not remade because of errors.
+make[1]: *** [/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3/Makefile:2229: .] Error 2
+make[1]: Target 'sound/soc/hobot/' not remade because of errors.
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'sound/soc/hobot/' not remade because of errors.
+make: Leaving directory '/home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/bsp/linux-7.3'
+TARGET_EXIT=2 dir=sound/soc/hobot
+=== produced objects ===
+bsp/linux-7.3/drivers/clk/hobot/cnn-clk-x3.o 114928
+bsp/linux-7.3/drivers/clk/hobot/common.o 83104
+bsp/linux-7.3/drivers/clk/hobot/cpu-clk-x3.o 117728
+bsp/linux-7.3/drivers/clk/hobot/div-comm.o 13536
+bsp/linux-7.3/drivers/clk/hobot/div-gate.o 157040
+bsp/linux-7.3/drivers/clk/hobot/divider.o 114504
+bsp/linux-7.3/drivers/clk/hobot/dmc-clk.o 297872
+bsp/linux-7.3/drivers/clk/hobot/endiv.o 169464
+bsp/linux-7.3/drivers/clk/hobot/fixed-clk.o 99600
+bsp/linux-7.3/drivers/clk/hobot/fixed-factor.o 111536
+bsp/linux-7.3/drivers/clk/hobot/fracpll.o 143864
+bsp/linux-7.3/drivers/clk/hobot/gate.o 138248
+bsp/linux-7.3/drivers/clk/hobot/gpio.o 125240
+bsp/linux-7.3/drivers/clk/hobot/laintpll.o 187024
+bsp/linux-7.3/drivers/clk/hobot/mux.o 116464
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_dev_ipu.o 1352944
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_ipu.o 1574816
+bsp/linux-7.3/drivers/media/platform/hobot/ipu/hobot_ipu_hw_reg.o 226984
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_dev_sd.o 497344
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_dev_spi.o 475072
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_lite.o 185272
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/bif_platform.o 25336
+bsp/linux-7.3/drivers/soc/hobot/bif_lite/hbipc_lite.o 232456
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_ctrl.o 322360
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_debug.o 239096
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_drv.o 484744
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_framework.o 1663672
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_prio.o 217712
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_sched.o 201576
+bsp/linux-7.3/drivers/soc/hobot/bpu/bpu_stat.o 216880
+bsp/linux-7.3/sound/soc/hobot/dummy-cpudai.o 250968
+bsp/linux-7.3/sound/soc/hobot/hobot-cpudai.o 439984
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-101.o 295416
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-102.o 292712
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-1977.o 293512
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-7210.o 295168
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-96.o 295144
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-dummy.o 292792
+bsp/linux-7.3/sound/soc/hobot/hobot-snd-wm8960.o 295664
+bsp/linux-7.3/sound/soc/hobot/hobot_codec.o 247848
