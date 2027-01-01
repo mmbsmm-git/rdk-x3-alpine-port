@@ -4,23 +4,16 @@
 `ion_patch_c1.py` 施加 8 类经 v7.3 源码实证的适配（详见 `report/c1_patches.json`）。
 
 - 编译：`MAKE_EXIT=2`
-- 剩余编译错误：**3**
-- 分类：{'other': 2, 'missing_header': 1}
-- 官方 `.c` 文件 9 个，产出 `.o` **7** 个：ion-ioctl.o, ion.o, ion_carveout_heap.o, ion_chunk_heap.o, ion_cma_heap.o, ion_page_pool.o, ion_system_heap.o
+- 剩余编译错误：**1**
+- 分类：{'undeclared_or_implicit': 1}
+- 官方 `.c` 文件 9 个，产出 `.o` **8** 个：ion-ioctl.o, ion.o, ion_carveout_heap.o, ion_chunk_heap.o, ion_cma_heap.o, ion_heap.o, ion_page_pool.o, ion_system_heap.o
 
 ## 剩余错误（原文）
 
-### other × 2
+### undeclared_or_implicit × 1
 
 ```
-./include/linux/build_bug.h:80:41: error: static assertion failed: "pointer type mismatch in container_of()"
-./include/linux/build_bug.h:80:41: error: static assertion failed: "pointer type mismatch in container_of()"
-```
-
-### missing_header × 1
-
-```
-drivers/staging/android/ion/ion_dummy_driver.c:21:10: fatal error: linux/bootmem.h: No such file or directory
+drivers/staging/android/ion/ion_dummy_driver.c:366:50: error: ‘__flush_dcache_all’ undeclared (first use in this function); did you mean ‘flush_cache_all’?
 ```
 
 > 编译通过 ≠ 运行兼容。`register_shrinker` 桥接与 cache 维护映射仅保证编译；

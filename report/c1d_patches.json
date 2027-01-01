@@ -1,0 +1,10 @@
+{
+  "stage": "C1d final cleanups",
+  "ion_heap_container_of_replaced": 2,
+  "bootmem_include_removed": 1,
+  "evidence": [
+    "v7.3 include/linux/shrinker.h: struct shrinker.private_data",
+    "v7.3 has no include/linux/bootmem.h; linux/memblock.h exports memblock_reserve/alloc",
+    "4.14 ion_dummy_driver.c uses alloc_pages_exact/free_pages_exact, no bootmem_* API"
+  ]
+}

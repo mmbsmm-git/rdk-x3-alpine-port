@@ -1,32 +1,27 @@
 {
   "stage": "C1: ION 4.14.87 -> Alpine linux 7.3 cross compile after adaptations",
   "make_result": "MAKE_EXIT=2",
-  "compile_error_lines": 3,
+  "compile_error_lines": 1,
   "categories": {
-    "other": 2,
-    "missing_header": 1
+    "undeclared_or_implicit": 1
   },
   "category_samples": {
-    "other": [
-      "./include/linux/build_bug.h:80:41: error: static assertion failed: \"pointer type mismatch in container_of()\"",
-      "./include/linux/build_bug.h:80:41: error: static assertion failed: \"pointer type mismatch in container_of()\""
-    ],
-    "missing_header": [
-      "drivers/staging/android/ion/ion_dummy_driver.c:21:10: fatal error: linux/bootmem.h: No such file or directory"
+    "undeclared_or_implicit": [
+      "drivers/staging/android/ion/ion_dummy_driver.c:366:50: error: \u2018__flush_dcache_all\u2019 undeclared (first use in this function); did you mean \u2018flush_cache_all\u2019?"
     ]
   },
   "errors_per_file": {
-    "build_bug.h": 2,
     "ion_dummy_driver.c": 1
   },
   "c_files": 9,
-  "built_objects": 7,
+  "built_objects": 8,
   "object_names": [
     "ion-ioctl.o",
     "ion.o",
     "ion_carveout_heap.o",
     "ion_chunk_heap.o",
     "ion_cma_heap.o",
+    "ion_heap.o",
     "ion_page_pool.o",
     "ion_system_heap.o"
   ],

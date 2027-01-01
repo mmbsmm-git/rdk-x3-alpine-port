@@ -27,47 +27,18 @@ drivers/staging/android/ion/ion.c:2382:20: warning: no previous prototype for �
       |                    ^~~~~~~~~~~~~~~~~
   CC      drivers/staging/android/ion/ion-ioctl.o
   CC      drivers/staging/android/ion/ion_heap.o
-In file included from ./include/linux/container_of.h:5,
-                 from ./include/linux/plist.h:76,
-                 from ././drivers/staging/android/ion/ion_73_compat.h:5,
-                 from <command-line>:
-drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_shrink_count’:
-./include/linux/build_bug.h:80:41: error: static assertion failed: "pointer type mismatch in container_of()"
-   80 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
-      |                                         ^~~~~~~~~~~~~~
-./include/linux/build_bug.h:79:34: note: in expansion of macro ‘__static_assert’
-   79 | #define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)
-      |                                  ^~~~~~~~~~~~~~~
-./include/linux/container_of.h:20:9: note: in expansion of macro ‘static_assert’
-   20 |         static_assert(__same_type(*(ptr), typeof_member(type, member)) || \
-      |         ^~~~~~~~~~~~~
-drivers/staging/android/ion/ion_heap.c:347:33: note: in expansion of macro ‘container_of’
-  347 |         struct ion_heap *heap = container_of(shrinker, struct ion_heap,
-      |                                 ^~~~~~~~~~~~
-drivers/staging/android/ion/ion_heap.c: In function ‘ion_heap_shrink_scan’:
-./include/linux/build_bug.h:80:41: error: static assertion failed: "pointer type mismatch in container_of()"
-   80 | #define __static_assert(expr, msg, ...) _Static_assert(expr, msg)
-      |                                         ^~~~~~~~~~~~~~
-./include/linux/build_bug.h:79:34: note: in expansion of macro ‘__static_assert’
-   79 | #define static_assert(expr, ...) __static_assert(expr, ##__VA_ARGS__, #expr)
-      |                                  ^~~~~~~~~~~~~~~
-./include/linux/container_of.h:20:9: note: in expansion of macro ‘static_assert’
-   20 |         static_assert(__same_type(*(ptr), typeof_member(type, member)) || \
-      |         ^~~~~~~~~~~~~
-drivers/staging/android/ion/ion_heap.c:360:33: note: in expansion of macro ‘container_of’
-  360 |         struct ion_heap *heap = container_of(shrinker, struct ion_heap,
-      |                                 ^~~~~~~~~~~~
-make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_heap.o] Error 1
   CC      drivers/staging/android/ion/ion_system_heap.o
   CC      drivers/staging/android/ion/ion_page_pool.o
   CC      drivers/staging/android/ion/ion_carveout_heap.o
   CC      drivers/staging/android/ion/ion_chunk_heap.o
   CC      drivers/staging/android/ion/ion_cma_heap.o
   CC      drivers/staging/android/ion/ion_dummy_driver.o
-drivers/staging/android/ion/ion_dummy_driver.c:21:10: fatal error: linux/bootmem.h: No such file or directory
-   21 | #include <linux/bootmem.h>
-      |          ^~~~~~~~~~~~~~~~~
-compilation terminated.
+drivers/staging/android/ion/ion_dummy_driver.c: In function ‘ion_dummy_ioctl’:
+drivers/staging/android/ion/ion_dummy_driver.c:366:50: error: ‘__flush_dcache_all’ undeclared (first use in this function); did you mean ‘flush_cache_all’?
+  366 |                                 (smp_call_func_t)__flush_dcache_all, NULL, 0);
+      |                                                  ^~~~~~~~~~~~~~~~~~
+      |                                                  flush_cache_all
+drivers/staging/android/ion/ion_dummy_driver.c:366:50: note: each undeclared identifier is reported only once for each function it appears in
 make[5]: *** [scripts/Makefile.build:290: drivers/staging/android/ion/ion_dummy_driver.o] Error 1
 make[5]: Target 'drivers/staging/android/ion/' not remade because of errors.
 make[4]: *** [scripts/Makefile.build:551: drivers/staging/android/ion] Error 2
@@ -88,5 +59,6 @@ ion.o 706392 bytes
 ion_carveout_heap.o 221160 bytes
 ion_chunk_heap.o 217176 bytes
 ion_cma_heap.o 214632 bytes
+ion_heap.o 241360 bytes
 ion_page_pool.o 262336 bytes
 ion_system_heap.o 241688 bytes
