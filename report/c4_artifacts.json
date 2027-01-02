@@ -1,0 +1,51 @@
+{
+  "stage": "C4: Linux 7.3 kernel artefact bundle for the Alpine image",
+  "kernel": "7.3.11 (Alpine linux-lts source tree, cdn.kernel.org linux-7.3.tar.xz)",
+  "bsp": "official D-Robotics/kernel 4.14.87 hobot sub-trees ported by C1/C2/C3 chain",
+  "build": {
+    "image": "FOUND 40872448 bytes",
+    "compile_error_lines": 0,
+    "hobot_objects": 159,
+    "build_exit": 0
+  },
+  "modules_exit": "124",
+  "modinstall_exit": "2",
+  "ko_count": 0,
+  "module_release_dirs": [
+    "7.3.0"
+  ],
+  "boot_files": [
+    "Image",
+    "System.map-7.3.11",
+    "config-7.3.11",
+    "hobot"
+  ],
+  "dtbs": [
+    "hobot-j3-dvb.dtb",
+    "hobot-x3-cm.dtb",
+    "hobot-x3-dvb.dtb",
+    "hobot-x3-pi.dtb",
+    "hobot-x3-pi_v2_1.dtb",
+    "hobot-x3-sdb.dtb",
+    "hobot-x3-sdb_v4.dtb",
+    "hobot-xj3-cvb.dtb"
+  ],
+  "bundles": {
+    "kernel73-boot.tar.xz": 9828604,
+    "kernel73-modules.tar.gz": 199
+  },
+  "verified": [
+    "Image/vmlinux/System.map built by 7.3",
+    "8 official dts compiled by 7.3 dtc",
+    "0 compile errors in full tree",
+    "159 hobot objects"
+  ],
+  "not_verified": [
+    "no hardware boot",
+    "dtb binding compatibility on 7.3",
+    "ION ioctl /dev/ion semantics against closed-source libs",
+    "closed-source UAPI node names",
+    "boot.cmd bootargs (mtdparts=hr_nand.0)"
+  ],
+  "safety": "TF card only; no eMMC/U-Boot flashing logic"
+}
