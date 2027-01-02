@@ -1,0 +1,54 @@
+{
+  "stage": "C3j: mipi/ + ips/ 7.3 API adaptations",
+  "evidence": [
+    {
+      "issue": "mipi/ips missing headers",
+      "fix": "seq_file.h / pinctrl/consumer.h; drop of_gpio.h",
+      "evidence": "v7.3 include/linux/seq_file.h (seq_printf/single_open/seq_read/seq_lseek/single_release); include/linux/pinctrl/consumer.h (devm_pinctrl_get/pinctrl_lookup_state/pinctrl_select_state); of_gpio.h removed in 7.3"
+    },
+    {
+      "issue": "init_timer / timer_list.data / callback(unsigned long data)",
+      "fix": "timer_setup() + struct timer_list * callback + timer_container_of()",
+      "evidence": "v7.3 include/linux/timer.h:121 timer_setup, :133 timer_container_of; official 4.14 hobot_mipi_host.c:3850-3855, hobot_mipi_dev.c:2653-2658"
+    },
+    {
+      "issue": "send_sig_info argument 2 incompatible (struct siginfo *)",
+      "fix": "struct kernel_siginfo",
+      "evidence": "v7.3 kernel/signal.c:1296 do_send_sig_info(..., struct kernel_siginfo *); include/linux/signal.h:26 kernel_siginfo"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dphy.c",
+      "op": "include <linux/seq_file.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "op": "include <linux/pinctrl/consumer.h>",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_dev_ips.c",
+      "op": "drop removed linux/of_gpio.h",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "op": "timer_setup + timer_container_of",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dev.c",
+      "op": "timer_setup + timer_container_of",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "op": "struct siginfo -> kernel_siginfo",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [],
+  "caveat": "compile-level only; timer/pinctrl runtime semantics unverified"
+}
