@@ -1,57 +1,16 @@
 {
   "stage": "C3: full-tree Linux 7.3 build with ported hobot BSP",
   "olddefconfig": "OLDDEFCONFIG_EXIT=0",
-  "build": "BUILD_EXIT=2",
-  "compile_error_lines": 42,
-  "categories": {
-    "undeclared_or_implicit": 34,
-    "other": 8
-  },
-  "category_samples": {
-    "undeclared_or_implicit": [
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:572:19: error: implicit declaration of function \u2018platform_get_resource\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:581:44: error: invalid use of undefined type \u2018struct platform_device\u2019",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:589:20: error: implicit declaration of function \u2018platform_get_irq\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:604:20: error: invalid use of undefined type \u2018struct platform_device\u2019",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:611:32: error: invalid use of undefined type \u2018struct platform_device\u2019",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:615:9: error: implicit declaration of function \u2018platform_set_drvdata\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:654:15: error: variable \u2018x3_ips_driver\u2019 has initializer but incomplete type",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:655:10: error: \u2018struct platform_driver\u2019 has no member named \u2018probe\u2019",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:656:10: error: \u2018struct platform_driver\u2019 has no member named \u2018remove\u2019",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:657:10: error: \u2018struct platform_driver\u2019 has no member named \u2018driver\u2019",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:689:19: error: implicit declaration of function \u2018platform_driver_register\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:700:9: error: implicit declaration of function \u2018platform_driver_unregister\u2019; did you mean \u2018driver_unregister\u2019? [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_host.c:1623:31: error: implicit declaration of function \u2018pinctrl_select_state\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_host.c:2139:54: error: \u2018t\u2019 undeclared (first use in this function); did you mean \u2018tm\u2019?",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_host.c:4156:32: error: implicit declaration of function \u2018devm_pinctrl_get\u2019; did you mean \u2018devm_clk_get\u2019? [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_host.c:4160:39: error: implicit declaration of function \u2018pinctrl_lookup_state\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_dev.c:1363:54: error: \u2018t\u2019 undeclared (first use in this function); did you mean \u2018tm\u2019?",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_dev.c:1363:54: error: \u2018t\u2019 undeclared (first use in this function); did you mean \u2018tm\u2019?",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_host.c:1623:31: error: implicit declaration of function \u2018pinctrl_select_state\u2019 [-Werror=implicit-function-declaration]",
-      "drivers/media/platform/hobot/mipi/hobot_mipi_host.c:2139:54: error: \u2018t\u2019 undeclared (first use in this function); did you mean \u2018tm\u2019?"
-    ],
-    "other": [
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:657:19: error: extra brace group at end of initializer",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:654:31: error: storage size of \u2018x3_ips_driver\u2019 isn\u2019t known",
-      "././include/linux/compiler_types.h:610:27: error: expression in static assertion is not an integer",
-      "././include/linux/compiler_types.h:610:27: error: expression in static assertion is not an integer",
-      "././include/linux/compiler_types.h:610:27: error: expression in static assertion is not an integer",
-      "././include/linux/compiler_types.h:610:27: error: expression in static assertion is not an integer",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:657:19: error: extra brace group at end of initializer",
-      "drivers/media/platform/hobot/ips/hobot_dev_ips.c:654:31: error: storage size of \u2018x3_ips_driver\u2019 isn\u2019t known"
-    ]
-  },
-  "errors_per_file": {
-    "hobot_dev_ips.c": 28,
-    "hobot_mipi_host.c": 8,
-    "compiler_types.h": 4,
-    "hobot_mipi_dev.c": 2
-  },
-  "hobot_objects": 156,
+  "build": "BUILD_EXIT=0",
+  "compile_error_lines": 0,
+  "categories": {},
+  "category_samples": {},
+  "errors_per_file": {},
+  "hobot_objects": 159,
   "artefacts": [
-    "MISS bsp/linux-7.3/arch/arm64/boot/Image",
-    "MISS bsp/linux-7.3/vmlinux",
-    "MISS bsp/linux-7.3/System.map",
+    "FOUND bsp/linux-7.3/arch/arm64/boot/Image 40872448",
+    "FOUND bsp/linux-7.3/vmlinux 414222584",
+    "FOUND bsp/linux-7.3/System.map 6618234",
     "FOUND bsp/linux-7.3/.config 331275",
     "DTB bsp/linux-7.3/arch/arm64/boot/dts/hobot/hobot-j3-dvb.dtb 69781",
     "DTB bsp/linux-7.3/arch/arm64/boot/dts/hobot/hobot-x3-cm.dtb 67163",

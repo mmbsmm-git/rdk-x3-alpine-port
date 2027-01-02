@@ -1,0 +1,44 @@
+{
+  "stage": "C3k: C3j regression fixes + ips platform_device header",
+  "evidence": [
+    {
+      "issue": "'t' undeclared in mipi_host_irq_func / mipi_dev_irq_func",
+      "fix": "restore (TYPE *)data in IRQ handlers (C3j regex over-matched)",
+      "evidence": "official hobot_mipi_host.c:2136-2138, hobot_mipi_dev.c:1361-1363 IRQ handlers take (int this_irq, void *data)"
+    },
+    {
+      "issue": "pinctrl_* still implicit despite C3j include",
+      "fix": "move <linux/pinctrl/consumer.h> out of CONFIG_HOBOT_DIAG ifdef",
+      "evidence": "official hobot_mipi_host.c:31-33 wraps the last include in #ifdef CONFIG_HOBOT_DIAG; v7.3 consumer.h:45,136 declares these"
+    },
+    {
+      "issue": "ips: platform_get_resource/platform_driver undefined",
+      "fix": "include <linux/platform_device.h>",
+      "evidence": "v7.3 include/linux/platform_device.h; official hobot_dev_ips.c has no explicit include (4.14 transitive)"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "op": "restore IRQ handler (TYPE *)data",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_dev.c",
+      "op": "restore IRQ handler (TYPE *)data",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/mipi/hobot_mipi_host.c",
+      "op": "move pinctrl/consumer.h above CONFIG_HOBOT_DIAG ifdef",
+      "applied": true
+    },
+    {
+      "file": "drivers/media/platform/hobot/ips/hobot_dev_ips.c",
+      "op": "include linux/platform_device.h",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [],
+  "caveat": "compile-level only"
+}
