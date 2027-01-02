@@ -66,6 +66,8 @@ jobs:
         run: python3 tools/kernel73_c3g.py
       - name: C3i restore official media/hobot built-in wiring
         run: python3 tools/kernel73_c3i.py
+      - name: C3j mipi/ips 7.3 API adaptations
+        run: python3 tools/kernel73_c3j.py
       - name: Full-tree Image + modules + dtbs build
         run: |
           bash tools/kernel73_c3_build.sh || true
@@ -77,7 +79,7 @@ jobs:
         run: |
           git config user.name "rdk-x3-alpine-bot"
           git config user.email "rdk-x3-alpine-bot@users.noreply.github.com"
-          git add -f report/C3_KERNEL73.md report/c3_dts_wiring.json report/c3b_patches.json report/c3c_patches.json report/c3d_patches.json report/c3e_patches.json report/c3f_patches.json report/c3g_patches.json report/c3i_patches.json \
+          git add -f report/C3_KERNEL73.md report/c3_dts_wiring.json report/c3b_patches.json report/c3c_patches.json report/c3d_patches.json report/c3e_patches.json report/c3f_patches.json report/c3g_patches.json report/c3i_patches.json report/c3j_patches.json \
             report/c3_build_result.json report/kernel73_c3_build.log \
             report/c3_graft.log 2>/dev/null || true
           git add tools/ .github/workflows/kernel73-c3.yml || true
