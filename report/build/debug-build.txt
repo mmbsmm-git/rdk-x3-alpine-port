@@ -211,18 +211,18 @@ quality gate: PASS
 }
 --- deliver boot/ + rootfs.tar.zst
 total 200M
--rw-r--r-- 1 root   root    574 Jan  2 02:43 apk-versions.lock
-drwxrwxr-x 5 runner runner 4.0K Jan  2 02:43 boot
--rw-r--r-- 1 root   root   1.2K Jan  2 02:43 bootchain_check.json
--rw-r--r-- 1 root   root   7.4K Jan  2 02:43 build.log
--rw-r--r-- 1 root   root    328 Jan  2 02:43 dependency_check.json
--rw-r--r-- 1 root   root    149 Jan  2 02:43 deps-runtime.tar.zst.sha256
--rw-r--r-- 1 root   root    47K Jan  2 02:43 fill_report.json
--rw-r--r-- 1 root   root    476 Jan  2 02:43 input-sha256.txt
--rw-r--r-- 1 root   root   125K Jan  2 02:43 rootfs-manifest.txt
--rw-r--r-- 1 root   root   200M Jan  2 02:43 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Jan  2 02:43 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Jan  2 02:43 services.txt
+-rw-r--r-- 1 root   root    574 Jan  2 03:13 apk-versions.lock
+drwxrwxr-x 5 runner runner 4.0K Jan  2 03:13 boot
+-rw-r--r-- 1 root   root   1.2K Jan  2 03:13 bootchain_check.json
+-rw-r--r-- 1 root   root   7.4K Jan  2 03:13 build.log
+-rw-r--r-- 1 root   root    328 Jan  2 03:13 dependency_check.json
+-rw-r--r-- 1 root   root    149 Jan  2 03:13 deps-runtime.tar.zst.sha256
+-rw-r--r-- 1 root   root    47K Jan  2 03:13 fill_report.json
+-rw-r--r-- 1 root   root    476 Jan  2 03:13 input-sha256.txt
+-rw-r--r-- 1 root   root   125K Jan  2 03:13 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   200M Jan  2 03:13 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Jan  2 03:13 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Jan  2 03:13 services.txt
 layout: p1 [4194304,272629760) fat32 CONFIG; p2 [272629760,1207959552) ext4 rootfs; boot flag on p2
 Disk /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img: 1.13 GiB, 1207959552 bytes, 2359296 sectors
 Units: sectors of 1 * 512 = 512 bytes
@@ -245,30 +245,30 @@ Pass 2: Checking directory structure
 Pass 3: Checking directory connectivity
 Pass 4: Checking reference counts
 Pass 5: Checking group summary information
-rootfs: 3446/57120 files (0.2% non-contiguous), 156142/228352 blocks
+rootfs: 3446/57120 files (0.4% non-contiguous), 156142/228352 blocks
 --- compress
--rw-r--r-- 1 root root 126M Jan  2 02:44 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root root 126M Jan  2 03:14 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/out/rdk-x3-alpine-clean.img.xz
 === DONE ===
 total 326M
--rw-r--r-- 1 root   root   9.0K Jan  2 02:46 PORT_REPORT.md
--rw-r--r-- 1 root   root   1.2K Jan  2 02:46 SHA256SUMS
--rw-r--r-- 1 root   root    574 Jan  2 02:43 apk-versions.lock
-drwxrwxr-x 5 runner runner 4.0K Jan  2 02:43 boot
--rw-r--r-- 1 root   root   1.2K Jan  2 02:43 bootchain_check.json
--rw-r--r-- 1 root   root   9.5K Jan  2 02:46 build.log
--rwxr-xr-x 1 root   root   3.3K Jan  2 02:46 build.sh
--rw-r--r-- 1 root   root    328 Jan  2 02:43 dependency_check.json
--rw-r--r-- 1 root   root    149 Jan  2 02:43 deps-runtime.tar.zst.sha256
--rw-r--r-- 1 root   root    47K Jan  2 02:43 fill_report.json
--rw-r--r-- 1 root   root    294 Jan  2 02:44 fsck-ext4.txt
--rw-r--r-- 1 root   root    124 Jan  2 02:44 fsck-vfat.txt
--rw-r--r-- 1 root   root    476 Jan  2 02:43 input-sha256.txt
--rw-r--r-- 1 root   root    718 Jan  2 02:43 partition_table.txt
--rw-r--r-- 1 root   root   126M Jan  2 02:44 rdk-x3-alpine-clean.img.xz
--rw-r--r-- 1 root   root   125K Jan  2 02:43 rootfs-manifest.txt
--rw-r--r-- 1 root   root   200M Jan  2 02:43 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Jan  2 02:43 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Jan  2 02:43 services.txt
+-rw-r--r-- 1 root   root   9.0K Jan  2 03:16 PORT_REPORT.md
+-rw-r--r-- 1 root   root   1.2K Jan  2 03:16 SHA256SUMS
+-rw-r--r-- 1 root   root    574 Jan  2 03:13 apk-versions.lock
+drwxrwxr-x 5 runner runner 4.0K Jan  2 03:13 boot
+-rw-r--r-- 1 root   root   1.2K Jan  2 03:13 bootchain_check.json
+-rw-r--r-- 1 root   root   9.5K Jan  2 03:16 build.log
+-rwxr-xr-x 1 root   root   3.3K Jan  2 03:16 build.sh
+-rw-r--r-- 1 root   root    328 Jan  2 03:13 dependency_check.json
+-rw-r--r-- 1 root   root    149 Jan  2 03:13 deps-runtime.tar.zst.sha256
+-rw-r--r-- 1 root   root    47K Jan  2 03:13 fill_report.json
+-rw-r--r-- 1 root   root    294 Jan  2 03:14 fsck-ext4.txt
+-rw-r--r-- 1 root   root    124 Jan  2 03:14 fsck-vfat.txt
+-rw-r--r-- 1 root   root    476 Jan  2 03:13 input-sha256.txt
+-rw-r--r-- 1 root   root    718 Jan  2 03:13 partition_table.txt
+-rw-r--r-- 1 root   root   126M Jan  2 03:14 rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root   root   125K Jan  2 03:13 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   200M Jan  2 03:13 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Jan  2 03:13 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Jan  2 03:13 services.txt
 === RDK X3 Alpine clean build (SOURCE_DATE_EPOCH=1798675200) mode=--rootfs-only ===
 --- verify vendored inputs against versions.lock
 /home/runner/work/rdk-x3-alpine-port/rdk-x3-alpine-port/vendor/alpine/alpine-minirootfs-3.25.1-aarch64.tar.gz: OK
@@ -481,44 +481,44 @@ quality gate: PASS
 }
 --- deliver boot/ + rootfs.tar.zst
 total 326M
--rw-r--r-- 1 root   root   9.0K Jan  2 02:46 PORT_REPORT.md
--rw-r--r-- 1 root   root   1.2K Jan  2 02:46 SHA256SUMS
--rw-r--r-- 1 root   root    574 Jan  2 02:46 apk-versions.lock
-drwxrwxr-x 5 runner runner 4.0K Jan  2 02:46 boot
--rw-r--r-- 1 root   root   1.2K Jan  2 02:46 bootchain_check.json
--rw-r--r-- 1 root   root    18K Jan  2 02:46 build.log
--rwxr-xr-x 1 root   root   3.3K Jan  2 02:46 build.sh
--rw-r--r-- 1 root   root    328 Jan  2 02:46 dependency_check.json
--rw-r--r-- 1 root   root    149 Jan  2 02:46 deps-runtime.tar.zst.sha256
--rw-r--r-- 1 root   root    47K Jan  2 02:46 fill_report.json
--rw-r--r-- 1 root   root    294 Jan  2 02:44 fsck-ext4.txt
--rw-r--r-- 1 root   root    124 Jan  2 02:44 fsck-vfat.txt
--rw-r--r-- 1 root   root    476 Jan  2 02:46 input-sha256.txt
--rw-r--r-- 1 root   root    718 Jan  2 02:43 partition_table.txt
--rw-r--r-- 1 root   root   126M Jan  2 02:44 rdk-x3-alpine-clean.img.xz
--rw-r--r-- 1 root   root   125K Jan  2 02:46 rootfs-manifest.txt
--rw-r--r-- 1 root   root   200M Jan  2 02:46 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Jan  2 02:46 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Jan  2 02:46 services.txt
+-rw-r--r-- 1 root   root   9.0K Jan  2 03:16 PORT_REPORT.md
+-rw-r--r-- 1 root   root   1.2K Jan  2 03:16 SHA256SUMS
+-rw-r--r-- 1 root   root    574 Jan  2 03:16 apk-versions.lock
+drwxrwxr-x 5 runner runner 4.0K Jan  2 03:16 boot
+-rw-r--r-- 1 root   root   1.2K Jan  2 03:16 bootchain_check.json
+-rw-r--r-- 1 root   root    18K Jan  2 03:16 build.log
+-rwxr-xr-x 1 root   root   3.3K Jan  2 03:16 build.sh
+-rw-r--r-- 1 root   root    328 Jan  2 03:16 dependency_check.json
+-rw-r--r-- 1 root   root    149 Jan  2 03:16 deps-runtime.tar.zst.sha256
+-rw-r--r-- 1 root   root    47K Jan  2 03:16 fill_report.json
+-rw-r--r-- 1 root   root    294 Jan  2 03:14 fsck-ext4.txt
+-rw-r--r-- 1 root   root    124 Jan  2 03:14 fsck-vfat.txt
+-rw-r--r-- 1 root   root    476 Jan  2 03:16 input-sha256.txt
+-rw-r--r-- 1 root   root    718 Jan  2 03:13 partition_table.txt
+-rw-r--r-- 1 root   root   126M Jan  2 03:14 rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root   root   125K Jan  2 03:16 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   200M Jan  2 03:16 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Jan  2 03:16 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Jan  2 03:16 services.txt
 rootfs-only: skipping .img (no losetup/mount needed)
 === DONE ===
 total 326M
--rw-r--r-- 1 root   root   9.0K Jan  2 02:46 PORT_REPORT.md
--rw-r--r-- 1 root   root   1.4K Jan  2 02:46 SHA256SUMS
--rw-r--r-- 1 root   root    574 Jan  2 02:46 apk-versions.lock
-drwxrwxr-x 5 runner runner 4.0K Jan  2 02:46 boot
--rw-r--r-- 1 root   root   1.2K Jan  2 02:46 bootchain_check.json
--rw-r--r-- 1 root   root    20K Jan  2 02:46 build.log
--rwxr-xr-x 1 root   root   3.3K Jan  2 02:46 build.sh
--rw-r--r-- 1 root   root    328 Jan  2 02:46 dependency_check.json
--rw-r--r-- 1 root   root    149 Jan  2 02:46 deps-runtime.tar.zst.sha256
--rw-r--r-- 1 root   root    47K Jan  2 02:46 fill_report.json
--rw-r--r-- 1 root   root    294 Jan  2 02:44 fsck-ext4.txt
--rw-r--r-- 1 root   root    124 Jan  2 02:44 fsck-vfat.txt
--rw-r--r-- 1 root   root    476 Jan  2 02:46 input-sha256.txt
--rw-r--r-- 1 root   root    718 Jan  2 02:43 partition_table.txt
--rw-r--r-- 1 root   root   126M Jan  2 02:44 rdk-x3-alpine-clean.img.xz
--rw-r--r-- 1 root   root   125K Jan  2 02:46 rootfs-manifest.txt
--rw-r--r-- 1 root   root   200M Jan  2 02:46 rootfs.tar.zst
--rw-r--r-- 1 root   root    141 Jan  2 02:46 rootfs.tar.zst.sha256
--rw-r--r-- 1 root   root   1.9K Jan  2 02:46 services.txt
+-rw-r--r-- 1 root   root   9.0K Jan  2 03:16 PORT_REPORT.md
+-rw-r--r-- 1 root   root   1.4K Jan  2 03:16 SHA256SUMS
+-rw-r--r-- 1 root   root    574 Jan  2 03:16 apk-versions.lock
+drwxrwxr-x 5 runner runner 4.0K Jan  2 03:16 boot
+-rw-r--r-- 1 root   root   1.2K Jan  2 03:16 bootchain_check.json
+-rw-r--r-- 1 root   root    20K Jan  2 03:16 build.log
+-rwxr-xr-x 1 root   root   3.3K Jan  2 03:16 build.sh
+-rw-r--r-- 1 root   root    328 Jan  2 03:16 dependency_check.json
+-rw-r--r-- 1 root   root    149 Jan  2 03:16 deps-runtime.tar.zst.sha256
+-rw-r--r-- 1 root   root    47K Jan  2 03:16 fill_report.json
+-rw-r--r-- 1 root   root    294 Jan  2 03:14 fsck-ext4.txt
+-rw-r--r-- 1 root   root    124 Jan  2 03:14 fsck-vfat.txt
+-rw-r--r-- 1 root   root    476 Jan  2 03:16 input-sha256.txt
+-rw-r--r-- 1 root   root    718 Jan  2 03:13 partition_table.txt
+-rw-r--r-- 1 root   root   126M Jan  2 03:14 rdk-x3-alpine-clean.img.xz
+-rw-r--r-- 1 root   root   125K Jan  2 03:16 rootfs-manifest.txt
+-rw-r--r-- 1 root   root   200M Jan  2 03:16 rootfs.tar.zst
+-rw-r--r-- 1 root   root    141 Jan  2 03:16 rootfs.tar.zst.sha256
+-rw-r--r-- 1 root   root   1.9K Jan  2 03:16 services.txt
