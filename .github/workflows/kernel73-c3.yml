@@ -76,6 +76,17 @@ jobs:
           python3 tools/kernel73_c3_report.py || true
           echo "=== C3 REPORT ==="; cat report/C3_KERNEL73.md || true
           echo "=== LOG TAIL ==="; tail -60 report/kernel73_c3_build.log || true
+      - name: C4 collect 7.3 kernel artefacts
+        run: |
+          bash tools/kernel73_c4_collect.sh || true
+          python3 tools/kernel73_c4_report.py || true
+          mkdir -p vendor/kernel73
+          rm -f vendor/kernel73/boot.part-* vendor/kernel73/modules.part-*
+          split -b 20m -d -a 3 out73/kernel73-boot.tar.xz vendor/kernel73/boot.part-
+          split -b 20m -d -a 3 out73/kernel73-modules.tar.gz vendor/kernel73/modules.part-
+          cp out73/SHA256SUMS out73/modules.list report/kernel73_c4.log \
+            report/C4_KERNEL73.md report/c4_artifacts.json report/ 2>/dev/null || true
+          ls -lh vendor/kernel73/ report/C4_KERNEL73.md
       - name: Commit C3 results
         if: always()
         run: |
@@ -85,6 +96,8 @@ jobs:
             report/c3_build_result.json report/kernel73_c3_build.log \
             report/c3_graft.log 2>/dev/null || true
           git add tools/ .github/workflows/kernel73-c3.yml || true
+          git add -f vendor/kernel73 report/C4_KERNEL73.md report/c4_artifacts.json \
+            report/kernel73_c4.log report/SHA256SUMS report/modules.list 2>/dev/null || true
           git diff --cached --quiet || {
             git commit -m "portability C3: full-tree Linux 7.3 build with ported hobot BSP"
             git pull --rebase --autostash origin main || true
