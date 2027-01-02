@@ -1,0 +1,19 @@
+{
+  "stage": "C3i: restore official media/hobot built-in wiring",
+  "evidence": [
+    {
+      "issue": "37 undefined refs (IAR builtin -> trans_frame/frame_manager_*/mipi_dphy_*)",
+      "fix": "restore official `obj-y += hobot/` in drivers/media/platform/Makefile",
+      "evidence": "official D-Robotics/kernel drivers/media/platform/Makefile:94 `obj-y += hobot/`; official defconfig CONFIG_HOBOT_VIO=m, CONFIG_HOBOT_IAR=y; v7.3 scripts/Makefile.build:62-78 (obj-y dir/ -> built-in.a, obj-m dir/ -> modules.order); C2 wiring used obj-$(CONFIG_HOBOT_VIO) by mistake"
+    }
+  ],
+  "operations": [
+    {
+      "file": "drivers/media/platform/Makefile",
+      "op": "obj-$(CONFIG_HOBOT_VIO) += hobot/ -> obj-y += hobot/ (official)",
+      "applied": true
+    }
+  ],
+  "functional_downgrades": [],
+  "caveat": "compile/link-level only; no hardware validation"
+}
